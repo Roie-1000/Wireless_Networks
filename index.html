@@ -1,0 +1,782 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>無線網路期中複習</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: sticky band of unit chips; one view at a time; reading column ~68ch; quiz cards stacked */
+:root{
+  --bg:#eef3f2; --surface:#ffffff; --surface2:#f6f9f8; --ink:#14232b; --muted:#5a6a71; --line:#d3dedd;
+  --accent:#1d5bbf; --accent-soft:#e3ecfb; --warn:#a9500f; --warn-soft:#fbeee2;
+  --ok:#1c7a4b; --ok-soft:#e1f3e9; --bad:#b3261e; --bad-soft:#fbe7e5; --hot:#6b3fa0; --hot-soft:#efe7f8;
+  --f-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1518; --surface:#162026; --surface2:#1b272d; --ink:#e2ebed; --muted:#93a4aa; --line:#2a393f;
+  --accent:#86adff; --accent-soft:#1d2c47; --warn:#f2a466; --warn-soft:#3a2617;
+  --ok:#62c995; --ok-soft:#173226; --bad:#ff8f84; --bad-soft:#3d1c1a; --hot:#c6a2f2; --hot-soft:#2c2140; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1518; --surface:#162026; --surface2:#1b272d; --ink:#e2ebed; --muted:#93a4aa; --line:#2a393f;
+  --accent:#86adff; --accent-soft:#1d2c47; --warn:#f2a466; --warn-soft:#3a2617;
+  --ok:#62c995; --ok-soft:#173226; --bad:#ff8f84; --bad-soft:#3d1c1a; --hot:#c6a2f2; --hot-soft:#2c2140; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:900;font-size:18px;letter-spacing:.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand small{font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted);margin-left:6px;letter-spacing:.06em}
+nav.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{font-family:var(--f-mono);font-size:13px;font-weight:700;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;background:var(--surface)}
+nav.chips a:hover{color:var(--ink);border-color:var(--muted)}
+nav.chips a.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+nav.chips a.mock{border-color:var(--accent);color:var(--accent)}
+nav.chips a.mock.on{background:var(--accent);color:var(--surface)}
+nav.chips button.grp{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--ink);padding:5px 12px;border-radius:999px;border:1px solid var(--ink);white-space:nowrap;background:var(--surface);cursor:pointer}
+nav.chips button.grp.on{background:var(--ink);color:var(--surface)}
+.upanel{border-top:1px solid var(--line);background:var(--surface)}
+.upanel .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;padding-block:10px 14px}
+.upanel a{width:100%;display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 10px;border-radius:8px;border:1px solid var(--line);min-width:0;line-height:1.45;font-size:14px}
+.upanel a:hover{border-color:var(--accent)}
+.upanel a.on{background:var(--accent-soft);border-color:var(--accent)}
+.upanel a b{font-family:var(--f-mono);color:var(--accent);font-size:13px;white-space:nowrap}
+.group{display:grid;gap:10px;margin-bottom:22px}
+.group h2{font-size:20px;display:flex;gap:10px;align-items:baseline}
+.group h2 small{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500}
+main{padding-block:28px 64px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.35;margin:0}
+h3{font-size:17px;margin:0 0 6px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.mono,code{font-family:var(--f-mono);font-size:.92em}
+code{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* home */
+.hero{display:grid;gap:14px;margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--ink);font-family:var(--f-mono)}
+.spectrum{display:flex;height:10px;border-radius:2px;overflow:hidden;max-width:420px}
+.spectrum span{flex:1}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ucard{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink);min-width:0}
+.ucard:hover{border-color:var(--accent)}
+.ucard .code{font-family:var(--f-mono);font-weight:700;color:var(--accent);font-size:13px}
+.ucard .t{font-weight:700;font-size:17px;line-height:1.4}
+.ucard .s{color:var(--muted);font-size:14px;line-height:1.55}
+.ucard .p{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.ucard.mockc{background:var(--accent-soft);border-color:var(--accent)}
+.how{margin-top:28px;display:grid;gap:8px;max-width:68ch}
+.how ol{margin:0;padding-left:1.3em}
+
+/* unit */
+.uhead{display:grid;gap:6px;margin-bottom:18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:none;border-bottom:3px solid transparent;padding:8px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.tabs button .n{font-family:var(--f-mono);font-size:12px;margin-left:4px;color:var(--muted)}
+.sec{display:grid;gap:12px;margin-bottom:26px;max-width:72ch}
+.sec h3{font-size:18px;display:flex;gap:10px;align-items:baseline}
+.sec h3 .num{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500}
+.sec ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.formula{font-family:var(--f-mono);font-weight:700;font-size:15px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:8px 12px;border-radius:4px;overflow-x:auto;white-space:nowrap}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hotlist{display:grid;gap:10px;max-width:72ch}
+.hot{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.hot .stars{font-family:var(--f-mono);color:var(--hot);font-weight:700;font-size:13px;white-space:nowrap;padding-top:2px}
+.hot .b{min-width:0}
+.hot .b b{display:block}
+.hot .b span{color:var(--muted);font-size:14px}
+.traps{display:grid;gap:12px;max-width:72ch}
+.trap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.trap .w{background:var(--bad-soft);color:var(--bad);padding:9px 14px;font-weight:500}
+.trap .w::before{content:"✗ 錯誤說法　";font-weight:700}
+.trap .r{padding:10px 14px}
+.trap .r::before{content:"✓ 正解　";font-weight:700;color:var(--ok)}
+
+/* quiz */
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;max-width:72ch}
+.qbar .score{font-family:var(--f-mono);font-weight:700}
+.qbar .hint{color:var(--muted);font-size:14px;flex:1;min-width:200px}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:8px;padding:7px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.qlist{display:grid;gap:14px;max-width:72ch}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.q .qh{display:flex;gap:10px;align-items:baseline}
+.q .qn{font-family:var(--f-mono);font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}
+.q .qt{font-weight:500;min-width:0}
+.q .tag{font-family:var(--f-mono);font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:15px;text-align:left;display:flex;gap:10px;align-items:baseline;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);cursor:pointer;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono);font-weight:700;color:var(--muted)}
+.opt.pick{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{font-size:14.5px;border-top:1px dashed var(--line);padding-top:8px;color:var(--ink)}
+.exp .v{font-weight:700;margin-right:6px}
+.exp .v.ok{color:var(--ok)} .exp .v.no{color:var(--bad)}
+.result{background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:16px;display:grid;gap:12px;max-width:72ch;margin-bottom:16px}
+.result .big{font-family:var(--f-mono);font-size:34px;font-weight:700;line-height:1}
+.result .big small{font-size:15px;color:var(--muted)}
+.bars{display:grid;gap:6px}
+.barrow{display:grid;grid-template-columns:44px 1fr 56px;gap:10px;align-items:center;font-family:var(--f-mono);font-size:13px}
+.barrow .track{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow a{color:var(--accent)}
+.sticky-submit{position:sticky;bottom:0;padding-block:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%);display:flex;gap:10px;align-items:center;max-width:72ch;flex-wrap:wrap}
+.sticky-submit .prog{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.callout{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:4px;max-width:72ch;font-size:15px}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;max-width:72ch}
+.next a{color:var(--accent);font-weight:700;text-decoration:none}
+footer{color:var(--muted);font-size:13px;padding-block:24px;border-top:1px solid var(--line)}
+@media (max-width:520px){ body{font-size:15.5px} .hot{grid-template-columns:1fr;gap:2px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home">無線網路期中複習<small>U1–U7</small></a>
+  <nav class="chips" id="nav"></nav>
+</div><div class="upanel" id="upanel" hidden><div class="wrap" id="ulinks"></div></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">內容依課程投影片 U01～U07 與課程大綱整理。題目中標示「投影片」者為課堂隨堂練習原題，其餘為依同題型新出的題目。</div></footer>
+
+<script>
+/* ---------- 資料 ---------- */
+const U = [
+{ id:"u1", code:"U1", title:"無線網路概論與電磁波基礎", sub:"c = f × λ、載波頻率 vs 頻寬、R = B × η、頻段與分類",
+keys:[
+ {h:"四個根本挑戰（全課骨架）", html:`<div class="tbl"><table><tr><th>挑戰</th><th>原因</th><th>對應單元</th></tr>
+ <tr><td>媒介共用</td><td>空氣大家共用，同時發送會碰撞</td><td class="n">U5</td></tr>
+ <tr><td>訊號衰減</td><td>距離 5 m 與 50 m 強度差數十倍 → 速率不是固定值</td><td class="n">U2、U4</td></tr>
+ <tr><td>易遭竊聽</td><td>範圍內有網卡就收得到 → 必須加密</td><td class="n">U8</td></tr>
+ <tr><td>使用者移動</td><td>需要換手與行動管理</td><td class="n">U11、U12</td></tr></table></div>`},
+ {h:"電磁波三性質", html:`<ul><li>以光速傳播（空氣中約 3 × 10⁸ m/s）→ 決定頻率與波長的換算</li><li>會被阻擋、反射、吸收 → 衰減與多路徑的來源</li><li>不同頻率行為差異大：<b>低頻易繞射、高頻穿透力弱</b></li></ul>`},
+ {h:"頻率與波長", html:`<div class="formula">c = f × λ　（c 固定 ⟹ f 與 λ 成反比）</div>
+ <div class="tbl"><table><tr><th>頻率</th><th>波長 λ</th><th>λ/4 天線</th></tr>
+ <tr><td class="n">100 MHz</td><td class="n">3 m</td><td class="n">75 cm</td></tr>
+ <tr><td class="n">900 MHz</td><td class="n">約 33 cm</td><td class="n">約 8.3 cm</td></tr>
+ <tr><td class="n">2 GHz</td><td class="n">15 cm</td><td class="n">3.75 cm</td></tr>
+ <tr><td class="n">2.4 GHz</td><td class="n">12.5 cm</td><td class="n">約 3.1 cm</td></tr>
+ <tr><td class="n">5 GHz</td><td class="n">6 cm</td><td class="n">1.5 cm</td></tr></table></div>`},
+ {h:"天線：偶極與單極", html:`<div class="formula">偶極 L ≈ λ/2　　單極 L ≈ λ/4</div><ul><li>長度要對上波長才會<b>共振</b>，天線不是越長越好（換一根一公尺鐵棒反而變差）。</li><li>偶極：兩根等長導體，訊號接中間。單極：一根導體＋接地面，接地面像鏡子補出另一半，所以只要 λ/4。</li><li>計算順序：先由 f 求 λ，再 ÷4（或 ÷2）。</li></ul>`},
+ {h:"載波頻率 vs 頻寬（本單元關鍵）", html:`<ul><li><b>載波頻率</b>＝訊號在頻譜上的「位置」（2.4 GHz vs 5 GHz）。</li><li><b>頻寬</b>＝訊號佔用的「寬度」（20 MHz vs 80 MHz）。</li></ul><div class="formula">佔用範圍 = fc − B/2 ～ fc + B/2</div><p>例：第 6 通道 2437 MHz、20 MHz → 2427～2447 MHz。</p>`},
+ {h:"頻寬與速率", html:`<div class="formula">R = B × η　（η：頻譜效率 bit/s/Hz，由調變與編碼決定）</div><ul><li>調變相同時，頻寬加倍 → 速率約加倍。</li><li><b>式子裡沒有載波頻率。</b>決定速率的是頻寬與頻譜效率。</li><li>因果鏈：載波頻率高 → 可用頻譜總量大 → 通道切得寬 → 速率高。</li><li>一句話：載波頻率決定訊號傳得多遠，頻寬決定跑得多快。</li></ul>`},
+ {h:"授權 vs 免授權頻段", html:`<div class="tbl"><table><tr><th></th><th>授權 licensed</th><th>免授權 unlicensed / ISM</th></tr>
+ <tr><td>取得</td><td>業者向政府標購獨家使用權</td><td>任何人免費使用</td></tr>
+ <tr><td>干擾</td><td>極少</td><td>嚴重，大家共用</td></tr>
+ <tr><td>發射功率</td><td>相對寬鬆</td><td>嚴格限制</td></tr>
+ <tr><td>服務品質</td><td>可保證</td><td>無法保證</td></tr>
+ <tr><td>代表</td><td>4G LTE、5G、<b>NB-IoT</b></td><td>Wi-Fi、Bluetooth、Zigbee、LoRa</td></tr></table></div><p>台灣頻譜由 NCC 管理。</p>`},
+ {h:"三個 ISM 頻段與通道數", html:`<ul><li><b>2.4 GHz</b>：2400～2483.5 MHz，總寬 83.5 MHz，Wi-Fi／BT／Zigbee 共用，最擁擠。微波爐也是 2.4 GHz（易被水分子吸收）。</li><li><b>5 GHz</b>：數百 MHz，Wi-Fi 5/6 主力，干擾少但穿透差。</li><li><b>6 GHz</b>：Wi-Fi 6E／7 新增，最乾淨。</li></ul><div class="formula">不重疊通道數 = 頻段總頻寬 ÷ 單一通道頻寬（取整數）</div><p>2.4 GHz：83.5 ÷ 20 = 4.175 → 4 個（實務只用 ch 1、6、11）；5 GHz UNII-1：(5250 − 5150) ÷ 20 = 5 個。</p>`},
+ {h:"依涵蓋範圍分類", html:`<div class="tbl"><table><tr><th>類別</th><th>範圍</th><th>代表技術</th></tr>
+ <tr><td>WPAN（個人）</td><td>約 10 m</td><td>Bluetooth、BLE、Zigbee</td></tr>
+ <tr><td>WLAN（區域）</td><td>約 100 m</td><td>Wi-Fi（802.11）</td></tr>
+ <tr><td>WMAN（都會）</td><td>數～數十 km</td><td>WiMAX（802.16）</td></tr>
+ <tr><td>WWAN（廣域）</td><td>數十 km 以上</td><td>4G LTE、5G</td></tr></table></div><ul><li>範圍越大，速率通常越低。</li><li>LPWAN 不對應單一類別：LoRaWAN（免授權、台灣約 923 MHz、可自架 gateway）vs NB-IoT（授權頻段、向電信業者申租）。</li><li>LoRaWAN 不是落後，是為「一顆電池撐五年」設計。工程是選擇，不是排名。</li></ul>`}
+],
+hot:[
+ ["★★★","由頻率求波長／天線長度","900 MHz → 33 cm → λ/4 ≈ 8.3 cm。先求 λ 再除以 4。"],
+ ["★★★","R = B × η 計算","η = 5、B = 40 MHz → 200 Mbps；換成 5 GHz 但頻寬不變，速率不變。"],
+ ["★★★","「5 GHz 比 2.4 GHz 快」的真正原因","是 5 GHz 可用頻譜多、能切 80／160 MHz 寬通道，不是頻率高本身。"],
+ ["★★","不重疊通道數","先用起訖頻率相減求總寬，再除以通道寬，取整數。"],
+ ["★★","授權／免授權歸類","NB-IoT 是授權頻段；LoRaWAN 是免授權。"],
+ ["★★","WPAN／WLAN／WMAN／WWAN 全名與代表技術","WMAN 代表是 WiMAX（802.16）。"],
+ ["★","佔用頻率範圍","fc ± B/2，例如 2437 ± 10 MHz。"]
+],
+traps:[
+ ["2.4 GHz 的頻寬是 2.4 GHz。","2.4 GHz 是載波頻率（位置），Wi-Fi 在 2.4 GHz 的頻寬通常只有 20 或 40 MHz。"],
+ ["5 GHz 頻率比較高，所以資料跑得比較快。","真正提高速率的是頻寬。頻寬相同時，2.4 與 5 GHz 的速率一樣。"],
+ ["分享器上的 XXX_5G 就是手機的 5G 網路。","Wi-Fi 的 5G 是 5 GHz 頻率；手機 5G 是第五代行動通訊，兩者無關。"],
+ ["900 MHz 的四分之一波長天線約 33 公分。","33 公分是波長，還要再 ÷4，答案約 8.3 公分。"],
+ ["天線越長越好。","長度要對上工作波長才會共振，太長反而變差。"],
+ ["LPWAN 都是免費自建的。","NB-IoT 使用電信業者的授權頻段，需要申租付費。"]
+],
+prac:[
+ ["某系統工作於 900 MHz，其波長約為多少？",["3.3 公分","33 公分","8.3 公分","3.3 公尺"],1,"λ = 3×10⁸ ÷ 9×10⁸ ≈ 0.33 m = 33 公分。","投影片"],
+ ["900 MHz 的四分之一波長單極天線約多長？",["33 公分","16.7 公分","8.3 公分","4.2 公分"],2,"λ ≈ 33 公分，λ/4 ≈ 8.3 公分。選 33 是忘了除以 4；16.7 是用了偶極的 λ/2。","投影片"],
+ ["頻譜效率 5 bit/s/Hz、頻寬 40 MHz，資料速率為多少？",["45 Mbps","100 Mbps","200 Mbps","8 Mbps"],2,"R = B × η = 40×10⁶ × 5 = 200 Mbps。","投影片"],
+ ["Wi-Fi 2.4 GHz 第 6 通道中心頻率 2437 MHz、頻寬 20 MHz，佔用範圍為何？",["2417～2457 MHz","2427～2447 MHz","2437～2457 MHz","2400～2483.5 MHz"],1,"fc ± B/2 = 2437 ± 10 → 2427～2447 MHz。","投影片"],
+ ["2.4 GHz 頻段（總寬 83.5 MHz）若用 20 MHz 通道，最多可切出幾個不重疊通道？",["3 個","4 個","11 個","13 個"],1,"83.5 ÷ 20 = 4.175，取整數 4 個；實務上只用 1、6、11 三個。","投影片"]
+],
+drill:[
+ ["6 GHz 電磁波的波長約為多少？",["5 公分","6 公分","50 公分","2.5 公分"],0,"λ = 3×10⁸ ÷ 6×10⁹ = 0.05 m = 5 公分。2.5 公分是半波長。"],
+ ["行動通訊使用 1.8 GHz，四分之一波長天線約多長？",["16.7 公分","8.3 公分","4.2 公分","1.8 公分"],2,"λ = 3×10⁸ ÷ 1.8×10⁹ ≈ 16.7 公分，÷4 ≈ 4.2 公分。"],
+ ["某 Wi-Fi 頻譜效率約 6 bit/s/Hz、頻寬 80 MHz，速率約為？",["86 Mbps","480 Mbps","240 Mbps","13.3 Mbps"],1,"80×10⁶ × 6 = 480 Mbps。"],
+ ["把一條 20 MHz 的連線從 5 GHz 改到 2.4 GHz，調變方式不變，理論資料速率會如何？",["變為一半","約略不變","變為兩倍","無法傳輸"],1,"R = B × η，式子裡沒有載波頻率；頻寬與 η 不變，速率就不變（但 2.4 GHz 干擾較多是另一回事）。"],
+ ["下列哪一項技術使用「授權頻段」？",["Zigbee","LoRaWAN","NB-IoT","Bluetooth"],2,"NB-IoT 由電信業者在授權頻段提供；其餘皆為免授權（ISM）。"],
+ ["WMAN 的代表技術為何？",["Wi-Fi（802.11）","WiMAX（802.16）","Zigbee","5G NR"],1,"WMAN（都會區域網路）代表是 WiMAX（802.16），現已式微但分類沿用。"],
+ ["5 GHz UNII-1 頻段為 5150～5250 MHz，若全部用 40 MHz 通道，可切出幾個不重疊通道？",["5 個","4 個","2 個","1 個"],2,"(5250 − 5150) ÷ 40 = 2.5，取整數 2 個。"],
+ ["2.4 GHz 偶極天線（半波長）的長度約為？",["12.5 公分","6.25 公分","3.1 公分","25 公分"],1,"λ = 12.5 公分，偶極 λ/2 ≈ 6.25 公分。"],
+ ["Wi-Fi 必須內建加密，是為了處理四個根本挑戰中的哪一個？",["媒介共用","訊號衰減","易遭竊聽","使用者移動"],2,"訊號向四周廣播，範圍內任何網卡都收得到 → 易遭竊聽（U8 的主題）。"],
+ ["關於「高頻段速率較高」，下列敘述何者最正確？",["頻率高使每個位元傳得比較快","高頻段可用頻譜多，能切出較寬的通道","高頻訊號衰減較小","高頻天線增益比較大"],1,"因果鏈：載波頻率高 → 可用頻譜總量大 → 通道可切寬 → 速率高。頻率本身不會讓資料跑得比較快。"]
+]},
+
+{ id:"u2", code:"U2", title:"無線傳輸特性：衰減、多路徑與 dB", sub:"6 dB 規則、dB／dBm、鏈路預算、RSSI、穿牆、SNR",
+keys:[
+ {h:"衰減的成因與 6 dB 規則", html:`<ul><li>衰減不是空氣吃掉能量，而是同一份能量<b>攤到越來越大的面積</b>上（幾何問題）。</li><li>距離 ×2 → 截面積 ×4 → 功率剩 1/4 → <b>衰減 6 dB</b>（開放空間；室內更大）。</li></ul><div class="formula">衰減 ≈ 6 dB × 加倍次數</div><p>×2 = 6 dB、×4 = 12 dB、×8 = 18 dB、×16 = 24 dB。要問「加倍了幾次」，不是「變幾倍」。</p>`},
+ {h:"dB：兩個功率的比值", html:`<div class="formula">dB = 10 × log₁₀(P₂ / P₁)</div><p>只要背兩組：<b>3 dB = 2 倍、10 dB = 10 倍</b>。dB 相加 ⇔ 倍數相乘。</p><div class="tbl"><table><tr><th>dB</th><th>倍數</th><th>拆法</th></tr>
+ <tr><td class="n">6</td><td class="n">4</td><td>3+3</td></tr><tr><td class="n">9</td><td class="n">8</td><td>3+3+3</td></tr><tr><td class="n">13</td><td class="n">20</td><td>10+3</td></tr><tr><td class="n">16</td><td class="n">40</td><td>10+3+3</td></tr><tr><td class="n">20</td><td class="n">100</td><td>10+10</td></tr><tr><td class="n">23</td><td class="n">200</td><td>10+10+3</td></tr><tr><td class="n">−3</td><td class="n">1/2</td><td>負號＝變弱</td></tr></table></div><p>用 dB 的真正價值：乘除變加減，整條鏈路只要加減。</p>`},
+ {h:"dBm：以 1 mW 為基準的絕對功率", html:`<div class="formula">dBm = 10 × log₁₀(P / 1 mW)　　0 dBm = 1 mW</div><div class="tbl"><table><tr><th>dBm</th><th>功率</th><th>常見於</th></tr>
+ <tr><td class="n">30</td><td class="n">1 W</td><td>大功率戶外基地台</td></tr><tr><td class="n">20</td><td class="n">100 mW</td><td>家用 AP 發射功率</td></tr><tr><td class="n">0</td><td class="n">1 mW</td><td>基準點</td></tr><tr><td class="n">−30</td><td class="n">1 µW</td><td>極近距離接收</td></tr><tr><td class="n">−60</td><td class="n">10⁻⁶ mW</td><td>一般室內接收</td></tr><tr><td class="n">−90</td><td class="n">10⁻⁹ mW</td><td>接近底噪</td></tr></table></div><p>mW → dBm：把功率拆成 10 與 2 的乘積。200 mW = 100 × 2 → 20 + 3 = 23 dBm；40 mW → 16 dBm。</p>`},
+ {h:"dB 與 dBm 的運算規則", html:`<ul><li><b>dBm ± dB = dBm</b>（20 dBm − 70 dB = −50 dBm）</li><li><b>dBm − dBm = dB</b>（−70 − (−95) = 25 dB，這就是 SNR）</li><li>「天線增益 3 dB」✓、「發射功率 20 dBm」✓、「發射功率 20 dB」✗、「訊號強度 −60 dB」✗</li></ul>`},
+ {h:"鏈路預算與餘裕", html:`<div class="formula">Pr = Pt + Gt + Gr − L</div><div class="formula">餘裕 = Pr − 接收靈敏度</div><p>例：20 + 3 + 2 − 70 = −45 dBm；靈敏度 −82 dBm → 餘裕 37 dB。增益要加、損失要減，最常漏掉天線增益。</p>`},
+ {h:"RSSI 判讀", html:`<div class="tbl"><table><tr><th>RSSI</th><th>評價</th><th>感受</th></tr>
+ <tr><td class="n">−30～−50</td><td>極佳</td><td>可跑最高速</td></tr><tr><td class="n">−50～−60</td><td>良好</td><td>一般使用無問題</td></tr><tr><td class="n">−60～−67</td><td>堪用</td><td>串流、語音的合理下限</td></tr><tr><td class="n">−67～−80</td><td>不穩</td><td>網頁勉強、影音卡頓</td></tr><tr><td class="n">−80～−90</td><td>幾乎不可用</td><td>連得上但幾乎無法傳</td></tr></table></div><p>RSSI 一律為負，越接近 0 越強；−50 比 −80 強。差 30 dB 就是 1000 倍。</p>`},
+ {h:"障礙物：四種作用與建材損失", html:`<ul><li>四種作用：<b>反射、繞射、散射、穿透</b>。波長越長繞射越明顯。</li><li>損失量級（2.4 GHz）：石膏板 3～4、玻璃 2～4、木門 3～5、人體 3～4、磚牆 6～10、混凝土 10～20、鋼筋混凝土樓板 15～25、金屬門／電梯 20 dB 以上。</li><li>排序：石膏板 &lt; 玻璃 &lt; 木門 &lt; 磚牆 &lt; 混凝土 &lt; 金屬。</li><li>同一道磚牆：2.4 GHz 約 8 dB，5 GHz 約 12～16 dB（波長短，穿透與繞射差）。</li></ul>`},
+ {h:"多路徑", html:`<ul><li>接收端收到的是多份訊號疊加。路徑差半個波長就由增強變抵銷（2.4 GHz 半波長只有 6 cm）。</li><li>後果一 <b>小尺度衰落</b>：移動幾公分起伏十幾 dB → 量測要取多次平均。</li><li>後果二 <b>符號間干擾 ISI</b>：前一符號的反射波遲到，與下一符號重疊 → U3 的 OFDM 對付它。</li><li>延遲擴散：最早與最晚路徑的時間差，室內約數十到數百奈秒。</li></ul>`},
+ {h:"SNR 與速率", html:`<div class="formula">SNR (dB) = 訊號 (dBm) − 雜訊 (dBm)</div><p>訊號沒變、雜訊從 −95 升到 −80，SNR 由 25 掉到 10 dB。<b>訊號強 ≠ 品質好。</b></p><p>因果鏈：距離變遠 → 路徑損失增 → RSSI 降 → SNR 降 → 改用低階調變 → η 變小 → 速率降（階梯式）。</p>`}
+],
+hot:[
+ ["★★★","距離加倍幾次 × 6 dB","10 m → 80 m 是加倍 3 次，衰減 18 dB，不是 6 × 8。"],
+ ["★★★","鏈路預算 Pr = Pt + Gt + Gr − L","期中考一定出；注意增益加、損失減。"],
+ ["★★★","dB ↔ 倍數、mW ↔ dBm","16 dB = 40 倍；200 mW = 23 dBm。"],
+ ["★★","SNR = 訊號 − 雜訊","−72 − (−92) = 20 dB，單位是 dB 不是 dBm。"],
+ ["★★","穿牆估算","−48 dBm 隔混凝土 15 dB + 木門 4 dB → −67 dBm。"],
+ ["★★","dB 與 dBm 用法對錯","「訊號強度 −60 dB」是錯的寫法。"],
+ ["★","建材損失排序、多路徑的兩個後果","金屬最大；小尺度衰落與 ISI。"]
+],
+traps:[
+ ["距離變 4 倍，衰減就是 6 × 4 = 24 dB。","dB 是對數，距離 ×4 是加倍 2 次，衰減 12 dB。"],
+ ["16 dB 就是 16 倍。","16 = 10 + 3 + 3 → 10 × 2 × 2 = 40 倍。"],
+ ["訊號越走越弱，是因為空氣吸收了能量。","主因是能量擴散到越來越大的面積（幾何問題）。"],
+ ["−80 dBm 比 −50 dBm 強，因為 80 比較大。","負數越接近 0 越強，−50 dBm 比較強。"],
+ ["發射功率 20 dB。","絕對功率要寫 dBm；dB 只是比值。"],
+ ["訊號滿格，品質一定好。","要看 SNR；雜訊高時訊號強也只能用低階調變。"]
+],
+prac:[
+ ["10 公尺處量到 −52 dBm，移動到 80 公尺處（無遮蔽）約為多少？",["−58 dBm","−70 dBm","−100 dBm","−76 dBm"],1,"10→20→40→80 共加倍 3 次，3 × 6 = 18 dB，−52 − 18 = −70 dBm。","投影片"],
+ ["某放大器增益為 16 dB，功率放大為幾倍？",["16 倍","32 倍","40 倍","160 倍"],2,"16 = 10 + 3 + 3 → 10 × 2 × 2 = 40 倍。","投影片"],
+ ["某裝置發射功率 200 mW，以 dBm 表示約為多少？",["20 dBm","23 dBm","26 dBm","200 dBm"],1,"200 = 100 × 2 → 20 + 3 = 23 dBm。常見錯誤是只算到 20 dBm。","投影片"],
+ ["Pt 18 dBm、Gt +2 dB、L 65 dB、Gr 0 dB，接收功率為多少？",["−47 dBm","−45 dBm","−43 dBm","−85 dBm"],1,"18 + 2 + 0 − 65 = −45 dBm。","投影片"],
+ ["在 −48 dBm 處，隔一道混凝土牆（15 dB）與一道木門（4 dB），約為多少？",["−63 dBm","−67 dBm","−52 dBm","−29 dBm"],1,"−48 − (15 + 4) = −67 dBm，剛好在堪用下限。","投影片"],
+ ["RSSI −72 dBm、雜訊 −92 dBm，SNR 為多少？",["20 dBm","−164 dB","20 dB","164 dB"],2,"−72 − (−92) = 20 dB。兩個 dBm 相減得到 dB。","投影片"]
+],
+drill:[
+ ["在 5 公尺處量到 −45 dBm，無遮蔽下移到 80 公尺處約為多少？",["−69 dBm","−51 dBm","−141 dBm","−63 dBm"],0,"5→10→20→40→80 共 4 次，4 × 6 = 24 dB，−45 − 24 = −69 dBm。"],
+ ["13 dB 相當於功率幾倍？",["13 倍","20 倍","26 倍","30 倍"],1,"13 = 10 + 3 → 10 × 2 = 20 倍。"],
+ ["0.01 mW 以 dBm 表示為多少？",["−10 dBm","−20 dBm","−2 dBm","−30 dBm"],1,"0.01 = 1/10 × 1/10 → −(10 + 10) = −20 dBm。"],
+ ["下列哪一種寫法是錯誤的？",["天線增益 5 dBi","發射功率 20 dBm","訊號強度 −60 dB","線纜損失 3 dB"],2,"訊號強度是絕對功率，應寫 −60 dBm。"],
+ ["Pt 20 dBm、Gt 5 dB、Gr 2 dB、路徑損失 80 dB，接收靈敏度 −85 dBm，餘裕是多少？",["32 dB","−53 dB","25 dB","138 dB"],0,"Pr = 20 + 5 + 2 − 80 = −53 dBm；餘裕 = −53 − (−85) = 32 dB。"],
+ ["手機量到 RSSI −75 dBm，最可能的使用感受是？",["極佳，可跑最高速","良好，一般使用無問題","不穩，網頁勉強可開、影音會卡","完全無法連線"],2,"−67～−80 dBm 屬「不穩」。"],
+ ["下列障礙物中，穿透損失通常最大的是？",["石膏板","一般玻璃","磚牆","電梯金屬門"],3,"金屬門、電梯 20 dB 以上，損失最大。"],
+ ["在房間某處 Wi-Fi 特別差，移動十幾公分就變好，最主要的原因是？",["空氣濕度改變","多路徑造成的反相抵銷（小尺度衰落）","AP 自動調高功率","距離縮短 6 dB"],1,"路徑差半波長（2.4 GHz 約 6 cm）就會由增強變抵銷，這是多路徑的小尺度衰落。"],
+ ["教室中訊號 −45 dBm，但微波爐與鄰居 AP 讓雜訊升到 −60 dBm，SNR 為多少？",["105 dB","−15 dB","15 dB","45 dB"],2,"−45 − (−60) = 15 dB。訊號很強，但 SNR 不高。"],
+ ["同一道磚牆，5 GHz 的穿透損失通常比 2.4 GHz 如何？",["比較小，因為頻率高能量大","大約相同","比較大，因為波長短、穿透與繞射較差","5 GHz 無法穿牆"],2,"2.4 GHz 約 8 dB，5 GHz 約 12～16 dB。"]
+]},
+
+{ id:"u3", code:"U3", title:"數位調變與多工存取概念", sub:"ASK／FSK／PSK／QAM、M = 2ᵏ、編碼率、MCS、OFDM、OFDMA",
+keys:[
+ {h:"為何要調變", html:`<ul><li>天線長度對不上：直接送資料方波，波長數百公尺，天線要數十公尺。</li><li>無法共用頻譜：大家都擠在同一段低頻。</li><li>解法：用頻率固定且高的<b>載波</b>，讓它隨資料改變某個性質。載波負責「飛得出去」，調變負責「帶著資訊」；天線只配合載波，與資料速率無關。</li></ul>`},
+ {h:"三種基本調變與 QAM", html:`<div class="tbl"><table><tr><th>調變</th><th>改變</th><th>波形</th><th>評價</th></tr>
+ <tr><td>ASK</td><td>振幅</td><td>高度時大時小</td><td>最簡單，最怕衰減與雜訊</td></tr>
+ <tr><td>FSK</td><td>頻率</td><td>時疏時密</td><td>抗雜訊好，Bluetooth 基本速率採用</td></tr>
+ <tr><td>PSK</td><td>相位</td><td>交界處反轉</td><td>比 ASK 可靠，現代主力</td></tr></table></div><p>QAM 同時改振幅與相位 → 多一個維度、塞更多點。用<b>星座圖</b>表示：點到原點距離＝振幅，方向＝相位。</p>`},
+ {h:"符號與 M = 2ᵏ", html:`<div class="formula">資料速率 = 符號率 × 每符號位元數 k</div><div class="formula">M = 2ᵏ</div><div class="tbl"><table><tr><th>調變</th><td>BPSK</td><td>QPSK</td><td>16-QAM</td><td>64-QAM</td><td>256-QAM</td><td>1024-QAM</td></tr><tr><th>M</th><td class="n">2</td><td class="n">4</td><td class="n">16</td><td class="n">64</td><td class="n">256</td><td class="n">1024</td></tr><tr><th>k</th><td class="n">1</td><td class="n">2</td><td class="n">4</td><td class="n">6</td><td class="n">8</td><td class="n">10</td></tr></table></div><p>往右一格：M ×4、k +2。提高 η 的第一個手段是讓每個符號帶更多位元（頻寬不變）。</p>`},
+ {h:"SNR 決定調變階數", html:`<div class="tbl"><table><tr><th>調變</th><th>k</th><th>所需 SNR</th><th>情境</th></tr>
+ <tr><td>QPSK</td><td class="n">2</td><td class="n">≥ 10 dB</td><td>邊緣</td></tr><tr><td>16-QAM</td><td class="n">4</td><td class="n">≥ 19 dB</td><td>一般室內</td></tr><tr><td>64-QAM</td><td class="n">6</td><td class="n">≥ 25 dB</td><td>同一房間</td></tr><tr><td>256-QAM</td><td class="n">8</td><td class="n">≥ 31 dB</td><td>近距離低干擾</td></tr><tr><td>1024-QAM</td><td class="n">10</td><td class="n">≥ 37 dB</td><td>數公尺內</td></tr></table></div><p>規律：k +2 → 所需 SNR 約 +6 dB（點數 4 倍要維持點距，功率要 4 倍）。點越密，雜訊圈一樣大，但點距變小、越容易誤判。這叫速率自適應。</p>`},
+ {h:"編碼與 MCS", html:`<ul><li>FEC（前向錯誤更正）：送出時附檢查位元，少量錯誤可自行修正，不必重傳。</li></ul><div class="formula">編碼率 = 資料位元數 ÷ 送出位元數（&lt; 1）</div><ul><li>Wi-Fi 常用 1/2、2/3、3/4、5/6；越接近 1 越快但越不耐錯。</li><li>有效速率 = 送出速率 × 編碼率，答案一定比送出速率小。</li><li><b>MCS</b>：調變＋編碼率的固定組合編號。MCS 0 = BPSK 1/2、MCS 3 = 16-QAM 1/2、MCS 5 = 64-QAM 2/3、MCS 7 = 64-QAM 5/6、MCS 9 = 256-QAM 5/6。</li></ul>`},
+ {h:"OFDM：把大水管切成小水管", html:`<ul><li>20 MHz 單載波符號只有 0.05 µs，室內延遲擴散 0.05～0.2 µs → 回音蓋滿符號（ISI）。</li><li>對策：把符號拉長，讓回音只佔一小段。64 條子載波各慢 64 倍，總量不變、符號長 64 倍。</li></ul><div class="formula">子載波間隔 = 總頻寬 ÷ 子載波數　　符號長度 = 1 ÷ 間隔</div><p>20 MHz ÷ 64 = 312.5 kHz → 符號 3.2 µs；加保護間隔 GI 0.8 µs → 完整符號 <b>4.0 µs</b>。</p><p><b>正交</b>：每個子載波頻率落在其他子載波能量為零處，可以緊貼不干擾，不需保護頻帶，比 FDMA 省頻譜。</p>`},
+ {h:"多工、多重存取與 OFDMA", html:`<ul><li><b>多工</b>：多路訊號合併到同一通道（著眼通道利用）。<b>多重存取</b>：多個使用者共用頻譜（著眼使用者協調）。</li><li>FDMA 切頻率、TDMA 切時間、CDMA 切碼（四塊完全重疊，靠碼區分，像不同語言）。三者都是「預先分配」；Wi-Fi 用搶的（U5）。</li><li><b>OFDMA</b>（Wi-Fi 6）：同一時間把子載波分給不同裝置。提升的是<b>同時服務的裝置數</b>，不是單機最高速。</li></ul>`},
+ {h:"把三個單元接起來", html:`<div class="formula">R ≈ B × k × 編碼率　（理論上限，實際約 6～7 成）</div><p>802.11g：20 × 6 × 3/4 = 90 Mbps；只有 48/64 = 0.75 子載波載資料、3.2/4.0 = 0.8 → 0.75 × 0.8 = 0.6 → 90 × 0.6 = <b>54 Mbps</b>。</p>`}
+],
+hot:[
+ ["★★★","符號率 × k 求速率","2M 符號/秒 × 16-QAM(k=4) = 8 Mbps。"],
+ ["★★★","SNR → 可用調變（U2＋U3 合併題）","先減出 SNR，再對照 10／19／25／31／37 門檻。"],
+ ["★★★","R ≈ B × k × 編碼率","40 MHz、256-QAM、3/4 → 240 Mbps。"],
+ ["★★","編碼率與有效速率","90 Mbps × 2/3 = 60 Mbps。"],
+ ["★★","子載波間隔與符號長度","看清楚題目頻寬：40 MHz ÷ 64 = 625 kHz。"],
+ ["★★","54 Mbps 的由來","90 × 0.75 × 0.8 = 54。"],
+ ["★","OFDMA 的目的、CDMA 用什麼區分","OFDMA 增加同時服務人數；CDMA 靠碼。"]
+],
+traps:[
+ ["64-QAM 每個符號帶 64 個位元。","M = 64 是狀態數，k = 6 位元（2⁶ = 64）。"],
+ ["FSK 中代表 0 的那段振盪較慢，所以那段資料速率較低。","FSK 改的是載波頻率，每個位元時間長度完全相同。"],
+ ["高階調變會讓雜訊變強。","雜訊不變，是點與點的距離變小，所以更容易誤判。"],
+ ["編碼率 2/3 時，90 Mbps 變成 135 Mbps。","乘反了；有效速率一定小於送出速率：90 × 2/3 = 60。"],
+ ["OFDM 切成 64 條子載波，所以速率變慢 64 倍。","每條慢 64 倍但有 64 條，總量不變，換來符號長 64 倍。"],
+ ["OFDMA 讓單一裝置跑得更快。","OFDMA 提升的是同時服務多裝置的效率。"]
+],
+prac:[
+ ["某系統每秒送出 2,000,000 個符號，採用 16-QAM，資料速率為多少？",["4 Mbps","8 Mbps","32 Mbps","2 Mbps"],1,"16-QAM k = 4，2,000,000 × 4 = 8 Mbps。選 4 是把 k 當 2，選 32 是把 16 當位元數。","投影片"],
+ ["某裝置量到 RSSI −58 dBm、雜訊 −86 dBm，最高可採用哪一種調變？",["256-QAM","16-QAM","64-QAM","QPSK"],2,"SNR = 28 dB，≥ 25（64-QAM）但 < 31（256-QAM）。","投影片"],
+ ["某鏈路每秒可送出 90 Mbps（含檢查位元），編碼率 2/3，使用者實際得到多少？",["135 Mbps","60 Mbps","45 Mbps","30 Mbps"],1,"90 × 2/3 = 60 Mbps。135 是乘成 3/2。","投影片"],
+ ["通道寬度 40 MHz、使用 64 個子載波，子載波間隔為多少？",["312.5 kHz","625 kHz","1250 kHz","156.25 kHz"],1,"40,000 kHz ÷ 64 = 625 kHz。312.5 是 20 MHz 的答案。","投影片"],
+ ["以 R ≈ B × k × 編碼率估算：40 MHz、256-QAM、編碼率 3/4 的理論上限？",["320 Mbps","180 Mbps","240 Mbps","120 Mbps"],2,"k = 8，40 × 8 × 0.75 = 240 Mbps。","投影片"]
+],
+drill:[
+ ["256-QAM 每個符號可承載幾個位元？",["256","16","8","4"],2,"2⁸ = 256，k = 8。"],
+ ["某系統符號率 5,000,000 符號/秒，採用 QPSK，資料速率為？",["5 Mbps","10 Mbps","20 Mbps","2.5 Mbps"],1,"QPSK k = 2，5M × 2 = 10 Mbps。"],
+ ["量到 SNR 33 dB，依課堂門檻表最高可用哪種調變？",["1024-QAM","256-QAM","64-QAM","16-QAM"],1,"33 ≥ 31（256-QAM）但 < 37（1024-QAM）。"],
+ ["某次傳送共送出 800 位元，其中 600 位元是資料，編碼率為？",["1/4","4/3","2/3","3/4"],3,"600 ÷ 800 = 3/4。"],
+ ["80 MHz 通道使用 256 個子載波，子載波間隔為？",["312.5 kHz","625 kHz","78.125 kHz","3.2 µs"],0,"80,000 kHz ÷ 256 = 312.5 kHz。"],
+ ["子載波間隔 312.5 kHz 時，OFDM 符號（不含保護間隔）長度為？",["0.8 µs","3.2 µs","4.0 µs","0.05 µs"],1,"1 ÷ 312,500 = 3.2 µs；加 0.8 µs GI 才是 4.0 µs。"],
+ ["OFDM 對抗符號間干擾（ISI）的主要思路是？",["把回音濾掉","提高發射功率","把符號拉長，讓回音只佔一小部分","改用更高階調變"],2,"切成許多子載波，每個符號變長，再加保護間隔吸收回音。"],
+ ["CDMA 讓多個使用者共用同一段頻譜，靠的是什麼來區分？",["不同頻率","不同時槽","不同的碼","不同天線"],2,"CDMA 四塊完全重疊，以碼區分（像不同語言）。"],
+ ["MCS 7 對應的調變與編碼率為？",["16-QAM、1/2","64-QAM、2/3","64-QAM、5/6","256-QAM、5/6"],2,"MCS 7 = 64-QAM、5/6；MCS 9 才是 256-QAM 5/6。"],
+ ["以 R ≈ B × k × 編碼率估算：20 MHz、64-QAM、編碼率 5/6 的理論上限？",["100 Mbps","120 Mbps","90 Mbps","54 Mbps"],0,"20 × 6 × 5/6 = 100 Mbps。"]
+]},
+
+{ id:"u4", code:"U4", title:"天線、涵蓋與 MIMO", sub:"dBi、EIRP、甜甜圈場型、涵蓋門檻、分集、空間串流",
+keys:[
+ {h:"增益：重新分配，不是放大", html:`<ul><li>等向性天線：把能量平均輻射到所有方向的理想點，不存在，只當作「尺」。增益單位 <b>dBi</b>（i = isotropic）。</li><li>能量守恆：增益越高，波束越窄，主方向更強、其他方向更弱。像手電筒的反射罩。</li><li>高增益適合點對點，不適合涵蓋整間教室。</li></ul><div class="formula">增益每 +6 dB → 主方向距離 ×2</div><p>+3 dB ≈ ×1.4、+6 dB ×2、+12 dB ×4（U2 的 6 dB 規則反過來用）。</p>`},
+ {h:"EIRP：法規管的是它", html:`<div class="formula">EIRP = 發射功率 (dBm) + 天線增益 (dBi) − 饋線損耗 (dB)</div><p>只限制發射功率沒意義，接高增益天線就能超標；所以換高增益天線，發射功率就要調降。例：20 + 5 − 1 = 24 dBm；改 12 dBi → 31 dBm，超過 30 dBm 上限 1 dB。</p>`},
+ {h:"全向天線是甜甜圈", html:`<ul><li>「全向」是<b>水平面</b>全向，正上方、正下方是弱區（甜甜圈的洞）。</li><li>擺放方向決定涵蓋：天線垂直時，甜甜圈平面對準水平方向。樓上樓下收訊差常是站在洞裡。</li></ul>`},
+ {h:"涵蓋不是圓，談涵蓋先講門檻", html:`<ul><li>三個原因：走廊波導（拉長）、穿牆（切短）、多路徑（金屬櫃後陰影）。</li></ul><div class="tbl"><table><tr><th>用途</th><th>RSSI 門檻</th></tr><tr><td>僅需連得上</td><td class="n">−80 dBm</td></tr><tr><td>網頁、郵件</td><td class="n">−70 dBm</td></tr><tr><td>串流影片（業界常用）</td><td class="n">−67 dBm</td></tr><tr><td>語音、即時互動</td><td class="n">−65 dBm</td></tr></table></div><p>反推涵蓋：5 m 處 −55 dBm、門檻 −67 → 還能衰減 12 dB → 加倍 2 次 → 約 20 m。</p>`},
+ {h:"上行與下行不對稱", html:`<p>手機看得到 AP（下行）不代表 AP 聽得到手機（上行）。把 AP 功率開到最大沒用，手機的發射功率沒變，只是「看得到卻連不上」的區域變寬。</p>`},
+ {h:"空間分集", html:`<ul><li>多天線第一個用途是對抗多路徑：深衰減位置對不同天線不同，挑好的那根用。</li><li>提高的是<b>可靠度</b>，速率不變。</li></ul><div class="formula">天線最小間距 ≈ λ/2</div><p>2.4 GHz 6.25 cm、5 GHz 3 cm、6 GHz 2.5 cm。雙頻 AP 以波長較長的 2.4 GHz 為準。</p>`},
+ {h:"MIMO 與空間串流", html:`<ul><li>MIMO 空間多工：同時間、同頻率送多份不同資料（空間串流）。像開車道，不是切水管（OFDM 才是切水管）。</li><li>唯一不需要更多頻寬、也不需要更好 SNR 就能倍增速率的手段。</li></ul><div class="formula">串流數 = min(發射天線數, 接收天線數)</div><ul><li>瓶頸常在手機（多為 2 × 2）；4 × 4 AP 不會讓 2 × 2 手機變快。</li><li><b>反直覺</b>：MIMO 需要豐富的多路徑來分離串流，空曠操場效果反而比室內差。</li></ul>`},
+ {h:"四種多天線技術", html:`<div class="tbl"><table><tr><th>技術</th><th>做法</th><th>好處</th><th>條件</th></tr>
+ <tr><td>空間分集</td><td>同一份資料走多路</td><td>可靠度↑</td><td>間距 ≥ λ/2</td></tr>
+ <tr><td>空間多工 MIMO</td><td>不同資料走多路</td><td>速率倍增</td><td>多路徑豐富、兩端多天線</td></tr>
+ <tr><td>波束成形</td><td>控制相位集中能量</td><td>特定方向變強</td><td>AP 需知道使用者方向</td></tr>
+ <tr><td>MU-MIMO</td><td>不同串流給不同使用者</td><td>多人環境變好</td><td>使用者方向要分開</td></tr></table></div><p>波束成形靠軟體即時算相位，指向性天線是螺絲鎖死。MU-MIMO 切空間，OFDMA 切頻率，Wi-Fi 6 兩者並用。</p>`},
+ {h:"完整速率模型", html:`<div class="formula">R ≈ B × k × 編碼率 × 串流數</div><p>例：80 MHz、256-QAM、5/6：單串流 ≈ 533 Mbps；4 串流 ≈ 2133；手機 2 串流 ≈ 1066 Mbps。</p>`}
+],
+hot:[
+ ["★★★","EIRP 計算與是否超標","18 + 9 − 2 = 25 dBm。損耗要減。"],
+ ["★★★","串流數 = min(Tx, Rx)","8 × 8 AP 配 3 × 3 平板 → 3 個串流。"],
+ ["★★★","R ≈ B × k × 編碼率 × 串流數","40 MHz、64-QAM、3/4、2 串流 → 360 Mbps。"],
+ ["★★","增益差 → 涵蓋距離","4 → 10 dBi 差 6 dB → 距離 ×2。"],
+ ["★★","由門檻反推涵蓋距離","餘量 ÷ 6 = 加倍次數。"],
+ ["★★","天線最小間距 λ/2","6 GHz → 2.5 cm；雙頻取 2.4 GHz 的 6.25 cm。"],
+ ["★","分集 vs 多工、MIMO 為何需要多路徑","同一份資料 vs 不同資料；多路徑讓串流分得開。"]
+],
+traps:[
+ ["換一支 12 dBi 的高增益天線，訊號就會全面變強。","能量守恆，只是集中到窄方向；側面背面反而變弱。"],
+ ["全向天線所有方向都一樣強。","只有水平面全向，正上下方是弱區。"],
+ ["買 4 × 4 的 AP，2 × 2 的手機就會變快。","串流數取兩端較小者，仍是 2 個。"],
+ ["多路徑一律是壞事。","MIMO 需要多路徑才能分離串流。"],
+ ["AP 功率開到最大就能解決連不上。","上行受限於手機功率，開大 AP 功率沒用。"],
+ ["空間分集可以讓速率變快。","分集只提高可靠度，提高速率的是空間多工。"]
+],
+prac:[
+ ["某 AP 原用 4 dBi 天線，某方向可涵蓋 25 公尺；換成 10 dBi 並對準後約為多遠？",["35 公尺","50 公尺","100 公尺","25 公尺"],1,"增益差 6 dB → 距離 ×2 → 50 公尺。35 是當成線性加法。","投影片"],
+ ["發射功率 18 dBm、天線增益 9 dBi、饋線損耗 2 dB，EIRP 為多少？",["29 dBm","25 dBm","11 dBm","27 dBm"],1,"18 + 9 − 2 = 25 dBm。","投影片"],
+ ["5 公尺處 −55 dBm，門檻 −67 dBm，開放空間約可涵蓋到多遠？",["10 公尺","40 公尺","20 公尺","12 公尺"],2,"還可衰減 12 dB → 加倍 2 次 → 5 → 10 → 20 公尺。","投影片"],
+ ["某 AP 工作於 6 GHz，兩根天線的最小間距約為？",["5 公分","2.5 公分","6.25 公分","1.25 公分"],1,"λ = 5 cm，取一半 2.5 cm。","投影片"],
+ ["某 AP 為 8 × 8 MIMO、平板為 3 × 3 MIMO，可用空間串流數？",["8 個","11 個","3 個","24 個"],2,"min(8, 3) = 3。","投影片"],
+ ["40 MHz、64-QAM、編碼率 3/4、2 個串流的理論上限？",["180 Mbps","360 Mbps","480 Mbps","720 Mbps"],1,"40 × 6 × 0.75 × 2 = 360 Mbps。","投影片"]
+],
+drill:[
+ ["天線增益單位 dBi 中的 i 代表什麼？",["integrated","isotropic（等向性天線）","indoor","impedance"],1,"dBi 以等向性天線為基準。"],
+ ["天線增益提高 12 dB 並對準，主方向的涵蓋距離約變為幾倍？",["2 倍","12 倍","4 倍","1.4 倍"],2,"每 6 dB 距離 ×2，12 dB 是 2 次 → ×4。"],
+ ["發射功率 23 dBm、天線 6 dBi、饋線損耗 1 dB，法規上限 30 dBm，下列何者正確？",["EIRP 30 dBm，剛好等於上限","EIRP 28 dBm，未超標","EIRP 29 dBm，超標","EIRP 16 dBm，未超標"],1,"23 + 6 − 1 = 28 dBm，距上限還有 2 dB。"],
+ ["天線垂直安裝在天花板的 AP，站在它正下方訊號常常偏弱，原因是？",["正下方距離最遠","全向天線場型像甜甜圈，正下方是弱區","天花板吸收所有訊號","正下方多路徑最少"],1,"全向是水平全向，正上下方是甜甜圈的洞。"],
+ ["3 公尺處量到 −49 dBm，門檻 −67 dBm，開放空間約可涵蓋到多遠？",["12 公尺","18 公尺","24 公尺","48 公尺"],2,"餘量 18 dB → 加倍 3 次 → 3 → 6 → 12 → 24 公尺。"],
+ ["某 AP 同時支援 2.4 與 5 GHz，兩根天線至少要相距多少？",["3 公分","6.25 公分","12.5 公分","1.5 公分"],1,"以波長較長的 2.4 GHz 為準：12.5 ÷ 2 = 6.25 cm。"],
+ ["4 × 4 AP 連一台 1 × 1 的 IoT 裝置，可用幾個空間串流？",["1 個","4 個","5 個","2 個"],0,"min(4, 1) = 1。"],
+ ["MIMO 在空曠操場上效果反而比雜亂室內差，原因是？",["戶外雜訊大","缺乏多路徑，兩份訊號路徑特徵太像而分不開","戶外天線增益較低","戶外 SNR 太高"],1,"接收端靠不同路徑特徵分離串流，只有直達路徑時分不開。"],
+ ["下列哪一項多天線技術能「倍增速率」？",["空間分集","空間多工（MIMO）","增加天線間距","使用指向性天線"],1,"空間多工讓不同資料同時走多條路，速率隨串流數倍增。"],
+ ["80 MHz、1024-QAM、編碼率 5/6、2 個串流的理論上限約為？",["667 Mbps","1333 Mbps","1600 Mbps","800 Mbps"],1,"80 × 10 × 5/6 × 2 ≈ 1333 Mbps。"]
+]},
+
+{ id:"u5", code:"U5", title:"無線 MAC 基礎：CSMA/CA 與隱藏節點", sub:"DCF、CCA、IFS、退避、CW、RTS/CTS、有效速率",
+keys:[
+ {h:"為何無線不能邊送邊聽", html:`<ul><li>三個獨立原因：收發共用天線；自己的訊號比別人強十億倍；<b>碰撞發生在接收端</b>，發送端那裡沒有異常。</li><li>有線 CSMA/CD：容許碰撞事後補救，只浪費幾微秒。</li><li>無線 CSMA/CA：偵測不到，兩個訊框都送完才知道失敗，代價數百微秒 → 必須事前避免（CA = Collision Avoidance）。</li></ul>`},
+ {h:"DCF：沒有指揮者", html:`<ul><li>DCF（分散式）：每台依同一套規則自己判斷，<b>AP 也沒有特權</b>，也要聽、等、抽籤。</li><li>PCF（集中式，AP 點名）幾乎沒人實作；「由 AP 分配」到 Wi-Fi 6 才以排程形式普及。</li></ul>`},
+ {h:"CSMA/CA 四個動作", html:`<ol style="margin:0;padding-left:1.3em"><li><b>先聽（CCA）</b>：能量偵測門檻約 −62 dBm；訊號偵測（解得出前導碼）約 −82 dBm，低了 20 dB。干擾範圍比可用範圍大很多。</li><li><b>等 IFS</b>：長短就是優先權，SIFS &lt; PIFS &lt; DIFS。ACK 只等 SIFS，別人至少等 DIFS，所以 ACK 不會被插隊。</li><li><b>隨機退避</b>：避免大家同時數完 DIFS 一起開口。</li><li><b>等 ACK</b>：沒收到就重傳。</li></ol>`},
+ {h:"時槽與 DIFS", html:`<div class="formula">DIFS = SIFS + 2 × SlotTime　　PIFS = SIFS + 1 × SlotTime</div><div class="tbl"><table><tr><th>實體層</th><th>SIFS</th><th>Slot</th><th>DIFS</th></tr><tr><td>5 GHz OFDM</td><td class="n">16</td><td class="n">9</td><td class="n">34 µs</td></tr><tr><td>2.4 GHz OFDM</td><td class="n">10</td><td class="n">9</td><td class="n">28 µs</td></tr><tr><td>2.4 GHz DSSS</td><td class="n">10</td><td class="n">20</td><td class="n">50 µs</td></tr></table></div><p>時槽 = 來得及聽到別人開口的時間，所以每一級差一個時槽就能保證優先權。網路中有 802.11b 舊裝置時要用 20 µs 長時槽，大家一起變慢。</p>`},
+ {h:"退避與競爭視窗 CW", html:`<div class="formula">退避等待時間 = 抽中的整數 × SlotTime（不含 DIFS）</div><div class="formula">平均退避時間 = (CW ÷ 2) × SlotTime</div><ul><li>從 0～CW 抽整數，CWmin = 15；通道每閒置一個時槽減 1，歸零即送。</li><li>通道變忙時計數器<b>凍結</b>（保留剩餘值，不重抽）→ 等得久的下次較優先，這是公平性的來源。</li><li>抽到同一個數字必然碰撞。</li><li>失敗 → CW 加倍（15 → 31 → 63 → 127 → 255 → 511 → 1023）；成功 → 立刻重設回 15（刻意不對稱）。</li><li>重傳上限預設 7 次，仍失敗就丟棄、交給 TCP。七次平均退避累積約 9.1 ms。</li></ul><div class="tbl"><table><tr><th>第幾次</th><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">6</td><td class="n">7</td></tr><tr><th>CW</th><td class="n">15</td><td class="n">31</td><td class="n">63</td><td class="n">127</td><td class="n">255</td><td class="n">511</td><td class="n">1023</td></tr><tr><th>平均 µs</th><td class="n">67.5</td><td class="n">139.5</td><td class="n">283.5</td><td class="n">571.5</td><td class="n">1147.5</td><td class="n">2299.5</td><td class="n">4603.5</td></tr></table></div>`},
+ {h:"隱藏節點與 RTS/CTS", html:`<ul><li>隱藏節點：A、C 都聽得到 AP，彼此卻聽不到 → 載波感測聽的是發送端附近，碰撞卻在接收端。</li><li>調高靈敏度：調不到（牆太厚），調到了也不對（遠處無關傳輸也被判忙）。</li><li>RTS/CTS：<b>真正解決的是 CTS</b>，因為 CTS 由雙方都聽得到的 AP 發出。聽到的裝置設定 <b>NAV</b>（虛擬載波感測）。</li><li>代價約 80 µs（RTS 25 + SIFS 16 + CTS 25 + SIFS 16），所以設門檻、預設不啟用（常顯示 2347）。</li><li>暴露節點：聽到了但其實不該停；RTS/CTS 解決不了。</li></ul>`},
+ {h:"一次成功傳送的時間帳", html:`<div class="formula">總時間 = DIFS + 退避 + 資料（前導碼 + 位元數 ÷ 速率）+ SIFS + ACK</div><p>固定開銷：34 + 68 + 20 + 16 + 25 = <b>163 µs</b>，與訊框大小無關。</p><p>1500 B @ 54 Mbps：12000 ÷ 54 ≈ 222 µs → 34 + 68 + 242 + 16 + 25 = 385 µs。</p><div class="formula">有效速率 = 資料位元數 ÷ 總佔用時間</div><p>12000 ÷ 385 ≈ 31 Mbps（54 的 58%）。100 位元組只剩約 8%。</p>`},
+ {h:"人多時與三層診斷", html:`<ul><li>人越多：空等變短，但碰撞增加更快 → 總量縮水（1 台 31、16 台 26、50 台 22 Mbps）。</li></ul><div class="formula">每台平均速率 ≈ 該人數下的有效總量 ÷ 裝置數</div><ul><li>三層原因：① 訊號弱 → 實體層速率低（U2、U4）② MAC 固定開銷（5.5）③ 人多碰撞與分攤（5.6）。第三層要靠加 AP、分散通道。</li><li>同頻道兩部 AP 是排隊；部分重疊是互相破壞（解不出前導碼 → 退回 −62 dBm 能量偵測 → 誤判閒置）→ 2.4 GHz 只用 1、6、11。</li><li>數列：<b>90 → 54 → 31 → 26 → 1.6</b>（實體層、MAC、碰撞、再除以 16 人）。</li></ul>`},
+ {h:"EDCA 優先權", html:`<div class="formula">AIFS = SIFS + 時槽數 × SlotTime　（DIFS 就是時槽數 = 2）</div><div class="tbl"><table><tr><th>類別</th><th>用途</th><th>時槽數</th><th>CWmin</th></tr><tr><td>AC_VO</td><td>語音</td><td class="n">2</td><td class="n">3</td></tr><tr><td>AC_VI</td><td>影音</td><td class="n">2</td><td class="n">7</td></tr><tr><td>AC_BE</td><td>一般</td><td class="n">3</td><td class="n">15</td></tr><tr><td>AC_BK</td><td>背景</td><td class="n">7</td><td class="n">15</td></tr></table></div><p>不是插隊，是把等待時間與退避範圍調小。</p>`}
+],
+hot:[
+ ["★★★","DIFS／PIFS 計算","2.4 GHz：10 + 2 × 9 = 28 µs。"],
+ ["★★★","退避時間 vs 完整等待","抽 6 → 54 µs；完整等待再加 DIFS。"],
+ ["★★★","CW 加倍後的平均退避","15 → 31 → 63，第 3 次 (63 ÷ 2) × 9 = 283.5 µs。"],
+ ["★★★","一次傳送總佔用時間與有效速率","1000 B → 311 µs → 26 Mbps。"],
+ ["★★★","隱藏節點：關鍵是 CTS","最常考也最常錯。"],
+ ["★★","每台分到的速率","用「該人數下」的總量去除：28 ÷ 10 = 2.8 Mbps。"],
+ ["★","CCA 兩個門檻、RTS/CTS 為何預設不啟用、暴露節點","−62／−82 dBm；多花約 80 µs。"]
+],
+traps:[
+ ["通道變忙時，退避計數器要重新抽一個數字。","是凍結、保留剩餘值，閒置後繼續倒數。"],
+ ["沒收到 ACK 就表示發生了碰撞。","只能確定交握沒完成；可能是碰撞、訊號弱、干擾或 ACK 遺失。"],
+ ["RTS/CTS 能解決隱藏節點，是因為 RTS 讓大家安靜。","隱藏的 C 聽不到 A 的 RTS，靠的是 AP 發出的 CTS。"],
+ ["CW 失敗後由 15 加倍成 30。","CW 是 2ⁿ − 1：15 → 31 → 63。"],
+ ["AP 是 Wi-Fi 的指揮者，負責分配誰先送。","DCF 中 AP 沒有特權，也要搶。"],
+ ["分享器寫 54 Mbps，使用者就拿得到 54 Mbps。","那是實體層速率；扣掉 MAC 開銷只剩約 31 Mbps。"],
+ ["16 台時每台速率 = 31 ÷ 16。","要用 16 台時的總量（約 26 Mbps）去除，碰撞已吃掉一部分。"]
+],
+prac:[
+ ["2.4 GHz 裝置 SIFS = 10 µs、SlotTime = 9 µs，DIFS 為多少？",["19 µs","28 µs","37 µs","20 µs"],1,"10 + 2 × 9 = 28 µs。19 是 PIFS。","投影片"],
+ ["5 GHz 裝置 SlotTime = 9 µs、DIFS = 34 µs，抽中 6，退避等待時間為？",["54 µs","60 µs","88 µs","135 µs"],0,"6 × 9 = 54 µs。88 是加了 DIFS 的完整等待。","投影片"],
+ ["同一裝置連續失敗兩次，第三次嘗試的平均退避時間約為？",["139.5 µs","567 µs","283.5 µs","270 µs"],2,"CW 15 → 31 → 63，(63 ÷ 2) × 9 = 283.5 µs。","投影片"],
+ ["802.11a、54 Mbps、1000 位元組，DIFS 34、退避 68、前導碼 20、SIFS 16、ACK 25 µs，總佔用時間？",["243 µs","148 µs","291 µs","311 µs"],3,"8000 ÷ 54 ≈ 148，+20 = 168；34 + 68 + 168 + 16 + 25 = 311 µs。","投影片"],
+ ["承上，1000 位元組、總佔用 311 µs，有效速率約為？",["54 Mbps","26 Mbps","48 Mbps","38 Mbps"],1,"8000 ÷ 311 ≈ 26 Mbps。","投影片"],
+ ["某 802.11a AP 在 10 台同時下載時總量約 28 Mbps，平均每台約多少？",["28 Mbps","1.6 Mbps","2.8 Mbps","5.4 Mbps"],2,"28 ÷ 10 = 2.8 Mbps。","投影片"]
+],
+drill:[
+ ["5 GHz：SIFS = 16 µs、SlotTime = 9 µs，PIFS 為多少？",["25 µs","34 µs","18 µs","43 µs"],0,"PIFS = SIFS + 1 個時槽 = 16 + 9 = 25 µs。"],
+ ["2.4 GHz DSSS（SIFS 10 µs、SlotTime 20 µs）的 DIFS 為？",["30 µs","50 µs","28 µs","40 µs"],1,"10 + 2 × 20 = 50 µs。"],
+ ["5 GHz 裝置（DIFS 34 µs、Slot 9 µs）抽中 4，通道全程閒置，含 DIFS 的完整等待為？",["36 µs","70 µs","43 µs","79 µs"],1,"退避 4 × 9 = 36 µs，加 DIFS 34 = 70 µs。"],
+ ["第 4 次嘗試時 CW 與平均退避（Slot 9 µs）分別為？",["120、540 µs","127、571.5 µs","63、283.5 µs","127、1143 µs"],1,"15→31→63→127；(127 ÷ 2) × 9 = 571.5 µs。"],
+ ["退避倒數途中通道變忙，計數器會怎樣？",["歸零立刻發送","重新抽一個數字","凍結，保留剩餘值","加倍"],2,"凍結並保留剩餘值，閒置後由剩餘值繼續倒數。"],
+ ["A 與 C 互相聽不到、都要送給 AP。真正讓 C 知道要安靜的是？",["A 送出的 RTS","AP 送出的 CTS","C 自己的 CCA","A 送出的 ACK"],1,"C 聽不到 A，但聽得到 AP 的 CTS，並據此設定 NAV。"],
+ ["CCA 的「訊號偵測」門檻（約 −82 dBm）比「能量偵測」（約 −62 dBm）低 20 dB，原因是？",["訊號偵測比較省電","能解碼的 Wi-Fi 訊號知道還要忙多久，即使微弱也值得禮讓","能量偵測只用於 5 GHz","法規規定"],1,"解得出前導碼就知道對方還要佔用多久，所以低門檻也禮讓。"],
+ ["5 GHz 中 AC_BK（7 個時槽）的 AIFS 為？（SIFS 16、Slot 9 µs）",["34 µs","79 µs","63 µs","72 µs"],1,"16 + 7 × 9 = 79 µs。"],
+ ["關於 RTS/CTS 的敘述，何者正確？",["預設一律啟用","能解決暴露節點問題","每次傳送約多花 80 µs，因此預設不啟用","能讓訊框免於所有碰撞"],2,"RTS 25 + SIFS 16 + CTS 25 + SIFS 16 ≈ 80 µs；暴露節點它解決不了。"],
+ ["無線網路採用 CSMA/CA 而非 CSMA/CD，下列何者不是原因？",["收發共用天線","自己的訊號比別人強太多，聽不到","碰撞發生在接收端","無線訊號傳播速度比光速慢"],3,"無線訊號以光速傳播；前三項才是無法碰撞偵測的原因。"]
+]},
+
+{ id:"u6", code:"U6", title:"Wi-Fi 架構、訊框格式與連線流程", sub:"BSS／ESS、SSID／BSSID、訊框類別、To/From DS、掃描、省電、漫遊",
+keys:[
+ {h:"STA、AP 與分享器", html:`<ul><li>STA：任何具 802.11 介面的裝置。AP：無線與有線之間的<b>橋，只轉送、不路由</b>。</li><li>家用分享器 = AP + 交換器 + 路由器（NAT）+ DHCP 伺服器。</li><li>STA 彼此不直接通訊，同教室兩支手機互傳也要經 AP（好處：只要聽得到 AP；AP 成為集中管理點）。</li></ul>`},
+ {h:"BSS、DS、ESS、IBSS", html:`<div class="tbl"><table><tr><th>名稱</th><th>組成</th><th>識別</th></tr><tr><td>BSS</td><td>一個 AP 介面 + 它的 STA</td><td>BSSID（通常為 AP 介面 MAC）</td></tr><tr><td>DS</td><td>串起 AP 的網路（通常是乙太網路交換器）</td><td></td></tr><tr><td>ESS</td><td>一或多個 BSS + DS，同一 SSID</td><td>SSID（ESSID）</td></tr><tr><td>IBSS</td><td>只有 STA、沒有 AP（ad hoc）</td><td>隨機 BSSID</td></tr></table></div><ul><li>一台雙頻 AP 設備 = 兩個無線介面 = 標準眼中的兩部 AP。</li><li>同一個 SSID 常對應多個 BSSID（同 ESS 多部 AP；雙頻同名）；一台設備也可有多個 BSSID。</li><li>Wi-Fi Direct 仍是「一台臨時當 AP」。</li><li>隱藏 SSID <b>不是安全措施</b>：BSSID 照樣廣播，連線時 SSID 以明文出現。</li></ul>`},
+ {h:"三大類訊框", html:`<div class="tbl"><table><tr><th>類別</th><th>Type</th><th>負責</th><th>例子</th></tr><tr><td>管理</td><td class="n">0</td><td>建立、維持、結束連線</td><td>Beacon、Probe、Authentication、Association</td></tr><tr><td>控制</td><td class="n">1</td><td>協助送達</td><td>RTS、CTS、ACK、PS-Poll、Block Ack</td></tr><tr><td>資料</td><td class="n">2</td><td>載運內容</td><td>Data、QoS Data、<b>Null（省電用）</b></td></tr></table></div><p>無線沒有線，在不在、加入、離開都要用訊框說出來 → 需要管理訊框。</p>`},
+ {h:"MAC 標頭（24 位元組，乙太網路 14）", html:`<ul><li><b>Frame Control</b>（2 B）：Type 2 bit、Subtype 4 bit、To DS、From DS、Retry、Power Management、More Data、Protected Frame。Beacon：<code>wlan.fc.type_subtype == 0x08</code>。</li><li><b>Duration</b>：預告還要佔用多久，別人用它設 NAV；資料訊框寫 SIFS + ACK ≈ 41 µs。</li><li>三個位址（各 6 B）。</li><li><b>Sequence Control</b>：序號 12 bit（0～4095）。重傳保留原序號並設 Retry = 1；收到重複仍回 ACK、丟內容。Retry 比例是訊號品質溫度計（<code>wlan.fc.retry == 1</code>）。</li></ul>`},
+ {h:"三個位址與 To DS／From DS", html:`<p>規則：<b>位址 1 = 空中接收者、位址 2 = 空中發送者、位址 3 = 空中看不見的另一端</b>。</p><div class="tbl"><table><tr><th>To</th><th>From</th><th>情境</th><th>位址 1</th><th>位址 2</th><th>位址 3</th></tr><tr><td class="n">0</td><td class="n">0</td><td>管理訊框</td><td>目的地</td><td>來源</td><td>BSSID</td></tr><tr><td class="n">1</td><td class="n">0</td><td>上行 STA→AP</td><td>BSSID(AP)</td><td>來源 STA</td><td>最終目的地</td></tr><tr><td class="n">0</td><td class="n">1</td><td>下行 AP→STA</td><td>目的地 STA</td><td>BSSID(AP)</td><td>原始來源</td></tr><tr><td class="n">1</td><td class="n">1</td><td>mesh</td><td>空中接收</td><td>空中發送</td><td>最終目的地（另有位址 4）</td></tr></table></div><ul><li>Beacon：位址 1 = ff:ff:ff:ff:ff:ff，位址 2、3 = BSSID。</li><li>ACK 只有位址 1，整個訊框 14 位元組。</li><li>AP 轉送時拆掉 802.11 標頭改包乙太網路訊框 → 有線端看手機像直接接網路線。</li></ul>`},
+ {h:"掃描與 Beacon", html:`<ul><li><b>被動掃描</b>：聽 AP 的 Beacon。<b>主動掃描</b>：送 Probe Request，AP 回 Probe Response（較快，手機常用）。</li><li>Beacon 內容是 TLV 資訊元素（IE）：SSID、Beacon Interval、Supported Rates、TIM、RSN… 舊裝置遇到看不懂的編號依長度跳過 → 向後相容。</li></ul><div class="formula">Beacon 間隔（ms）= TU 數 × 1.024　（1 TU = 1024 µs）</div><p>預設 100 TU = 102.4 ms，每秒約 10 個。</p><ul><li>Beacon 用最低速率送（2.4 GHz 1 Mbps、前導碼 192 µs；5 GHz 6 Mbps、前導碼 20 µs）。</li></ul><div class="formula">傳送時間 = 前導碼 + 位元數 ÷ 速率</div><div class="formula">佔用比例 = beacon 時間 × SSID 總數 ÷ 間隔</div><p>SSID 總數要算同通道所有聽得到的 AP。3 部 × 4 SSID 以 1 Mbps 送 ≈ 30%！對策：停用 802.11b 速率、限制 SSID 數。</p><div class="formula">掃描時間 ≈ 通道數 × 每通道停留時間</div><p>DFS 通道（與氣象雷達共用）只能被動掃描，每通道至少一個 beacon 間隔 → 5 GHz 網路常較晚出現。</p>`},
+ {h:"加入與離開網路", html:`<div class="tbl"><table><tr><th>步驟</th><th>訊框</th><th>類別</th></tr><tr><td>① 掃描</td><td>Beacon 或 Probe Req／Resp</td><td>管理</td></tr><tr><td>② 認證</td><td>Authentication × 2</td><td>管理</td></tr><tr><td>③ 關聯</td><td>Association Req／Resp（分配 AID）</td><td>管理</td></tr><tr><td>④ 四向交握</td><td>EAPOL × 4</td><td>資料</td></tr><tr><td>⑤ 取得 IP</td><td>DHCP × 4</td><td>資料</td></tr></table></div><ul><li>開放系統認證只剩形式；<b>WPA2 的密碼在四向交握才檢查</b>（例外：WPA3 SAE 在認證步驟驗密碼）。</li><li>換到同 ESS 另一部 AP 用 Reassociation。未完成關聯，AP 不轉送資料。</li><li>位址 1 是單一裝置就有 ACK；廣播（如 beacon）沒有。</li><li>Deauthentication／Disassociation 傳統上沒有保護，可被偽造踢人下線 → 802.11w PMF，WPA3 規定必須啟用。</li></ul>`},
+ {h:"省電：TIM 與 DTIM", html:`<ol style="margin:0;padding-left:1.3em"><li>睡前送 Power Management = 1（常用 Null 訊框）</li><li>AP 代收暫存</li><li>Beacon 的 <b>TIM</b> 以 <b>AID</b> 標記誰有資料</li><li>醒來送 PS-Poll 領取；More Data = 1 表示還有</li></ol><p>廣播／多播集中在 <b>DTIM beacon</b> 後送出。</p><div class="formula">醒來間隔 = beacon 間隔 × DTIM 週期</div><p>DTIM 越大越省電，但訊息延遲越久。</p>`},
+ {h:"漫遊", html:`<ul><li><b>換不換、換到哪由手機決定</b>，AP 只能接受、拒絕或踢掉。</li><li>手機常等 RSSI 跌破約 −70～−75 dBm 才找 → 黏著（sticky client），拖慢同 AP 下所有人。</li><li>AP 功率開到最大反而讓手機更不願意換；校園常適度調低 AP 功率。</li></ul><div class="tbl"><table><tr><th>標準</th><th>做什麼</th><th>縮短哪段</th></tr><tr><td>802.11k</td><td>提供鄰近 AP 清單</td><td>掃描（找）</td></tr><tr><td>802.11v</td><td>AP「建議」換 AP</td><td>決策（決定）</td></tr><tr><td>802.11r</td><td>事先處理好金鑰</td><td>重新交握（換）</td></tr></table></div>`}
+],
+hot:[
+ ["★★★","由 To DS／From DS 判讀位址","下行 0/1：位址 2 是 AP，位址 3 是原始來源。"],
+ ["★★★","TU 換算","150 TU × 1.024 = 153.6 ms。1 TU 不是 1 ms。"],
+ ["★★★","Beacon 傳送時間與佔用比例","前導碼 + 位元數 ÷ 速率；乘以 SSID 總數。"],
+ ["★★","DTIM 醒來間隔","102.4 × 4 = 409.6 ms。"],
+ ["★★","DFS 通道掃描時間","8 × 102.4 = 819.2 ms，只能被動。"],
+ ["★★","五個連線步驟與訊框類別","前三步管理訊框，後兩步資料訊框。"],
+ ["★","SSID vs BSSID、隱藏 SSID、802.11k/v/r","Null 屬資料訊框、ACK 只有位址 1。"]
+],
+traps:[
+ ["家裡的分享器就是 AP。","分享器是 AP + 交換器 + 路由器 + DHCP 的合體。"],
+ ["隱藏 SSID 比較安全。","BSSID 照樣廣播，連線時 SSID 明文出現；真正保護靠加密。"],
+ ["Authentication 就是輸入 Wi-Fi 密碼的那一步。","WPA2 的認證訊框沒有密碼，密碼在四向交握檢查。"],
+ ["100 TU 就是 100 ms。","1 TU = 1.024 ms，100 TU = 102.4 ms。"],
+ ["Null 訊框不帶資料，所以是控制訊框。","Null 屬於資料訊框（Type 2）。"],
+ ["AP 會決定手機漫遊到哪一部 AP。","決定權在手機；802.11v 也只是「建議」。"],
+ ["把每部 AP 功率開到最大就不會斷線。","手機更不願意換 AP，上行也沒改善。"]
+],
+prac:[
+ ["抓到資料訊框 To DS = 0、From DS = 1，位址 1 = 3c:…:10、位址 2 = 70:…:20、位址 3 = 00:…:30，何者正確？",["3c:…:10 是 AP，00:…:30 是最終目的地","70:…:20 是手機，00:…:30 是 AP","70:…:20 是 AP，00:…:30 是原始來源","00:…:30 是 AP，70:…:20 是原始來源"],2,"From DS = 1 是下行：位址 1 手機、位址 2 AP、位址 3 原始來源。","投影片"],
+ ["某 AP 的 beacon 間隔設為 150 TU，每隔多少毫秒送一個？",["150 ms","153.6 ms","15.36 ms","146.5 ms"],1,"150 × 1.024 = 153.6 ms。","投影片"],
+ ["5 GHz AP 以 6 Mbps 送 360 位元組的 beacon，前導碼約 20 µs，傳送時間約為？",["480 µs","80 µs","672 µs","500 µs"],3,"360 × 8 = 2880 位元 ÷ 6 = 480 µs，+20 = 500 µs。","投影片"],
+ ["第 1 通道聽得到 4 部 AP、每部 2 個 SSID，每個 beacon 約 2.6 ms，間隔 102.4 ms，beacon 約佔多少？",["10%","20%","2.5%","5%"],1,"SSID 總數 8，2.6 × 8 ÷ 102.4 ≈ 20%。","投影片"],
+ ["手機要被動掃描 8 個 DFS 通道，beacon 間隔 102.4 ms，至少要多久？",["160 ms","102.4 ms","800 ms","819.2 ms"],3,"8 × 102.4 = 819.2 ms。","投影片"],
+ ["beacon 間隔 102.4 ms、DTIM 週期 4，只在 DTIM beacon 醒來的手機每隔多久醒一次？",["307.2 ms","409.6 ms","102.4 ms","25.6 ms"],1,"102.4 × 4 = 409.6 ms。","投影片"]
+],
+drill:[
+ ["802.11 中 Type 值為 1 的是哪一類訊框？",["管理訊框","控制訊框","資料訊框","擴充訊框"],1,"0 管理、1 控制、2 資料。"],
+ ["省電用、不帶資料的 Null 訊框屬於哪一類？",["管理訊框","控制訊框","資料訊框","Beacon"],2,"Null 屬於資料訊框，題庫常考。"],
+ ["上行資料訊框（To DS = 1、From DS = 0）的位址 3 代表？",["AP 的 BSSID","發送的手機","最終目的地","廣播位址"],2,"上行：位址 1 AP、位址 2 手機、位址 3 最終目的地。"],
+ ["beacon 間隔 200 TU 等於多少毫秒？",["200 ms","195.3 ms","204.8 ms","20.48 ms"],2,"200 × 1.024 = 204.8 ms。"],
+ ["5 GHz 的 DFS 通道只能被動掃描，原因是？",["DFS 通道沒有 AP","與氣象雷達共用，法規要求先聽到 AP 的 beacon 才能發射","主動掃描會耗電","DFS 通道不支援 Probe 訊框格式"],1,"必須先確認沒有雷達、聽到 beacon 才能發送。"],
+ ["在 WPA2 網路中，你輸入的密碼是在哪一步被檢查？",["掃描","認證（Authentication）","關聯（Association）","四向交握（EAPOL）"],3,"開放系統認證只剩形式，密碼在四向交握檢查。"],
+ ["一台雙頻 AP 的 2.4 與 5 GHz 用同一個網路名稱，手機分析 App 會看到？",["1 個 SSID、1 個 BSSID","1 個 SSID、2 個 BSSID","2 個 SSID、1 個 BSSID","2 個 SSID、2 個 BSSID"],1,"同名所以 SSID 一個；兩個無線介面各有一個 BSSID。"],
+ ["802.11k、v、r 各自加速漫遊的哪一段？",["k 交握、v 掃描、r 決策","k 掃描、v 決策、r 重新交握","k 決策、v 交握、r 掃描","三者都只縮短掃描"],1,"k 給鄰近清單（掃描）、v 建議換 AP（決策）、r 事先處理金鑰（交握）。"],
+ ["2.4 GHz 主動掃描 13 個通道，每通道停 20 ms，掃一輪約需？",["260 ms","20 ms","1331 ms","130 ms"],0,"13 × 20 = 260 ms。"],
+ ["AP 用什麼在 beacon 的 TIM 中標示「誰有暫存資料」？",["MAC 位址","SSID","AID（關聯時分配的編號）","序號"],2,"TIM 是以 AID 為編號的位元表。"]
+]},
+
+{ id:"u7", code:"U7", title:"Wi-Fi 世代演進與效能", sub:"世代名稱、型號數字、6 GHz、加寬代價、聚合、效能異常、OFDMA、Wi-Fi 7",
+keys:[
+ {h:"世代名稱", html:`<div class="tbl"><table><tr><th>世代</th><th>IEEE</th><th>內部名稱</th><th>重點</th></tr><tr><td>Wi-Fi 4</td><td>802.11n</td><td>HT</td><td>High Throughput</td></tr><tr><td>Wi-Fi 5</td><td>802.11ac</td><td>VHT</td><td>Very High Throughput</td></tr><tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>HE</td><td>High Efficiency（人多時效率）</td></tr><tr><td>Wi-Fi 7</td><td>802.11be</td><td>EHT</td><td>Extremely High Throughput</td></tr><tr><td>Wi-Fi 8</td><td>802.11bn</td><td>UHR</td><td>Ultra High Reliability（穩）</td></tr></table></div><ul><li>IEEE 寫技術規格；Wi-Fi Alliance 做互通測試與認證，世代名稱是它的商標。</li><li><b>6E 仍是 802.11ax</b>，E = Extended，延伸的是 6 GHz 頻段。</li><li>Wi-Fi 7 認證必要：MLO、穿孔；320 MHz、4096-QAM 是選配。</li></ul>`},
+ {h:"向後相容", html:`<p>每種訊框前 20 µs 都是 802.11a/g 前導碼，舊裝置讀 L-SIG 得知長度就會等待。代價：前導碼變長（Wi-Fi 4 約 36、5 約 40、6 約 43 µs 以上）；連線取雙方都會的最高世代；有 802.11b 時要 CTS-to-self 保護機制。</p>`},
+ {h:"速率從哪來", html:`<div class="formula">規格最高 = B × k × 編碼率 × 串流數 × 該世代比例</div><div class="tbl"><table><tr><th>世代</th><th>最寬 B</th><th>k</th><th>比例</th><th>單串流</th><th>最多串流</th><th>規格最高</th></tr><tr><td>a/g</td><td class="n">20</td><td class="n">6</td><td class="n">0.60</td><td class="n">54</td><td class="n">1</td><td class="n">54 M</td></tr><tr><td>Wi-Fi 4</td><td class="n">40</td><td class="n">6</td><td class="n">0.75</td><td class="n">150</td><td class="n">4</td><td class="n">600 M</td></tr><tr><td>Wi-Fi 5</td><td class="n">160</td><td class="n">8</td><td class="n">0.81</td><td class="n">867</td><td class="n">8</td><td class="n">6.9 G</td></tr><tr><td>Wi-Fi 6</td><td class="n">160</td><td class="n">10</td><td class="n">0.90</td><td class="n">1201</td><td class="n">8</td><td class="n">9.6 G</td></tr><tr><td>Wi-Fi 7</td><td class="n">320</td><td class="n">12</td><td class="n">0.90</td><td class="n">2882</td><td class="n">8</td><td class="n">23 G</td></tr></table></div><p>54 → 2882 約 53 倍：<b>頻寬就佔 16 倍</b>，其他三項挖不動（4096-QAM 需約 43 dB SNR）。</p>`},
+ {h:"看懂產品上的數字", html:`<ul><li>裝置連線速度 = 單一串流速率 × 串流數（實體層，隨距離變）。</li><li>分享器型號（AX3000）≈ <b>各頻段最高速率總和</b>；AX = 802.11ax、BE = 802.11be。</li><li>AX3000 = 5 GHz 1201 × 2 = 2402 + 2.4 GHz 287 × 2 = 574 ≈ 3000。2 × 2 手機 80 MHz 只有 1201 Mbps。</li><li>一台裝置一次只連一個頻段（MLO 例外）。</li></ul>`},
+ {h:"6 GHz 與加寬通道的代價", html:`<ul><li>台灣 6 GHz：5945～6425 MHz，共 480 MHz（2023 年 8 月開放）；室內 23 dBm、室外 14 dBm。美國 1200 MHz。</li></ul><div class="formula">不重疊通道數 = 可用頻寬 ÷ 通道寬度（取整數）</div><p>台灣 480 MHz：20 MHz 24 個、40 → 12、80 → 6、160 → 3、320 → 1。</p><ul><li>代價一：通道少，容易和鄰居共用；160 MHz 只要一段 20 MHz 被佔就不能用（Wi-Fi 7 前導碼穿孔可跳過）。人多的地方窄通道反而快。</li><li>代價二：雜訊隨頻寬變寬，<b>通道每加倍 SNR 約 −3 dB</b>（功率總量不變）。</li></ul><p>例：20 MHz 時 SNR 31 → 80 MHz 剩 25 dB → 256-QAM 退到 64-QAM → B × k 160 → 480，只有 3 倍。</p>`},
+ {h:"速率越快，固定開銷越吃重", html:`<div class="formula">有效速率 = 位元數 ÷（固定開銷 163 µs + 位元數 ÷ 速率）</div><p>600 Mbps 送 1500 B：20 µs 資料 + 163 = 183 µs → 66 Mbps（11%）。不聚合時天花板 12000 ÷ 163 ≈ <b>74 Mbps</b>。</p>`},
+ {h:"訊框聚合與 Block Ack", html:`<ul><li><b>A-MPDU</b>（Wi-Fi 4 起）：多個 MPDU 首尾相接，每個子訊框有自己的標頭與 FCS，只付一次固定開銷。</li><li><b>A-MSDU</b>：多個上層封包裝進一個 MPDU，共用標頭與 FCS，一個錯整個重送。</li><li><b>Block Ack</b>：收完整批回一個，位元表 1 = 收到、0 = 遺失，只重傳 0。視窗：Wi-Fi 4/5 64、Wi-Fi 6 256、Wi-Fi 7 1024。<code>0x19</code></li></ul><div class="formula">總佔用時間 = 固定開銷 + N × 每個訊框資料時間</div><p>600 Mbps：N = 1 → 66 Mbps；N = 8 → 323 µs、297 Mbps；N = 32 → 803 µs、478 Mbps；N = 64 → 1443 µs、532 Mbps。限制：一次最長約 5.5 ms、要湊得成一批、同一 EDCA 類別（Wi-Fi 4 起需 WMM）。</p>`},
+ {h:"效能異常：慢的拖慢所有人", html:`<p>CSMA/CA 給的是相同的<b>次數</b>，不是相同的時間。</p><div class="formula">每台速率 ≈ 一個訊框位元數 ÷ 一輪時間（各台佔用時間相加）</div><p>54 Mbps（385 µs）+ 6 Mbps（2163 µs）= 2548 µs → 每台 4.7 Mbps，快的從 31 掉到 4.7。對策：停用低速率、AP 夠密、空中時間公平性（廠商功能）。</p>`},
+ {h:"Wi-Fi 6 的多人技術", html:`<ul><li><b>OFDMA</b>：AP 依 EDCA 搶到 TXOP → 送 Trigger（誰、哪個 RU、多久）→ 被點名者在各自 RU 同時送 → 多使用者 Block Ack。<b>沒有取消搶通道</b>。RU 26 子載波約 2 MHz，20 MHz 最多 9 個。MU EDCA：被排程過的裝置改用保守參數讓 AP 多排程。</li><li><b>BSS Coloring</b>：1～63 的顏色寫在 HE 前導碼，鄰居（OBSS）可用較高門檻（−82～−62 dBm），但要降功率（空間重用）。</li><li><b>TWT</b>：與 AP 個別約定醒來時間，適合 IoT。</li></ul><div class="tbl"><table><tr><th>技術</th><th>切什麼</th><th>最適合</th></tr><tr><td>訊框聚合</td><td>攤開銷（同一接收端）</td><td>下載、影片</td></tr><tr><td>MU-MIMO</td><td>切空間</td><td>少數大流量</td></tr><tr><td>OFDMA</td><td>切頻率（RU）</td><td>很多小封包</td></tr><tr><td>BSS Coloring</td><td>分辨鄰居</td><td>AP 很密</td></tr><tr><td>TWT</td><td>錯開醒來時間</td><td>省電、IoT</td></tr></table></div>`},
+ {h:"Wi-Fi 6E、7、8", html:`<ul><li><b>6E</b>：好處是頻寬多與<b>沒有舊裝置</b>（無保護機制、無 1 Mbps beacon、規定 WPA3 與 PMF）。限制：穿牆差、只有 6E/7 裝置能用、通道多掃描慢（RNR 在 2.4/5 GHz beacon 告知 6 GHz 位置；PSC 優先掃描通道）。</li><li><b>Wi-Fi 7</b>：320 MHz（只在 6 GHz，台灣 1 個）、4096-QAM（k = 12）、<b>MLO</b>（一次關聯、多條鏈路，降低延遲）、前導碼穿孔與 Multi-RU。</li><li><b>Wi-Fi 8</b>：802.11bn（UHR），最高速率與 Wi-Fi 7 相同約 23 Gbps，重心轉向穩定、低延遲、AP 協調。</li></ul>`},
+ {h:"三層診斷的新世代解法", html:`<div class="tbl"><table><tr><th>層次</th><th>問題</th><th>解法</th></tr><tr><td>第一層</td><td>訊號弱、低 MCS</td><td>MIMO、波束成形</td></tr><tr><td>第二層</td><td>固定開銷</td><td>聚合 + Block Ack</td></tr><tr><td>第三層</td><td>人多</td><td>OFDMA、MU-MIMO、Coloring、TWT、MLO</td></tr><tr><td>頻譜</td><td>通道不夠</td><td>6 GHz</td></tr></table></div><p>數列：3000（型號）→ 2402（5 GHz 最高）→ 1201（手機連線）→ 約 69（不聚合）→ 約 956 Mbps（聚合 64 個）。</p>`}
+],
+hot:[
+ ["★★★","型號數字 = 各頻段最高速率加總","5765 + 2882 + 688 ≈ BE9300。"],
+ ["★★★","有效速率 = 位元數 ÷（163 + 資料時間）","1201 Mbps 不聚合 → 12000 ÷ 173 ≈ 69 Mbps。"],
+ ["★★★","聚合後總佔用時間","163 + N × 資料時間；16 個 → 483 µs。"],
+ ["★★★","效能異常每台速率","(385 + 1163) → 12000 ÷ 1548 ≈ 7.8 Mbps。"],
+ ["★★","可用頻寬 ÷ 通道寬度","1200 ÷ 160 = 7.5 → 7 個（不能四捨五入）。"],
+ ["★★","通道每加倍 SNR −3 dB","20 → 160 MHz 加倍 3 次 → −9 dB。"],
+ ["★★","世代名稱對照與 6E","Wi-Fi 6 = 802.11ax = HE；6E 不是新標準。"],
+ ["★","OFDMA／Coloring／TWT／MLO 各解決什麼","人多小封包／鄰居太密／省電／延遲。"]
+],
+traps:[
+ ["Wi-Fi 6E 是比 Wi-Fi 6 更新的標準。","6E 仍是 802.11ax，只是多了 6 GHz 頻段。"],
+ ["AX3000 表示每台裝置可達 3000 Mbps。","是各頻段最高速率加總；手機一次只連一個頻段且通常只有 2 串流。"],
+ ["速率變 11 倍，有效速率也變 11 倍。","固定開銷 163 µs 不變，不聚合時 600 Mbps 只有約 66 Mbps。"],
+ ["1200 ÷ 160 = 7.5，所以可切 8 個 160 MHz 通道。","剩下 80 MHz 放不下一個 160 MHz，只能 7 個。"],
+ ["通道越寬一定越快。","通道少易撞鄰居，且每加倍 SNR −3 dB；人多處窄通道反而快。"],
+ ["OFDMA 取消了搶通道。","AP 仍要依 EDCA 搶到通道，只分配它搶到的時間。"],
+ ["標示 Wi-Fi 7 一定支援 320 MHz。","320 MHz 與 4096-QAM 是選配；MLO 才是必要。"],
+ ["換 Wi-Fi 7 分享器家裡一定變快。","手機若只支援 Wi-Fi 6、網路方案只有 300 Mbps，瓶頸不在分享器。"]
+],
+prac:[
+ ["某 Wi-Fi 7 三頻分享器：6 GHz 最高 5765、5 GHz 2882、2.4 GHz 688 Mbps，型號數字最可能是？",["BE5800","BE9300","BE8600","BE3600"],1,"5765 + 2882 + 688 = 9335 ≈ 9300。","投影片"],
+ ["美國 6 GHz 共 1200 MHz，全部用 160 MHz 通道最多可切幾個？",["8 個","3 個","14 個","7 個"],3,"1200 ÷ 160 = 7.5，取整數 7。","投影片"],
+ ["20 MHz 時 SNR 28 dB，改用 160 MHz（發射功率總量不變），SNR 約為？",["19 dB","10 dB","4 dB","25 dB"],0,"加倍 3 次，28 − 9 = 19 dB。","投影片"],
+ ["Wi-Fi 6 手機以 1201 Mbps 送 1500 位元組（資料約 10 µs），固定開銷 163 µs，不聚合，有效速率約？",["697 Mbps","74 Mbps","69 Mbps","1081 Mbps"],2,"12000 ÷ (163 + 10) ≈ 69 Mbps。","投影片"],
+ ["600 Mbps、每個 1500 位元組資料 20 µs、固定開銷 163 µs，聚合 16 個，總佔用時間約？",["320 µs","483 µs","2928 µs","183 µs"],1,"163 + 16 × 20 = 483 µs。","投影片"],
+ ["兩台輪流各送一個 1500 位元組：54 Mbps 每次 385 µs、12 Mbps 每次 1163 µs，每台約分到？",["15.6 Mbps","10.3 Mbps","3.9 Mbps","7.8 Mbps"],3,"12000 ÷ (385 + 1163) ≈ 7.8 Mbps。","投影片"]
+],
+drill:[
+ ["Wi-Fi 6 對應哪一個 IEEE 標準？",["802.11n","802.11ac","802.11ax","802.11be"],2,"Wi-Fi 4/5/6/7 = n/ac/ax/be。"],
+ ["關於 Wi-Fi 6E 的敘述，何者正確？",["是 802.11be 的別名","仍是 802.11ax，多了 6 GHz 頻段","E 代表 Enhanced 調變","只能用 2.4 GHz"],1,"6E 的 E 是 Extended，延伸的是頻段。"],
+ ["台灣 6 GHz（480 MHz）若全部用 80 MHz 通道，可切幾個？",["3 個","6 個","12 個","24 個"],1,"480 ÷ 80 = 6。"],
+ ["20 MHz 時 SNR 30 dB，改用 40 MHz（發射功率總量不變），SNR 約為？",["24 dB","33 dB","27 dB","15 dB"],2,"加倍 1 次 → −3 dB → 27 dB。"],
+ ["600 Mbps、每個 1500 位元組資料 20 µs、固定開銷 163 µs，聚合 8 個的總佔用時間？",["160 µs","323 µs","1464 µs","183 µs"],1,"163 + 8 × 20 = 323 µs。"],
+ ["兩台輪流各送一個 1500 位元組：54 Mbps 每次 385 µs、24 Mbps（資料 500 µs + 開銷 163 µs），每台約分到？",["11.5 Mbps","18.1 Mbps","31 Mbps","5.7 Mbps"],0,"24 Mbps 那台佔 663 µs，一輪 1048 µs，12000 ÷ 1048 ≈ 11.5 Mbps。"],
+ ["Wi-Fi 6 的 Block Ack 視窗大小為？",["64","128","256","1024"],2,"Wi-Fi 4/5 為 64、Wi-Fi 6 為 256、Wi-Fi 7 為 1024。"],
+ ["A-MSDU 相較 A-MPDU 的主要缺點是？",["需要更多 DIFS","共用一個 FCS，一個錯就整個重送","不能用於下載","每個子訊框都要 ACK"],1,"A-MSDU 共用標頭與 FCS；A-MPDU 每個子訊框有自己的 FCS。"],
+ ["教室裡五十支手機各自只傳少量小封包，Wi-Fi 6 哪項技術最能提升效率？",["MLO","4096-QAM","OFDMA","320 MHz 通道"],2,"OFDMA 讓 AP 一次服務多台小封包裝置，共付一次開銷。"],
+ ["Wi-Fi 7 認證中屬於「必要」功能的是？",["320 MHz 通道","4096-QAM","MLO（多鏈路操作）","8 個空間串流"],2,"MLO 與穿孔是必要；320 MHz、4096-QAM 是選配。"]
+]}
+];
+
+/* 模擬考 50 題：依 U1→U7 分布 */
+const MOCK = [
+ ["u1","3 GHz 電磁波的波長為多少？",["1 公分","10 公分","30 公分","3 公分"],1,"3×10⁸ ÷ 3×10⁹ = 0.1 m = 10 公分。"],
+ ["u1","頻寬 160 MHz、頻譜效率 5 bit/s/Hz，資料速率為？",["32 Mbps","165 Mbps","800 Mbps","8 Gbps"],2,"160×10⁶ × 5 = 800 Mbps。"],
+ ["u1","中心頻率 5180 MHz、頻寬 20 MHz 的通道，佔用範圍為？",["5160～5200 MHz","5170～5190 MHz","5180～5200 MHz","5150～5250 MHz"],1,"5180 ± 10 MHz。"],
+ ["u1","下列哪一項使用免授權頻段？",["4G LTE","5G NR","NB-IoT","LoRaWAN"],3,"LoRaWAN 用免授權 sub-GHz（台灣約 923 MHz）；NB-IoT 是授權。"],
+ ["u1","依涵蓋範圍由小到大排列，何者正確？",["WLAN < WPAN < WMAN < WWAN","WPAN < WLAN < WMAN < WWAN","WPAN < WMAN < WLAN < WWAN","WWAN < WMAN < WLAN < WPAN"],1,"WPAN 約 10 m、WLAN 約 100 m、WMAN 數公里、WWAN 數十公里以上。"],
+ ["u1","某頻段為 5725～5850 MHz，若用 20 MHz 通道可切出幾個不重疊通道？",["6 個","5 個","7 個","125 個"],0,"125 ÷ 20 = 6.25，取 6 個。"],
+ ["u1","「載波頻率決定 ____，頻寬決定 ____」，空格依序為？",["速率、距離","位置（傳多遠）、寬度（跑多快）","干擾、功率","天線長度、波長"],1,"載波頻率是位置，影響傳播距離；頻寬是寬度，決定速率。"],
+ ["u2","23 dB 相當於功率幾倍？",["23 倍","46 倍","200 倍","2000 倍"],2,"23 = 10 + 10 + 3 → 10 × 10 × 2 = 200 倍。"],
+ ["u2","1 W 以 dBm 表示為多少？",["0 dBm","10 dBm","30 dBm","1000 dBm"],2,"1 W = 1000 mW = 10³ → 30 dBm。"],
+ ["u2","兩個 dBm 值相減（例如 −70 dBm − (−95 dBm)），結果的單位是？",["dBm","dB","mW","dBi"],1,"dBm − dBm = dB，例如 SNR。"],
+ ["u2","Pt 15 dBm、Gt 3 dB、Gr 3 dB、路徑損失 75 dB，接收功率為？",["−54 dBm","−60 dBm","−48 dBm","−96 dBm"],0,"15 + 3 + 3 − 75 = −54 dBm。"],
+ ["u2","10 公尺處 −40 dBm，無遮蔽下移動到 160 公尺處約為？",["−136 dBm","−64 dBm","−58 dBm","−70 dBm"],1,"10→20→40→80→160 共 4 次 × 6 = 24 dB → −64 dBm。"],
+ ["u2","兩條路徑長度相差半個波長時，疊加的結果最可能是？",["同相增強","反相抵銷","頻率加倍","沒有影響"],1,"路徑差半波長時相位相反，訊號互相抵銷（2.4 GHz 約 6 cm）。"],
+ ["u2","雜訊水準 −90 dBm，若要 SNR 達 25 dB，訊號至少要多強？",["−115 dBm","−65 dBm","−25 dBm","−75 dBm"],1,"SNR = 訊號 − 雜訊 → 訊號 = −90 + 25 = −65 dBm。"],
+ ["u3","1024-QAM 每個符號承載幾個位元？",["1024","32","10","12"],2,"2¹⁰ = 1024，k = 10。"],
+ ["u3","符號率 250,000 符號/秒，採用 64-QAM，資料速率為？",["1.5 Mbps","16 Mbps","250 kbps","1 Mbps"],0,"250,000 × 6 = 1.5 Mbps。"],
+ ["u3","RSSI −55 dBm、雜訊 −90 dBm，最高可用哪種調變？",["64-QAM","256-QAM","1024-QAM","16-QAM"],1,"SNR = 35 dB，≥ 31（256-QAM）但 < 37（1024-QAM）。"],
+ ["u3","某鏈路送出速率 120 Mbps，編碼率 5/6，使用者得到多少？",["144 Mbps","100 Mbps","20 Mbps","96 Mbps"],1,"120 × 5/6 = 100 Mbps。"],
+ ["u3","Wi-Fi 6 在 20 MHz 通道使用 256 個子載波，子載波間隔為？",["312.5 kHz","78.125 kHz","156.25 kHz","12.8 µs"],1,"20,000 ÷ 256 = 78.125 kHz（符號長度 12.8 µs）。"],
+ ["u3","FSK 調變改變的是什麼？",["每個位元的時間長度","載波的頻率","載波的振幅","資料速率"],1,"FSK 改變載波頻率，位元時間長度不變。"],
+ ["u3","OFDM 的子載波彼此緊貼卻互不干擾，帶來的好處是？",["不需要保護頻帶，更省頻譜","不需要調變","不受多路徑影響","可以不用天線"],0,"正交使子載波可緊貼，省下傳統 FDMA 的保護頻帶。"],
+ ["u4","把全向天線換成高增益指向性天線，下列敘述何者正確？",["所有方向都變強","能量集中到主方向，其他方向變弱","總能量變大","涵蓋範圍一定變成圓形"],1,"增益是重新分配能量，不是放大。"],
+ ["u4","發射功率 17 dBm、天線增益 8 dBi、饋線損耗 1 dB，EIRP 為？",["26 dBm","24 dBm","10 dBm","25 dBm"],1,"17 + 8 − 1 = 24 dBm。"],
+ ["u4","法規限制 EIRP 而非只限制發射功率，原因是？",["發射功率無法量測","只限發射功率的話，接高增益天線就能輕易超標","EIRP 比較好算","天線增益不影響輻射"],1,"EIRP 才反映主方向實際射出的強度。"],
+ ["u4","5 GHz 天線分集所需的最小天線間距約為？",["6 公分","3 公分","6.25 公分","1.5 公分"],1,"λ = 6 cm，λ/2 = 3 cm。"],
+ ["u4","4 × 4 AP 連 3 × 3 筆電，80 MHz、256-QAM、編碼率 5/6，理論上限約為？",["2133 Mbps","1600 Mbps","533 Mbps","1066 Mbps"],1,"串流數 min(4,3) = 3；80 × 8 × 5/6 × 3 ≈ 1600 Mbps。"],
+ ["u4","手機顯示有訊號格數卻連不上，最可能的原因是？",["AP 功率太低","上下行不對稱：手機發射功率小，AP 聽不到手機","手機天線太多","SSID 被隱藏"],1,"格數只反映下行，連線需要雙向都通。"],
+ ["u4","MU-MIMO 與 OFDMA 都能同時服務多位使用者，兩者的差別是？",["MU-MIMO 切空間，OFDMA 切頻率","MU-MIMO 切頻率，OFDMA 切時間","兩者完全相同","MU-MIMO 切碼，OFDMA 切空間"],0,"MU-MIMO 用不同方向的串流；OFDMA 分配不同 RU。"],
+ ["u5","無線網路無法使用碰撞偵測的原因中，最根本、與有線最不同的一點是？",["無線訊框比較長","碰撞發生在接收端，發送端那裡沒有異常","無線沒有 MAC 位址","無線不需要 ACK"],1,"有線碰撞時整條線電壓異常；無線碰撞只發生在接收端。"],
+ ["u5","ACK 只需等 SIFS，其他裝置至少要等 DIFS，這個設計的目的是？",["讓 ACK 不會被其他傳輸插隊","讓 ACK 傳得比較快","減少前導碼","節省電力"],0,"IFS 長短就是優先權，SIFS 最短，ACK 永遠先開口。"],
+ ["u5","5 GHz 裝置（SlotTime 9 µs）抽中 10，通道全程閒置，退避等待時間為？",["90 µs","124 µs","100 µs","19 µs"],0,"10 × 9 = 90 µs（不含 DIFS）。"],
+ ["u5","CWmin = 15、SlotTime = 9 µs，第一次失敗後第二次嘗試的平均退避為？",["67.5 µs","135 µs","139.5 µs","279 µs"],2,"CW = 31，(31 ÷ 2) × 9 = 139.5 µs。"],
+ ["u5","RTS/CTS 能解決隱藏節點，卻預設不啟用，主要原因是？",["會增加碰撞","每次傳送多約 80 µs 開銷，沒有隱藏節點時反而降低吞吐量","AP 不支援","只能用在 2.4 GHz"],1,"判斷依據只有現場有沒有隱藏節點。"],
+ ["u5","一次傳送佔用通道 400 µs，送出 1500 位元組，有效速率為？",["37.5 Mbps","30 Mbps","3.75 Mbps","54 Mbps"],1,"12000 ÷ 400 µs = 30 Mbps。"],
+ ["u5","8 台同時下載時量得總量約 27 Mbps，平均每台約多少？",["27 Mbps","3.4 Mbps","6.75 Mbps","216 Mbps"],1,"27 ÷ 8 ≈ 3.4 Mbps。"],
+ ["u5","2.4 GHz 實務上只用 1、6、11 通道，與 CCA 相關的原因是？",["部分重疊的 AP 解不出彼此前導碼，只能用較高的能量門檻，會誤判閒置而互相破壞","1、6、11 的功率較高","其他通道被微波爐佔用","法規只開放這三個"],0,"同頻是排隊；部分重疊是互相破壞。"],
+ ["u6","ESS 以什麼來識別？",["BSSID","SSID（ESSID）","AID","MAC 位址"],1,"ESS 用 SSID 識別，每個 BSS 用 BSSID。"],
+ ["u6","下列哪一個是管理訊框？",["ACK","RTS","Beacon","QoS Data"],2,"Beacon 屬管理訊框；ACK、RTS 是控制，QoS Data 是資料。"],
+ ["u6","下行資料訊框（To DS = 0、From DS = 1）的位址 2 是？",["手機","AP 的 BSSID","原始來源","廣播位址"],1,"位址 2 永遠是空中發送者，下行時就是 AP。"],
+ ["u6","Beacon 訊框的位址 1 是？",["AP 的 BSSID","ff:ff:ff:ff:ff:ff（廣播）","路由器 MAC","最近一台手機"],1,"Beacon 廣播給所有人。"],
+ ["u6","beacon 間隔 120 TU 等於多少毫秒？",["120 ms","117.2 ms","122.88 ms","12.288 ms"],2,"120 × 1.024 = 122.88 ms。"],
+ ["u6","5 GHz AP 以 6 Mbps 送 240 位元組 beacon，前導碼 20 µs，傳送時間為？",["340 µs","320 µs","60 µs","2132 µs"],0,"240 × 8 = 1920 ÷ 6 = 320，+ 20 = 340 µs。"],
+ ["u6","beacon 間隔 102.4 ms、DTIM 週期 2，只在 DTIM 醒來的手機醒來間隔為？",["51.2 ms","102.4 ms","204.8 ms","307.2 ms"],2,"102.4 × 2 = 204.8 ms。"],
+ ["u7","Wi-Fi 5 對應的標準與內部名稱為？",["802.11n、HT","802.11ac、VHT","802.11ax、HE","802.11be、EHT"],1,"Wi-Fi 5 = 802.11ac（VHT）。"],
+ ["u7","Wi-Fi 6 雙頻分享器：5 GHz 最高 1201 Mbps、2.4 GHz 最高 574 Mbps，型號最可能是？",["AX1200","AX1800","AX3000","AX5400"],1,"1201 + 574 = 1775 ≈ 1800。"],
+ ["u7","台灣 6 GHz 480 MHz，用 160 MHz 通道可切幾個？",["2 個","3 個","4 個","6 個"],1,"480 ÷ 160 = 3。"],
+ ["u7","20 MHz 時 SNR 35 dB，改用 160 MHz（功率總量不變），SNR 約為？",["26 dB","29 dB","17 dB","11 dB"],0,"加倍 3 次 × 3 dB = 9 dB → 26 dB。"],
+ ["u7","不使用聚合時，一次送一個 1500 位元組的訊框，有效速率的天花板約為？（固定開銷 163 µs）",["54 Mbps","74 Mbps","163 Mbps","1201 Mbps"],1,"資料時間最多縮到 0，12000 ÷ 163 ≈ 74 Mbps。"],
+ ["u7","1201 Mbps（每個 1500 位元組資料 10 µs），聚合 64 個，總佔用時間為？",["640 µs","803 µs","11072 µs","173 µs"],1,"163 + 64 × 10 = 803 µs（有效速率約 956 Mbps）。"],
+ ["u7","Wi-Fi 6E 的 6 GHz 頻段，最重要的價值在於？",["穿牆能力最好","沒有舊裝置需要遷就（無保護機制、無 1 Mbps beacon）","可以用 WEP 加密","一定有 320 MHz"],1,"6 GHz 乾淨，且規定 WPA3。"]
+];
+
+const FORMULAS = [
+ ["U1",[["c = f × λ","頻率與波長成反比；2.4 GHz → 12.5 cm"],["偶極 λ/2、單極 λ/4","天線長度"],["fc − B/2 ～ fc + B/2","佔用頻率範圍"],["R = B × η","速率 = 頻寬 × 頻譜效率"],["通道數 = 總頻寬 ÷ 通道寬","取整數"]]],
+ ["U2",[["衰減 ≈ 6 dB × 加倍次數","開放空間"],["3 dB = 2 倍、10 dB = 10 倍","dB 相加 = 倍數相乘"],["0 dBm = 1 mW","dBm 基準"],["dBm ± dB = dBm；dBm − dBm = dB","單位規則"],["Pr = Pt + Gt + Gr − L","鏈路預算"],["餘裕 = Pr − 靈敏度",""],["SNR = 訊號 − 雜訊","單位 dB"]]],
+ ["U3",[["速率 = 符號率 × k",""],["M = 2ᵏ","QPSK 2、16-QAM 4、64-QAM 6、256-QAM 8、1024-QAM 10"],["編碼率 = 資料位元 ÷ 送出位元",""],["子載波間隔 = 頻寬 ÷ 子載波數","20 MHz ÷ 64 = 312.5 kHz"],["符號長度 = 1 ÷ 間隔","3.2 µs + GI 0.8 = 4.0 µs"],["R ≈ B × k × 編碼率","54 = 90 × 0.75 × 0.8"]]],
+ ["U4",[["+6 dB 增益 → 距離 ×2","主方向"],["EIRP = Pt + G − 饋線損耗",""],["天線最小間距 ≈ λ/2","2.4 GHz 6.25 cm、5 GHz 3 cm"],["串流數 = min(Tx, Rx)",""],["R ≈ B × k × 編碼率 × 串流數","完整速率模型"]]],
+ ["U5",[["DIFS = SIFS + 2 × Slot","5 GHz 34、2.4 OFDM 28、DSSS 50 µs"],["PIFS = SIFS + 1 × Slot",""],["退避 = 抽中數 × Slot","不含 DIFS"],["平均退避 = (CW ÷ 2) × Slot","CW 15→31→63…1023"],["總時間 = DIFS + 退避 + 資料 + SIFS + ACK","固定開銷 163 µs"],["有效速率 = 位元數 ÷ 總佔用時間",""],["每台 ≈ 該人數下總量 ÷ 裝置數",""],["AIFS = SIFS + 時槽數 × Slot","EDCA"]]],
+ ["U6",[["Beacon 間隔 = TU × 1.024 ms","100 TU = 102.4 ms"],["傳送時間 = 前導碼 + 位元數 ÷ 速率","µs；速率代 Mbps 數字"],["佔用比例 = beacon 時間 × SSID 總數 ÷ 間隔",""],["掃描時間 ≈ 通道數 × 停留時間",""],["醒來間隔 = beacon 間隔 × DTIM 週期",""]]],
+ ["U7",[["型號 ≈ 各頻段最高速率總和","AX3000 = 2402 + 574"],["通道數 = 可用頻寬 ÷ 通道寬","台灣 6 GHz 480 MHz"],["每加倍頻寬 SNR −3 dB",""],["有效 = 位元數 ÷ (163 + 位元數 ÷ 速率)","天花板 74 Mbps"],["聚合總時間 = 163 + N × 資料時間",""],["每台 ≈ 位元數 ÷ 一輪時間","效能異常"]]]
+];
+
+/* 讓正解平均分散在 A～D：把選項循環移位，順序本身不變 */
+function spread(q,oi,ai,target){const o=q[oi],a=q[ai],sh=(a-target+4)%4;q[oi]=o.slice(sh).concat(o.slice(0,sh));q[ai]=target;}
+U.forEach((u,ui)=>u.drill.forEach((q,i)=>spread(q,1,2,(i*3+ui)%4)));
+MOCK.forEach((q,i)=>spread(q,2,3,(i*3+1)%4));
+
+/* ---------- 狀態 ---------- */
+const store = {
+  get(k,d){try{const v=localStorage.getItem("wnrev:"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("wnrev:"+k,JSON.stringify(v))}catch(e){}}
+};
+const answers = store.get("ans",{});   // key -> picked index
+let mockState = store.get("mock",{picks:{},submitted:false});
+let tabByUnit = store.get("tabs",{});
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s);
+const K = "ABCD";
+
+/* ---------- 導覽 ---------- */
+function renderNav(cur){
+  const cu=U.find(u=>u.id===cur);
+  const a=(id,l)=>`<a href="#${id}" class="${id===cur?'on':''} ${id==='mock'?'mock':''}">${l}</a>`;
+  $("#nav").innerHTML=a("home","總覽")+`<button class="grp ${cu||cur==='formula'?'on':''}" id="grpbtn" aria-expanded="false" aria-controls="upanel">${cu?"第一次段考 · "+cu.code:cur==='formula'?"第一次段考 · 公式":"第一次段考"} ▾</button>`+a("mock","模擬考");
+  $("#ulinks").innerHTML=U.map(u=>`<a href="#${u.id}" class="${u.id===cur?'on':''}"><b>${u.code}</b><span>${u.title}</span></a>`).join("")+`<a href="#formula" class="${cur==='formula'?'on':''}"><b>公式</b><span>U1～U7 公式速查</span></a>`;
+  $("#upanel").hidden=true;
+}
+
+/* ---------- 題目卡 ---------- */
+function qCard(key,i,q,opts={}){
+  const [text,options,ans,exp,src]=q;
+  const picked = opts.mock ? mockState.picks[key] : answers[key];
+  const reveal = opts.mock ? mockState.submitted : picked!==undefined;
+  const optHtml = options.map((o,j)=>{
+    let cls="opt";
+    if(reveal){ if(j===ans) cls+=" right"; else if(j===picked) cls+=" wrong"; }
+    else if(j===picked) cls+=" pick";
+    return `<button class="${cls}" data-k="${key}" data-j="${j}" ${reveal?'disabled':''}><span class="k">${K[j]}</span><span>${esc(o)}</span></button>`;
+  }).join("");
+  let expHtml="";
+  if(reveal){
+    const ok = picked===ans;
+    const v = picked===undefined ? `<span class="v no">未作答</span>` : ok?`<span class="v ok">答對</span>`:`<span class="v no">答錯，正解 ${K[ans]}</span>`;
+    expHtml=`<div class="exp">${v}${esc(exp)}</div>`;
+  }
+  const tag = src?`<span class="tag">${src}</span>`:"";
+  const utag = opts.unit?`<span class="tag">${opts.unit}</span>`:"";
+  return `<div class="q" id="q-${key}"><div class="qh"><span class="qn">${String(i+1).padStart(2,"0")}</span><span class="qt">${esc(text)}${tag}${utag}</span></div><div class="opts">${optHtml}</div>${expHtml}</div>`;
+}
+function setScore(prefix,list){
+  let done=0,ok=0; list.forEach((q,i)=>{const p=answers[prefix+i]; if(p!==undefined){done++; if(p===q[2]) ok++;}});
+  return {done,ok,total:list.length};
+}
+
+/* ---------- 頁面 ---------- */
+function viewHome(){
+  const cards=U.map(u=>{
+    const a=setScore(u.id+"-p-",u.prac), b=setScore(u.id+"-d-",u.drill);
+    return `<a class="ucard" href="#${u.id}"><span class="code">${u.code}</span><span class="t">${u.title}</span><span class="s">${u.sub}</span><span class="p"><span>練習 ${a.ok}/${a.total}</span><span>加練 ${b.ok}/${b.total}</span></span></a>`;
+  }).join("");
+  const m = mockState.submitted ? `上次得分 ${mockScore().ok}/${MOCK.length}` : `${MOCK.length} 題，涵蓋 U1～U7`;
+  return `<section class="hero">
+    <span class="eyebrow">Midterm · Week 8</span>
+    <h1>無線網路期中考複習</h1>
+    <p class="lede">七個單元的重點整理、常考重點、易錯知識，每單元有課堂隨堂練習原題，再加 10 題同題型新題；最後一份 ${MOCK.length} 題模擬考。</p>
+    <div class="facts"><span>範圍 <b>U1～U7</b></span><span>題型 <b>單選題</b></span><span>計算 <b>一律單步驟</b></span><span>需背 <b>3 dB、10 dB、M = 2ᵏ</b></span></div>
+    <div class="spectrum" aria-hidden="true"><span style="background:var(--accent)"></span><span style="background:var(--hot)"></span><span style="background:var(--warn)"></span><span style="background:var(--ok)"></span><span style="background:var(--accent)"></span><span style="background:var(--hot)"></span><span style="background:var(--warn)"></span></div>
+  </section>
+  <section class="group"><h2>第一次段考<small>範圍 U1–U7 · ${U.length} 個單元</small></h2><div class="ugrid">${cards}
+    <a class="ucard" href="#formula"><span class="code">公式</span><span class="t">第一次段考公式速查</span><span class="s">U1～U7 所有計算式一頁看完</span></a></div></section>
+  <section class="group"><h2>考前衝刺</h2><div class="ugrid">
+    <a class="ucard mockc" href="#mock"><span class="code">MOCK</span><span class="t">期中模擬考</span><span class="s">${m}</span></a>
+  </div></section>
+  <div class="how"><h3>建議讀法</h3><ol>
+    <li>每個單元先看「重點整理」，再看「常考重點」與「易錯知識」。</li>
+    <li>做「練習題」（課堂原題），錯了回頭看重點。</li>
+    <li>再做「加練 10 題」確認自己會換題型。</li>
+    <li>七個單元都做完後，一次寫完模擬考，交卷後看各單元得分，針對弱的單元重讀。</li>
+  </ol>
+  <p class="lede" style="font-size:14px">課程大綱寫期中考 40 題、U7 投影片最後一頁寫 50 題，以老師公告為準。作答紀錄只存在這台裝置的瀏覽器裡。</p></div>`;
+}
+
+function viewUnit(u){
+  const idx=U.indexOf(u);
+  const tab=tabByUnit[u.id]||"keys";
+  const tabs=[["keys","重點整理",u.keys.length],["hot","常考重點",u.hot.length],["traps","易錯知識",u.traps.length],["prac","練習題",u.prac.length],["drill","加練 10 題",u.drill.length]];
+  let body="";
+  if(tab==="keys") body=u.keys.map((k,i)=>`<section class="sec"><h3><span class="num">${u.code}.${i+1}</span>${k.h}</h3>${k.html}</section>`).join("");
+  if(tab==="hot") body=`<div class="hotlist">${u.hot.map(h=>`<div class="hot"><span class="stars">${h[0]}</span><div class="b"><b>${h[1]}</b><span>${h[2]}</span></div></div>`).join("")}</div><p class="lede" style="margin-top:14px;font-size:14px">★ 越多代表投影片備註中越常強調「期中考會出／一定會出／Moodle 會考」。</p>`;
+  if(tab==="traps") body=`<div class="traps">${u.traps.map(t=>`<div class="trap"><div class="w">${t[0]}</div><div class="r">${t[1]}</div></div>`).join("")}</div>`;
+  if(tab==="prac"||tab==="drill"){
+    const list = tab==="prac"?u.prac:u.drill, pre=u.id+(tab==="prac"?"-p-":"-d-");
+    const s=setScore(pre,list);
+    body=`<div class="qbar"><span class="score">${s.ok} / ${s.total} 答對 · 已作答 ${s.done}</span><span class="hint">${tab==="prac"?"課堂隨堂練習原題（紙本考試選項順序會不同，記內容不記字母）":"依同題型新出的 10 題，點選答案立即看解析"}</span><button class="btn" data-reset="${pre}" data-n="${list.length}">重做</button></div>
+    <div class="qlist">${list.map((q,i)=>qCard(pre+i,i,q)).join("")}</div>
+    ${tab==="prac"?`<div class="next"><span></span><a href="#" data-tab="drill">接著做加練 10 題 →</a></div>`:""}`;
+  }
+  const prev=U[idx-1], next=U[idx+1];
+  return `<div class="uhead"><span class="eyebrow">${u.code} · 第 ${idx+1} 週</span><h1>${u.title}</h1><p class="lede">${u.sub}</p></div>
+  <div class="tabs" role="tablist">${tabs.map(([id,l,n])=>`<button role="tab" aria-selected="${id===tab}" class="${id===tab?'on':''}" data-tab="${id}">${l}<span class="n">${n}</span></button>`).join("")}</div>
+  ${body}
+  <div class="next">${prev?`<a href="#${prev.id}">← ${prev.code} ${prev.title}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${next.code} ${next.title} →</a>`:`<a href="#mock">去寫模擬考 →</a>`}</div>`;
+}
+
+function viewFormula(){
+  return `<div class="uhead"><span class="eyebrow">第一次段考 · U1–U7</span><h1>第一次段考公式速查</h1><p class="lede">考試的計算題一律單步驟。這頁把七個單元的式子集中在一起，考前最後看一遍。</p></div>
+  ${FORMULAS.map(([c,fs])=>`<section class="sec"><h3>${c}　${U.find(u=>u.code===c).title}</h3><div class="tbl"><table>${fs.map(f=>`<tr><td class="n" style="white-space:normal;font-weight:700">${f[0]}</td><td>${f[1]}</td></tr>`).join("")}</table></div></section>`).join("")}`;
+}
+
+function mockScore(){
+  let ok=0; const per={}; U.forEach(u=>per[u.id]={ok:0,n:0});
+  MOCK.forEach((q,i)=>{per[q[0]].n++; if(mockState.picks["m"+i]===q[4]){ok++;per[q[0]].ok++;}});
+  return {ok,per};
+}
+function viewMock(){
+  const answered=Object.keys(mockState.picks).length;
+  let head="";
+  if(mockState.submitted){
+    const {ok,per}=mockScore();
+    head=`<div class="result"><div class="big">${ok}<small> / ${MOCK.length} 題　${Math.round(ok/MOCK.length*100)} 分</small></div>
+    <div class="bars">${U.map(u=>{const p=per[u.id];const r=p.n?p.ok/p.n:0;return `<div class="barrow"><a href="#${u.id}">${u.code}</a><div class="track"><div class="fill" style="width:${r*100}%"></div></div><span>${p.ok}/${p.n}</span></div>`}).join("")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="onlyWrong">只看錯題</button><button class="btn" id="showAll">顯示全部</button><button class="btn pri" id="redo">重新作答</button></div></div>`;
+  }
+  const list=MOCK.map((q,i)=>qCard("m"+i,i,[q[1],q[2],q[3],q[4]],{mock:true,unit:q[0].toUpperCase()})).join("");
+  return `<div class="uhead"><span class="eyebrow">Mock exam</span><h1>期中模擬考</h1><p class="lede">${MOCK.length} 題單選，範圍 U1～U7，題目都是新題（沒有和練習題重複）。全部寫完再交卷，交卷後顯示各單元得分與解析。</p></div>
+  ${head}
+  <div class="qlist" id="mocklist">${list}</div>
+  ${mockState.submitted?"":`<div class="sticky-submit"><button class="btn pri" id="submit">交卷</button><span class="prog">已作答 ${answered} / ${MOCK.length}</span><span class="prog" id="warn"></span></div>`}`;
+}
+
+/* ---------- 路由 ---------- */
+function route(){
+  const h=(location.hash||"#home").slice(1);
+  const u=U.find(x=>x.id===h);
+  const id = u?h:(["formula","mock"].includes(h)?h:"home");
+  renderNav(id);
+  $("#app").innerHTML = u?viewUnit(u): id==="formula"?viewFormula(): id==="mock"?viewMock(): viewHome();
+  document.title = u?`${u.code} ${u.title}｜無線網路期中複習`: id==="mock"?"模擬考｜無線網路期中複習":"無線網路期中複習";
+}
+function rerenderKeep(){const y=window.scrollY; route(); window.scrollTo(0,y);}
+
+document.addEventListener("click",e=>{
+  const g=e.target.closest("#grpbtn");
+  if(g){ const p=$("#upanel"); p.hidden=!p.hidden; g.setAttribute("aria-expanded",String(!p.hidden)); return; }
+  if(!e.target.closest("#upanel")) $("#upanel").hidden=true;
+  const opt=e.target.closest(".opt");
+  if(opt && !opt.disabled){
+    const k=opt.dataset.k, j=+opt.dataset.j;
+    if(k.startsWith("m")){ mockState.picks[k]=j; store.set("mock",mockState); }
+    else { answers[k]=j; store.set("ans",answers); }
+    rerenderKeep(); return;
+  }
+  const t=e.target.closest("[data-tab]");
+  if(t){ e.preventDefault(); const h=location.hash.slice(1); tabByUnit[h]=t.dataset.tab; store.set("tabs",tabByUnit); route(); window.scrollTo(0,0); return; }
+  const r=e.target.closest("[data-reset]");
+  if(r){ const p=r.dataset.reset,n=+r.dataset.n; for(let i=0;i<n;i++) delete answers[p+i]; store.set("ans",answers); rerenderKeep(); return; }
+  if(e.target.id==="submit"){
+    const left=MOCK.length-Object.keys(mockState.picks).length;
+    const w=$("#warn");
+    if(left>0 && w && !w.dataset.armed){ w.textContent=`還有 ${left} 題沒寫，再按一次交卷`; w.dataset.armed="1"; return; }
+    mockState.submitted=true; store.set("mock",mockState); route(); window.scrollTo(0,0); return;
+  }
+  if(e.target.id==="redo"){ mockState={picks:{},submitted:false}; store.set("mock",mockState); route(); window.scrollTo(0,0); return; }
+  if(e.target.id==="onlyWrong"){ MOCK.forEach((q,i)=>{const el=document.getElementById("q-m"+i); if(el) el.hidden = mockState.picks["m"+i]===q[4];}); return; }
+  if(e.target.id==="showAll"){ document.querySelectorAll("#mocklist .q").forEach(el=>el.hidden=false); return; }
+});
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+route();
+</script>
+
+</body></html>
