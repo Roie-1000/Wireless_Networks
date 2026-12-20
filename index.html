@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>無線網路期中複習</title>
+<title>無線網路段考複習</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="無線網路段考複習：期中 U1–U7、期末 U5–U8、U11、U12 重點整理、練習題、問答計算題無限出題、模擬考">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -152,11 +153,11 @@ footer{color:var(--muted);font-size:13px;padding-block:24px;border-top:1px solid
 </style>
 
 <header class="bar"><div class="wrap">
-  <a class="brand" href="#home">無線網路期中複習<small>U1–U7</small></a>
+  <a class="brand" href="#home">無線網路段考複習<small>期中＋期末</small></a>
   <nav class="chips" id="nav"></nav>
 </div><div class="upanel" id="upanel" hidden><div class="wrap" id="ulinks"></div></div></header>
 <main class="wrap" id="app"></main>
-<footer><div class="wrap">內容依課程投影片 U01～U07 與課程大綱整理。題目中標示「投影片」者為課堂隨堂練習原題，其餘為依同題型新出的題目。</div></footer>
+<footer><div class="wrap">內容依課程投影片 U01～U08、U11、U12、期末簡答／計算題練習與課程大綱整理。題目中標示「投影片」者為課堂隨堂練習原題，其餘為依同題型新出的題目。</div></footer>
 
 <script>
 /* ---------- 資料 ---------- */
@@ -620,28 +621,492 @@ const store = {
   get(k,d){try{const v=localStorage.getItem("wnrev:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("wnrev:"+k,JSON.stringify(v))}catch(e){}}
 };
+/* 期中＋期末的頁面邏輯 */
+/* ---------- 第二次段考：新單元 ---------- */
+const U2 = [
+{ id:"u8", code:"U8", wk:9, title:"Wi-Fi 安全：WEP、WPA2、WPA3 與 802.1X", sub:"三個目標、WEP 為何失敗、PMK／PTK、四向交握、WPA3 SAE、企業版 802.1X",
+keys:[
+ {h:"無線安全要做到的三件事", html:`<div class="tbl"><table><tr><th>目標</th><th>意思</th><th>擋什麼</th></tr>
+ <tr><td>機密性</td><td>別人收得到也看不懂（加密）</td><td>竊聽</td></tr>
+ <tr><td>完整性</td><td>內容被改過能被發現（MIC）</td><td>竄改、重放</td></tr>
+ <tr><td>身分驗證</td><td>確認對方是誰（密碼、憑證）</td><td>冒充、蹭網、假 AP</td></tr></table></div><p>無線訊號範圍內有網卡就收得到，所以加密是必要的，不是加分項。</p>`},
+ {h:"WEP → WPA → WPA2：一路補洞", html:`<div class="tbl"><table><tr><th></th><th>加密</th><th>完整性</th><th>重點</th></tr>
+ <tr><td>WEP</td><td>RC4</td><td>CRC-32</td><td>24 位元 IV 很快重複；CRC 是線性的，擋不住竄改 → <b>等於沒加密</b></td></tr>
+ <tr><td>WPA（TKIP）</td><td>仍是 RC4</td><td>Michael MIC</td><td>2003 年的過渡方案，舊硬體<b>韌體升級</b>即可；每封換金鑰、加序號防重放</td></tr>
+ <tr><td>WPA2</td><td>AES（CCMP）</td><td>CCMP 內建 MIC</td><td>目前主流；設定選 <code>psk2+ccmp</code></td></tr>
+ <tr><td>WPA3</td><td>AES</td><td>—</td><td>SAE 取代 PSK、強制 PMF</td></tr></table></div><ul><li>WPA2 只加密資料內容，<b>標頭（位址）仍是明文</b>：CSMA/CA 要讓每台裝置都看得懂 Duration 和位址才能運作。</li></ul>`},
+ {h:"路由器選項怎麼選", html:`<div class="formula">WPA3 ＞ WPA2-PSK（AES/CCMP） ＞ TKIP ＞ WPA ＞ WEP ＞ 開放</div><ul><li>看到 TKIP、WEP 就不要選；混合模式（WPA2/WPA3）是給舊裝置的過渡。</li><li>WPA3 另有 192 位元模式給企業／政府用。</li></ul>`},
+ {h:"WPA2-PSK 兩層金鑰", html:`<div class="formula">PMK = PBKDF2（密碼, SSID）</div><div class="formula">PTK = f（PMK, ANonce, SNonce, AP 的 MAC, 手機的 MAC）</div><ul><li><b>PMK</b>：只由密碼與 SSID 決定 → 兩樣都沒變，PMK 就不會變；SSID 當鹽，所以改 SSID 也會讓 PMK 改變。</li><li><b>PTK</b>：每次連線雙方各出一個隨機數（ANonce、SNonce）→ 每次連線的 PTK 都不同，別台手機也算不出你的 PTK。</li><li>實際加密資料用的是 PTK，不是密碼本身。</li></ul>`},
+ {h:"四向交握", html:`<div class="tbl"><table><tr><th>步驟</th><th>方向</th><th>內容</th></tr>
+ <tr><td class="n">①</td><td>AP → 手機</td><td>ANonce（手機收到後就能算出 PTK）</td></tr>
+ <tr><td class="n">②</td><td>手機 → AP</td><td>SNonce ＋ 用 PTK 算的 <b>MIC</b>（AP 算出同一把 PTK 驗 MIC，對了就證明手機知道密碼）</td></tr>
+ <tr><td class="n">③</td><td>AP → 手機</td><td>AP 的 MIC（換手機確認 AP 也有正確密碼）＋群組金鑰 GTK</td></tr>
+ <tr><td class="n">④</td><td>手機 → AP</td><td>確認，開始加密傳輸</td></tr></table></div><p><b>密碼與 PMK 從不在空中出現</b>，空中只看得到兩個隨機數與 MIC。</p>`},
+ {h:"WPA2-PSK 的弱點與 WPA3", html:`<ul><li>WPA2-PSK 弱點：攻擊者側錄一次四向交握，就能回家<b>離線猜密碼</b>（每猜一個算一次 MIC 比對）。對策：長而隨機的密碼，或改用 WPA3。</li><li><b>SAE</b>（Dragonfly 交握）：每猜一次密碼都必須和 AP 真的互動一次 → 無法離線暴力猜；並提供<b>前向保密</b>（密碼日後外洩，過去錄下的流量也解不開）。</li><li><b>OWE</b>（Enhanced Open）：開放網路也幫每個人加密，防旁人竊聽；但<b>不驗證 AP 身分</b>，假 AP 仍可能存在 → 還是要 HTTPS。</li></ul>`},
+ {h:"企業版：802.1X 三個角色", html:`<div class="tbl"><table><tr><th>角色</th><th>是誰</th><th>做什麼</th></tr>
+ <tr><td>Supplicant（請求者）</td><td>手機、筆電</td><td>提出帳號／憑證</td></tr>
+ <tr><td>Authenticator（認證者）</td><td>AP</td><td><b>只轉手</b>，不判斷對錯；通過前只放行 EAP</td></tr>
+ <tr><td>Authentication Server</td><td>RADIUS 伺服器</td><td>真正查帳號、決定放不放行</td></tr></table></div><ul><li>EAP-TLS：雙方都用憑證，最安全。PEAP／EAP-TTLS：先建 TLS 隧道再傳帳密。</li><li>一定要<b>驗證伺服器憑證</b>，否則可能把帳密交給假 AP。</li><li>每人每次連線各有不同金鑰；離職只要停用帳號。例：eduroam。</li></ul>`},
+ {h:"實務設定建議", html:`<ul><li>關閉 WPS（PIN 可被暴力破解）。</li><li>開啟 PMF（802.11w，保護管理訊框，防偽造解除認證踢人）；WPA3 強制開啟。</li><li>隱藏 SSID 沒有安全效果，不必做。</li><li>訪客網路與內網隔離；定期更新 AP 韌體。</li></ul>`}
+],
+hot:[
+ ["★★★","PMK 與 PTK 的材料","PMK＝密碼＋SSID；PTK＝PMK＋ANonce＋SNonce＋兩個 MAC。期末問答題必考。"],
+ ["★★★","四向交握怎麼證明知道密碼","靠 MIC：用 PTK 算出 MIC，對方算出同一把 PTK 才驗得過；密碼從不在空中傳。"],
+ ["★★★","WEP 為什麼失敗","24 位元 IV 重複＋RC4 弱點＋CRC-32 擋不住竄改。"],
+ ["★★","WPA3 SAE 解決什麼","防止側錄交握後離線猜密碼；前向保密。"],
+ ["★★","802.1X 三角色","AP 是 Authenticator，只轉手；RADIUS 才做判斷。"],
+ ["★★","選項排序","WPA3 ＞ WPA2-AES ＞ TKIP ＞ WPA ＞ WEP ＞ 開放。"],
+ ["★","OWE 與 PMF","OWE 開放網路也加密但不驗 AP；PMF＝802.11w 保護管理訊框。"]
+],
+traps:[
+ ["WPA2 會把整個訊框連同位址一起加密","只加密資料內容；標頭（位址、Duration）必須明文，CSMA/CA 才能運作。"],
+ ["四向交握時密碼（或 PMK）會加密後傳給 AP","密碼和 PMK 都不在空中傳，只傳 ANonce、SNonce 與 MIC。"],
+ ["同一組密碼，每次連線的加密金鑰都一樣","PMK 一樣，但 PTK 含每次新抽的 ANonce、SNonce，每次都不同。"],
+ ["改 SSID 不會影響金鑰","SSID 是 PMK 的材料（鹽），改 SSID 後 PMK 就變了。"],
+ ["WPA 已改用 AES","WPA（TKIP）仍用 RC4，只是補上每封金鑰與 MIC；改用 AES 的是 WPA2（CCMP）。"],
+ ["802.1X 中 AP 負責判斷帳密對不對","AP 只是 Authenticator，負責轉送；判斷的是 RADIUS 伺服器。"],
+ ["OWE 可以防假 AP","OWE 只加密、不驗證 AP 身分，仍需 HTTPS。"],
+ ["隱藏 SSID 能提高安全性","手機主動探詢與關聯時名稱仍會出現，沒有安全效果。"]
+],
+prac:[
+ ["WEP 被認為「等於沒加密」，下列哪一項不是它的弱點？",["24 位元 IV 太短，很快重複","用 CRC-32 檢查，擋不住竄改","使用 AES 加密，運算太慢","RC4 的金鑰排程有弱點"],2,"WEP 用的是 RC4，不是 AES。其他三項都是 WEP 的弱點。","重點題"],
+ ["WPA2-PSK 的 PMK 是由哪兩樣材料導出？",["密碼與 SSID","密碼與 AP 的 MAC","ANonce 與 SNonce","SSID 與手機的 MAC"],0,"PMK = PBKDF2（密碼, SSID）。nonce 與 MAC 是 PTK 才用到的材料。","重點題"],
+ ["四向交握中，AP 如何確認手機知道密碼？",["手機把密碼加密後送來","手機送出 PMK 讓 AP 比對","驗證手機用 PTK 算出的 MIC","查 RADIUS 伺服器"],2,"雙方各自算 PTK，手機用 PTK 算 MIC；AP 用自己的 PTK 驗得過，就證明手機有正確密碼。","重點題"],
+ ["WPA3 的 SAE 主要解決 WPA2-PSK 的哪個問題？",["標頭沒有加密","側錄交握後可離線猜密碼","沒有完整性檢查","不支援 AES"],1,"SAE 讓每猜一次密碼都得和 AP 實際互動一次，無法離線暴力猜，並提供前向保密。","重點題"],
+ ["802.1X 架構中，AP 扮演的角色是？",["Supplicant，提出帳號","Authentication Server，判斷帳密","Authenticator，只負責轉送","CA，簽發憑證"],2,"AP 是 Authenticator，在認證通過前只放行 EAP 並轉給 RADIUS；判斷是 RADIUS 做的。","重點題"],
+ ["路由器安全選項中，下列哪一個最不建議選？",["WPA3-SAE","WPA2-PSK（AES）","WPA2/WPA3 混合","WPA-TKIP"],3,"TKIP 仍是 RC4，已被淘汰。安全性排序：WPA3 ＞ WPA2-AES ＞ TKIP ＞ WPA ＞ WEP ＞ 開放。","重點題"]
+],
+drill:[
+ ["PTK 的材料不包含下列哪一項？",["PMK","ANonce 與 SNonce","雙方的 MAC 位址","Wi-Fi 密碼的明文"],3,"PTK = f（PMK, ANonce, SNonce, AP MAC, 手機 MAC）。密碼只用來算 PMK。"],
+ ["同一支手機隔天重新連上同一個 WPA2 網路（密碼、SSID 沒變），哪一項正確？",["PMK、PTK 都不變","PMK 不變，PTK 改變","PMK 改變，PTK 不變","PMK、PTK 都改變"],1,"PMK 只看密碼與 SSID，不變；PTK 含每次新抽的 nonce，每次都不同。"],
+ ["管理員只把 SSID 改名、密碼不變，PMK 會？",["改變，因為 SSID 是 PMK 的材料","不變，因為密碼沒改","只有 PTK 會變","要看手機的 MAC"],0,"PMK = PBKDF2（密碼, SSID），SSID 是鹽，改名後 PMK 就不同。"],
+ ["WPA（TKIP）能用在舊硬體上，主要原因是？",["它改用 AES","它仍用 RC4，只要韌體升級","它不需要加密","它取消了 MIC"],1,"TKIP 是過渡方案，沿用 RC4 硬體，所以舊網卡升級韌體即可。"],
+ ["WPA2 不加密 802.11 標頭的原因是？",["標頭太長","省電","CSMA/CA 需要其他裝置讀懂位址與 Duration","AES 無法加密標頭"],2,"每台裝置都要讀 Duration 設 NAV、讀位址判斷是不是給自己的，所以標頭必須明文。"],
+ ["咖啡店開放網路改用 OWE 後，下列何者正確？",["可以確認連到的是真的店家 AP","旁人無法直接竊聽你的流量，但仍需 HTTPS","不再需要任何加密","密碼會更難猜"],1,"OWE 幫每個人加密，但不驗證 AP 身分，假 AP 仍可能存在。"],
+ ["PMF（802.11w）保護的是？",["資料訊框的內容","管理訊框，例如解除認證","Beacon 的速率","RADIUS 的帳密"],1,"PMF 保護管理訊框，防止攻擊者偽造解除認證把人踢下線；WPA3 強制開啟。"],
+ ["企業用 PEAP 時，手機一定要做的設定是？",["關閉加密","驗證伺服器憑證","隱藏 SSID","改用 WEP"],1,"不驗伺服器憑證，帳密可能被假 AP 騙走。PEAP 是在 TLS 隧道裡傳帳密。"],
+ ["WPA2-PSK 最有效的防禦離線猜密碼方式是？",["隱藏 SSID","使用長而隨機的密碼或改用 WPA3","開啟 WPS","縮短 beacon 間隔"],1,"離線猜的難度取決於密碼強度；WPA3 SAE 則讓離線猜不可行。"],
+ ["四向交握的第一步是？",["手機送 SNonce","AP 送 ANonce","AP 送 GTK","手機送 MIC"],1,"① AP → 手機：ANonce；② 手機 → AP：SNonce＋MIC；③ AP：MIC＋GTK；④ 確認。"]
+]},
+
+{ id:"u11", code:"U11", wk:12, title:"行動通訊：細胞網路與 LTE", sub:"頻率重用、FDD 雙工間距、1G～5G、RB 與峰值速率、EPC 六元件、換手與傳呼",
+keys:[
+ {h:"細胞與頻率重用", html:`<div class="formula">每個細胞的通道數 = 總通道數 ÷ N</div><div class="formula">細胞數變為 (原半徑 ÷ 新半徑)² 倍</div><ul><li>N 是重用因子（經典 N = 7）；N 越小每格通道越多，但同頻干擾越近。LTE 用 N = 1，靠排程與干擾協調。</li><li>細胞分裂：半徑縮小 → 同面積細胞變多 → 同一組頻率重複用更多次 → <b>總容量變大</b>。</li><li>三扇區：一座站用三片指向性天線，各 120°。</li></ul>`},
+ {h:"台灣 LTE 頻段與 FDD／TDD", html:`<div class="tbl"><table><tr><th>Band</th><th>頻率</th><th>雙工間距</th></tr>
+ <tr><td class="n">B28</td><td class="n">700 MHz</td><td class="n">55 MHz</td></tr>
+ <tr><td class="n">B8</td><td class="n">900 MHz</td><td class="n">45 MHz</td></tr>
+ <tr><td class="n">B3</td><td class="n">1800 MHz</td><td class="n">95 MHz</td></tr>
+ <tr><td class="n">B1</td><td class="n">2100 MHz</td><td class="n">190 MHz</td></tr>
+ <tr><td class="n">B7</td><td class="n">2600 MHz</td><td class="n">120 MHz</td></tr>
+ <tr><td class="n">B38</td><td class="n">2600 MHz</td><td>TDD（不用間距）</td></tr></table></div><div class="formula">下行頻率 = 上行頻率 + 雙工間距　（上行在低頻）</div><ul><li>FDD：上下行各用一段頻率同時進行；TDD：同一段頻率輪流用時間切。</li><li>上行放低頻：手機功率小，低頻衰減少，比較省電。</li></ul>`},
+ {h:"頻率與涵蓋", html:`<div class="formula">涵蓋半徑比 ≈ 頻率比的倒數　（f × 2 → 半徑 ÷ 2）</div><ul><li>頻率加倍，λ/2 天線面積剩 ¼，收到的功率少約 6 dB。</li><li><b>低頻負責涵蓋、高頻負責容量</b>：700 MHz 一座站涵蓋大，2600 MHz 頻寬多。</li></ul>`},
+ {h:"1G 到 5G", html:`<div class="tbl"><table><tr><th>世代</th><th>多工</th><th>重點</th></tr>
+ <tr><td>1G</td><td>FDMA</td><td>類比語音</td></tr>
+ <tr><td>2G</td><td>TDMA</td><td>GSM，數位語音、簡訊</td></tr>
+ <tr><td>3G</td><td>CDMA</td><td>WCDMA，行動上網</td></tr>
+ <tr><td>4G</td><td>OFDMA（上行 SC-FDMA）</td><td>全 IP，語音走 VoLTE（IMS）</td></tr>
+ <tr><td>5G</td><td>OFDMA</td><td>eMBB／URLLC／mMTC</td></tr></table></div><ul><li>2G/3G 語音是線路交換；4G 只有封包交換。不支援 VoLTE 時要退回 3G 打電話（CSFB）。</li><li>台灣：2014/5/29 中華電信首開 4G；2017/6/30 2G 終止；2024/6/30 前全面關閉 3G。</li></ul>`},
+ {h:"LTE 的 OFDMA 與資源區塊 RB", html:`<ul><li>子載波間隔 15 kHz → 符號長 66.7 µs；循環字首 CP 約 4.7 µs（約 6.6% 開銷）。</li><li>20 MHz 有 1200 個子載波（約 90% 可用）。</li></ul><div class="formula">1 RB = 12 個子載波 × 15 kHz = 180 kHz，持續 1 ms</div><div class="formula">RB 數 = 可用頻寬 ÷ 180 kHz　（可用 ≈ 通道寬 × 90%）</div><div class="tbl"><table><tr><th>通道寬</th><td class="n">1.4</td><td class="n">3</td><td class="n">5</td><td class="n">10</td><td class="n">15</td><td class="n">20 MHz</td></tr><tr><th>RB 數</th><td class="n">6</td><td class="n">15</td><td class="n">25</td><td class="n">50</td><td class="n">75</td><td class="n">100</td></tr></table></div><ul><li>基地台每 1 ms 排程分配 RB → 不會碰撞（只有開機的隨機存取會搶）。</li><li>上行用 SC-FDMA：PAPR 低，手機功率放大器省電。</li></ul>`},
+ {h:"峰值速率與載波聚合", html:`<div class="formula">峰值速率 ≈ 總頻寬 × η　（2×2、64QAM：η ≈ 7.5）</div><ul><li>20 MHz × 7.5 = 150 Mbps；4×4 MIMO 時 η 加倍 → 300 Mbps。</li><li>載波聚合 CA：把多段頻率合起來用，最多 5 個、共 100 MHz。例：(20 + 15) × 7.5 = 262.5 Mbps。</li></ul>`},
+ {h:"EPS 架構：E-UTRAN + EPC", html:`<div class="tbl"><table><tr><th>元件</th><th>平面</th><th>工作</th></tr>
+ <tr><td>eNodeB</td><td>—</td><td>基地台，負責無線排程；彼此用 X2 介面相連</td></tr>
+ <tr><td>MME</td><td>控制</td><td>認證、信令、行動管理、傳呼、選擇閘道</td></tr>
+ <tr><td>S-GW</td><td>使用者</td><td>搬運資料；換手時的定錨點；閒置時暫存下行資料</td></tr>
+ <tr><td>P-GW</td><td>使用者</td><td>分配 IP、通往網際網路的出口、執行計費與 QoS 規則</td></tr>
+ <tr><td>HSS</td><td>控制</td><td>用戶資料庫：IMSI、金鑰 K、訂閱內容</td></tr>
+ <tr><td>PCRF</td><td>控制</td><td>制定計費與 QoS 規則，交給 P-GW 執行</td></tr></table></div><ul><li>控制平面與使用者平面分開（Rel-14 正式化為 CUPS）：兩邊可各自擴充、放在不同位置。</li><li>資料走 bearer，用 GTP 隧道包起來（多約 36 位元組標頭）。</li></ul>`},
+ {h:"附著、認證、換手與閒置", html:`<ul><li>Attach 五步：隨機存取 → 向 MME 註冊 → HSS 提供資料、雙向認證 → 建 bearer、P-GW 配 IP → 可上網。</li><li>SIM 卡與 HSS 共享金鑰 K，<b>K 從不送出</b>；雙向認證（也驗網路，防假基地台）；平時用臨時代號 GUTI 保護 IMSI。</li><li><b>換手由網路決定</b>（手機回報量測，eNodeB 決定），透過 X2 轉送，S-GW 改道，<b>P-GW 與 IP 不變</b>。Wi-Fi 漫遊則是手機自己決定。</li><li>閒置：網路只知道手機在哪個追蹤區；有來電時傳呼，手機依傳呼週期（0.32／0.64／1.28／2.56 s）醒來聽。</li></ul>`}
+],
+hot:[
+ ["★★★","EPC 四元件分工","MME、S-GW、P-GW、HSS 各做什麼；哪些是控制、哪些是使用者平面。期末問答題必考。"],
+ ["★★★","控制／使用者平面分離的好處","可各自擴充、需求能力不同、可放不同位置（資料設備靠近使用者降延遲）。"],
+ ["★★★","頻率重用與細胞分裂","總通道 ÷ N；半徑縮為 1/k → 細胞數 k² 倍。"],
+ ["★★","FDD 雙工間距","下行 = 上行 + 間距；B8 是 45 MHz、B3 是 95 MHz。"],
+ ["★★","RB 數與峰值速率","5 MHz → 25 RB；峰值 = 總頻寬 × 7.5。"],
+ ["★★","換手 vs Wi-Fi 漫遊","LTE 換手由網路決定、IP 不變；Wi-Fi 漫遊由手機決定。"],
+ ["★","世代與多工","FDMA／TDMA／CDMA／OFDMA；上行 SC-FDMA 省電。"]
+],
+traps:[
+ ["載波聚合後頻寬加倍，所以峰值速率變成四倍","峰值 ≈ 總頻寬 × η，頻寬加倍速率約加倍。"],
+ ["FDD 的上行頻率比下行高","上行在低頻（手機功率小、低頻衰減少），下行 = 上行 + 雙工間距。"],
+ ["細胞半徑縮一半，細胞數變兩倍","細胞數與面積成正比，是 (2)² = 4 倍。"],
+ ["LTE 換手時手機會拿到新的 IP","換手只改 S-GW 的路徑，P-GW 不變，IP 不變。"],
+ ["LTE 換手和 Wi-Fi 漫遊一樣由手機決定","LTE 由網路（eNodeB）決定；Wi-Fi 才是手機自己決定。"],
+ ["S-GW 負責分配 IP","分配 IP 的是 P-GW；S-GW 負責搬資料、換手定錨。"],
+ ["HSS 會把金鑰 K 傳給手機比對","K 只存在 SIM 卡與 HSS，從不在空中傳送。"],
+ ["5 MHz 通道就有 5000 ÷ 180 ≈ 27 個 RB","只有約 90% 可用：4500 ÷ 180 = 25 個。"]
+],
+prac:[
+ ["某系統共 140 個通道，重用因子 N = 7，每個細胞分到幾個通道？",["35","20","980","133"],1,"140 ÷ 7 = 20。","投影片"],
+ ["細胞半徑從 3 km 縮成 1 km，同一區域的細胞數約變成幾倍？",["3","6","9","27"],2,"(3 ÷ 1)² = 9 倍。","投影片"],
+ ["Band 8 上行 900 MHz，雙工間距 45 MHz，下行頻率是？",["855 MHz","990 MHz","1800 MHz","945 MHz"],3,"下行 = 上行 + 間距 = 900 + 45 = 945 MHz。","投影片"],
+ ["700 MHz 基地台涵蓋半徑 6 km，同條件改用 2100 MHz，半徑約為？",["2 km","3 km","18 km","0.67 km"],0,"頻率 ×3 → 半徑 ÷3：6 ÷ 3 = 2 km。","投影片"],
+ ["5 MHz 的 LTE 通道約 90% 可用（4.5 MHz），有幾個 RB？",["28","50","25","300"],2,"4500 kHz ÷ 180 kHz = 25 個 RB。","投影片"],
+ ["20 MHz 與 15 MHz 做載波聚合，η = 7.5，峰值速率約為？",["150 Mbps","262.5 Mbps","300 Mbps","112.5 Mbps"],1,"(20 + 15) × 7.5 = 262.5 Mbps。","投影片"]
+],
+drill:[
+ ["共 420 個通道、N = 7，每個細胞有幾個通道？",["60","70","2940","413"],0,"420 ÷ 7 = 60。"],
+ ["細胞半徑從 4 km 縮成 1 km，細胞數約為原來幾倍？",["4","8","16","64"],2,"(4 ÷ 1)² = 16 倍。"],
+ ["Band 3 上行 1750 MHz，雙工間距 95 MHz，下行是？",["1655 MHz","1845 MHz","1940 MHz","1750 MHz"],1,"1750 + 95 = 1845 MHz。"],
+ ["900 MHz 涵蓋 4 km，改用 1800 MHz 半徑約？",["8 km","2 km","1 km","4 km"],1,"頻率 ×2 → 半徑 ÷2 = 2 km。"],
+ ["10 MHz 的 LTE 通道有幾個 RB？",["50","55","100","25"],0,"可用約 9 MHz：9000 ÷ 180 = 50。"],
+ ["4×4 MIMO、64QAM 時 20 MHz 的峰值速率約？",["150 Mbps","75 Mbps","600 Mbps","300 Mbps"],3,"4×4 使 η 加倍成 15：20 × 15 = 300 Mbps。"],
+ ["LTE 上行改用 SC-FDMA 的主要原因是？",["頻譜效率更高","PAPR 較低，手機省電","不需要排程","可以用 CDMA"],1,"SC-FDMA 峰均功率比低，手機的功率放大器效率高、省電。"],
+ ["負責替手機分配 IP、作為網際網路出口的是？",["MME","S-GW","P-GW","HSS"],2,"P-GW 分配 IP、對外出口、執行計費與 QoS 規則。"],
+ ["LTE 換手完成後，下列何者正確？",["手機換了新的 IP","P-GW 換了一台","S-GW 路徑改道，IP 不變","需要重新 Attach"],2,"換手由網路決定，透過 X2 轉送、S-GW 改道，P-GW 與 IP 不變。"],
+ ["手機閒置時有來電，網路怎麼找到它？",["直接送到上次的基地台","在追蹤區內傳呼","等手機下一次上網","由 HSS 撥號"],1,"閒置時網路只知道追蹤區，由 MME 在追蹤區內發傳呼，手機依傳呼週期醒來收聽。"]
+]},
+
+{ id:"u12", code:"U12", wk:13, title:"5G 行動網路（12.1～12.3）", sub:"三大情境與 IMT-2020、Release 時程、FR1／FR2 與台灣頻譜、NR 彈性子載波、massive MIMO、NSA vs SA",
+keys:[
+ {h:"三大應用情境", html:`<div class="tbl"><table><tr><th>情境</th><th>要求</th><th>例子</th></tr>
+ <tr><td>eMBB 增強行動寬頻</td><td>高速率</td><td>4K／8K 串流、VR</td></tr>
+ <tr><td>URLLC 超可靠低延遲</td><td>低延遲、高可靠</td><td>自駕車、遠端手術、工廠控制</td></tr>
+ <tr><td>mMTC 大規模機器通訊</td><td>連線數多</td><td>智慧電表、感測器</td></tr></table></div>`},
+ {h:"IMT-2020 指標", html:`<div class="tbl"><table><tr><th>指標</th><th>目標</th></tr>
+ <tr><td>峰值速率</td><td class="n">下行 20 Gbps／上行 10 Gbps</td></tr>
+ <tr><td>使用者體驗速率</td><td class="n">下行 100 Mbps／上行 50 Mbps</td></tr>
+ <tr><td>延遲</td><td class="n">eMBB 4 ms／URLLC 1 ms</td></tr>
+ <tr><td>連線密度</td><td class="n">10⁶ 個裝置／km²</td></tr>
+ <tr><td>移動性</td><td class="n">500 km/h</td></tr></table></div><div class="formula">裝置數 = 連線密度 × 面積（km²）　1 km² = 100 公頃 = 10⁶ m²</div><p>例：0.05 km² × 10⁶ = 50,000 個。</p>`},
+ {h:"標準時程", html:`<ul><li>3GPP Release 15：2017/12 NSA、2018/6 SA（第一版 5G）。Rel-16 補 URLLC、工業應用；Rel-17 RedCap（輕量裝置）、NTN（衛星）；Rel-18 起稱 5G-Advanced；Rel-19 持續演進。</li><li>ITU 於 2021/2 通過 M.2150（IMT-2020 正式規範）。</li><li>台灣 2020/6/30 開台。</li></ul>`},
+ {h:"頻段 FR1／FR2 與台灣頻譜", html:`<div class="tbl"><table><tr><th></th><th>範圍</th><th>特性</th><th>最寬通道</th></tr>
+ <tr><td>FR1</td><td class="n">410 MHz～7.125 GHz</td><td>3.5 GHz 為主力，涵蓋與容量平衡</td><td class="n">100 MHz</td></tr>
+ <tr><td>FR2（毫米波）</td><td class="n">24.25 GHz 以上</td><td>頻寬超大，但穿透差、涵蓋小</td><td class="n">400 MHz</td></tr></table></div><ul><li>2020 拍賣：3.5 GHz 共 270 MHz（中華 90、遠傳 80、台哥大 60、台灣之星 40；亞太退出）；28 GHz 共 2500 MHz；1800 MHz 20 MHz 無人出價。企業專網：4.8～4.9 GHz。</li><li>3.5 GHz 用 TDD：頻譜連續好分配，但全國業者要對齊上下行時間，否則互相干擾。</li></ul>`},
+ {h:"速率：頻寬才是主因", html:`<div class="formula">R = B × η</div><ul><li>4G 一段 20 MHz；5G 一段 100 MHz。例：中華 90 MHz × 7.5 = 675 Mbps，約是 20 MHz（150 Mbps）的 4.5 倍。</li><li>速率躍進主要來自頻寬變大，不是調變變神奇。</li></ul>`},
+ {h:"NR 彈性子載波間隔", html:`<div class="tbl"><table><tr><th>子載波間隔</th><td class="n">15 kHz</td><td class="n">30 kHz</td><td class="n">60 kHz</td><td class="n">120 kHz</td></tr><tr><th>常見用途</th><td>低頻（同 LTE）</td><td>3.5 GHz</td><td>—</td><td>毫米波</td></tr></table></div><ul><li>間隔 = 15 × 2ⁿ kHz；間隔加倍 → 符號時間減半 → 延遲更低、更耐都卜勒，但 CP 也變短。</li></ul>`},
+ {h:"高頻的代價與 massive MIMO", html:`<div class="formula">基地台數倍數 ≈ (新頻率 ÷ 舊頻率)²</div><div class="formula">天線數每加倍，波束增益 +3 dB</div><ul><li>700 MHz → 3.5 GHz：頻率 5 倍，基地台約 25 倍；3.5 → 28 GHz：8 倍 → 約 64 倍。</li><li>天線間距 λ/2：頻率高 → 波長短 → 同樣面積可塞更多天線（massive MIMO，例 64 根）。</li><li>4 → 64 根：加倍 4 次 → 4 × 3 = 12 dB，可補回高頻的損失。</li></ul>`},
+ {h:"NSA vs SA", html:`<div class="tbl"><table><tr><th></th><th>NSA 非獨立組網</th><th>SA 獨立組網</th></tr>
+ <tr><td>核心網</td><td>沿用 4G EPC</td><td>5G 核心網 5GC</td></tr>
+ <tr><td>控制信令</td><td>由 4G 基地台當錨點</td><td>5G 自己處理</td></tr>
+ <tr><td>得到什麼</td><td>只有更快</td><td>切片、低延遲、VoNR、大量連線</td></tr></table></div><ul><li>台灣多數仍是 NSA：手機顯示「5G」不代表連到 5GC。</li></ul>`}
+],
+hot:[
+ ["★★★","裝置數 = 密度 × 面積","單位換算：1 km² = 100 公頃 = 10⁶ m²。"],
+ ["★★★","基地台數 ≈ 頻率比平方","700 MHz → 3.5 GHz 約 25 倍。"],
+ ["★★★","NSA vs SA","NSA 用 EPC、只有更快；SA 用 5GC 才有切片與低延遲。"],
+ ["★★","massive MIMO 增益","天線數每加倍 +3 dB；4 → 64 根 = 12 dB。"],
+ ["★★","三大情境","eMBB 速度、URLLC 延遲、mMTC 數量。"],
+ ["★★","FR1／FR2 與台灣頻譜","3.5 GHz 主力、28 GHz 毫米波；中華 90 MHz 最多。"],
+ ["★","子載波間隔","15／30／60／120 kHz；3.5 GHz 常用 30 kHz。"]
+],
+traps:[
+ ["5G 速率高主要是因為調變更先進","主因是頻寬：100 MHz 對比 4G 的 20 MHz。"],
+ ["手機顯示 5G 就有網路切片","台灣多為 NSA，核心網仍是 EPC，沒有切片與 URLLC。"],
+ ["頻率變 5 倍，基地台數變 5 倍","涵蓋半徑變 1/5，面積 1/25 → 基地台約 25 倍。"],
+ ["天線數加倍，增益加倍成 2 倍 dB","天線數每加倍增益 +3 dB（功率 2 倍）。"],
+ ["1 km² = 1000 m²","1 km² = 1000 m × 1000 m = 10⁶ m²。"],
+ ["FR2 指 6 GHz 以上","FR1 到 7.125 GHz；FR2 是 24.25 GHz 以上的毫米波。"],
+ ["3.5 GHz 用 FDD","台灣 3.5 GHz 是 TDD，各家業者須對齊時間。"]
+],
+prac:[
+ ["連線密度 10⁶ 個/km²，0.05 km² 的園區最多可連多少裝置？",["5,000","50,000","500,000","20,000,000"],1,"10⁶ × 0.05 = 50,000。","投影片"],
+ ["一段 100 MHz 的 5G 通道，η = 7.5，峰值速率約？",["150 Mbps","75 Mbps","750 Mbps","7.5 Gbps"],2,"100 × 7.5 = 750 Mbps。","投影片"],
+ ["700 MHz 需要 4 座基地台涵蓋的區域，改用 3.5 GHz 約需幾座？",["20","25","500","100"],3,"(3500 ÷ 700)² = 25 倍；4 × 25 = 100 座。","投影片"],
+ ["天線數從 4 根增加到 64 根，波束增益約增加多少？",["12 dB","6 dB","16 dB","48 dB"],0,"4 → 64 是加倍 4 次，4 × 3 = 12 dB。","投影片"]
+],
+drill:[
+ ["連線密度 10⁶ 個/km²，20 公頃的區域最多幾個裝置？",["20,000","200,000","2,000,000","2,000"],1,"20 公頃 = 0.2 km²，0.2 × 10⁶ = 200,000。"],
+ ["3.5 GHz 改用 28 GHz，基地台數約變幾倍？",["8","16","64","512"],2,"(28 ÷ 3.5)² = 8² = 64 倍。"],
+ ["天線數由 8 根增加到 64 根，增益增加？",["9 dB","24 dB","8 dB","56 dB"],0,"8 → 64 加倍 3 次：3 × 3 = 9 dB。"],
+ ["遠端手術最重視的 5G 情境是？",["eMBB","mMTC","URLLC","NTN"],2,"URLLC：超可靠低延遲，目標 1 ms。"],
+ ["NSA 架構的特點是？",["使用 5GC 核心網","支援網路切片","以 4G 基地台為錨點、沿用 EPC","不需要 4G"],2,"NSA 由 4G 處理控制信令並沿用 EPC，主要只帶來更高速率。"],
+ ["毫米波 FR2 的頻率範圍起點是？",["6 GHz","7.125 GHz","24.25 GHz","100 GHz"],2,"FR2 為 24.25 GHz 以上；FR1 為 410 MHz～7.125 GHz。"],
+ ["台灣 3.5 GHz 拍賣中取得頻寬最多的是？",["中華電信 90 MHz","遠傳 80 MHz","台灣大哥大 60 MHz","台灣之星 40 MHz"],0,"3.5 GHz 共 270 MHz：中華 90、遠傳 80、台哥大 60、台灣之星 40。"],
+ ["3.5 GHz 頻段常用的子載波間隔是？",["15 kHz","30 kHz","120 kHz","180 kHz"],1,"3.5 GHz 常用 30 kHz；毫米波用 120 kHz；180 kHz 是 LTE 的一個 RB。"],
+ ["80 MHz × η 7.5，峰值速率約？",["600 Mbps","150 Mbps","750 Mbps","80 Mbps"],0,"80 × 7.5 = 600 Mbps。"],
+ ["高頻能塞進更多天線的原因是？",["高頻功率大","波長短，λ/2 間距變小","不需要接地面","FR2 不用 TDD"],1,"天線間距約 λ/2，頻率高波長短，同面積可放更多天線。"]
+]}
+];
+/* ---------- 期末模擬考 ---------- */
+const MOCK2 = [
+ ["u5","某 2.4 GHz（802.11g）裝置 SIFS = 10 µs、Slot = 9 µs，DIFS 是？",["19 µs","28 µs","37 µs","20 µs"],1,"DIFS = SIFS + 2 × Slot = 10 + 18 = 28 µs。"],
+ ["u5","CWmin = 15，第三次嘗試時的 CW 是？",["31","45","63","127"],2,"每失敗一次加倍：15 → 31 → 63。第三次嘗試用 63。"],
+ ["u5","無線網路不用 CSMA/CD 的主要原因是？",["無線沒有碰撞","發送時自己的訊號太強，聽不到別人，無法邊送邊聽","CD 太耗電","無線一定要用 RTS/CTS"],1,"無線無法邊送邊偵測碰撞，所以改成事前避免（CA），碰撞代價也特別高。"],
+ ["u5","退避倒數途中通道變忙，計數器會？",["歸零重抽","暫停，等通道再閒置 DIFS 後接著倒數","繼續倒數","直接加倍 CW"],1,"計數器凍結，不重抽；之後接著倒數，等越久的裝置越有利。"],
+ ["u5","解決隱藏節點最直接的做法是？",["提高載波感測靈敏度","使用 RTS/CTS 先預約通道","縮短 DIFS","關閉 ACK"],1,"RTS/CTS 讓雙方附近的裝置都收到預約（NAV），隱藏節點也會閉嘴。"],
+ ["u5","規格 54 Mbps 實測只有三十幾 Mbps 的主因是？",["基地台限速","每次傳送都有 DIFS、退避、前導碼、SIFS、ACK 等固定開銷","干擾一定很嚴重","TCP 壓縮"],1,"固定開銷不會隨速率變快而縮短，佔掉大量時間。"],
+ ["u6","To DS = 0、From DS = 1 的資料訊框，位址 3 是？",["AP（BSSID）","接收的手機","原始來源（有線網路上的主機）","最終目的地"],2,"下行：位址 1 = 手機、位址 2 = AP、位址 3 = 原始來源。"],
+ ["u6","Beacon 間隔 200 TU，約每隔幾毫秒送一次？",["200 ms","204.8 ms","195.3 ms","20.48 ms"],1,"200 × 1.024 = 204.8 ms。"],
+ ["u6","Beacon 間隔 100 TU、DTIM 週期 3，手機約每隔多久醒來一次？",["300 ms","102.4 ms","307.2 ms","34.1 ms"],2,"100 × 1.024 × 3 = 307.2 ms。"],
+ ["u6","Wi-Fi 漫遊時決定換 AP 的是？",["AP","控制器一定會強制","手機（STA）","RADIUS"],2,"Wi-Fi 漫遊是手機自己決定，所以會有黏著問題；802.11k/v/r 是協助它更快、更聰明。"],
+ ["u6","Beacon 用最低速率送出的原因是？",["省電","讓範圍內最遠、最舊的裝置也聽得懂","減少通道佔用","加密需要"],1,"低速率最能容忍差的 SNR，代價是佔用很多通道時間。"],
+ ["u6","隱藏 SSID 的效果是？",["大幅提升安全性","不能提升安全性，名稱在探詢與關聯時仍會出現","讓 AP 不送 beacon","可防止破解密碼"],1,"隱藏 SSID 沒有安全效果，只是 beacon 中名稱留空。"],
+ ["u7","「AX3000」的 3000 是怎麼來的？",["單一裝置能跑的速率","2.4 GHz 與 5 GHz 最高速率相加（約 574 + 2402）","三根天線各 1000","實測平均值"],1,"產品數字是各頻段最高 PHY 速率相加，單一手機不會拿到 3000。"],
+ ["u7","通道從 40 MHz 加寬到 80 MHz，SNR 會？",["提高 3 dB","不變","降低 3 dB","降低 6 dB"],2,"雜訊功率與頻寬成正比，頻寬加倍雜訊 +3 dB，SNR 降 3 dB。"],
+ ["u7","A-MPDU 聚合需要搭配哪個機制一次確認？",["RTS/CTS","Block Ack","Beacon","DTIM"],1,"聚合一整批後用 Block Ack 一次回報哪些收到。"],
+ ["u7","一台慢筆電讓同 AP 的快筆電也變慢，原因是？",["快筆電被限速","每台輪流搶到的機會差不多，慢的佔用通道時間長","AP 只能用最慢速率","慢筆電干擾快筆電"],1,"效能異常：機會公平但時間不公平，最慢的那台拖住大家。"],
+ ["u7","關於 OFDMA，何者正確？",["取消了搶通道","AP 把通道切成 RU 同時分給多台，但 AP 仍要先搶到通道","只能用在上行","需要 6 GHz"],1,"OFDMA 是 AP 搶到通道後做排程；搶通道（CSMA/CA）並沒有取消。"],
+ ["u7","BSS Coloring 的用途是？",["加密","分辨自己人與鄰居的訊號，鄰居的弱訊號可以不理會","省電排程","聚合訊框"],1,"用顏色標記 BSS，鄰居訊號夠弱時可以照樣傳，提高空間重用。"],
+ ["u8","WPA2-PSK 中，只要哪兩樣不變，PMK 就不變？",["密碼與 SSID","ANonce 與 SNonce","手機與 AP 的 MAC","PTK 與 GTK"],0,"PMK = PBKDF2（密碼, SSID）。"],
+ ["u8","每次連線算出的 PTK 都不同，主要是因為？",["密碼每次都變","ANonce、SNonce 每次隨機產生","SSID 會變","AP 每次換 MAC"],1,"PTK 材料包含每次新抽的兩個隨機數。"],
+ ["u8","WPA2 使用的加密是？",["RC4","TKIP","AES（CCMP）","DES"],2,"WPA2 = CCMP/AES；WEP 和 WPA 用 RC4。"],
+ ["u8","攻擊者側錄四向交握後回家猜密碼，這種攻擊在哪個方案下無法進行？",["WEP","WPA-TKIP","WPA2-PSK","WPA3-SAE"],3,"SAE 讓每猜一次都要和 AP 互動，無法離線暴力猜。"],
+ ["u8","802.1X 中真正判斷帳密是否正確的是？",["手機","AP","RADIUS 伺服器","DHCP 伺服器"],2,"AP 只是 Authenticator，負責轉送。"],
+ ["u8","WEP 改用 CRC-32 檢查完整性的問題是？",["太慢","CRC 是線性的，攻擊者改內容後可同步改 CRC","CRC 太長","會洩漏密碼"],1,"CRC 不是密碼學的 MIC，擋不住竄改。"],
+ ["u8","開啟 PMF（802.11w）可以防止？",["離線猜密碼","偽造解除認證把人踢下線","WPS 被破解","訊號衰減"],1,"PMF 保護管理訊框；WPA3 強制開啟。"],
+ ["u11","共 280 個通道、N = 4，每個細胞的通道數？",["70","56","1120","276"],0,"280 ÷ 4 = 70。"],
+ ["u11","細胞半徑從 2 km 縮成 0.5 km，細胞數約幾倍？",["4","8","16","2"],2,"(2 ÷ 0.5)² = 16 倍。"],
+ ["u11","Band 28 上行 710 MHz，雙工間距 55 MHz，下行是？",["655 MHz","765 MHz","710 MHz","820 MHz"],1,"710 + 55 = 765 MHz。"],
+ ["u11","15 MHz 的 LTE 通道有幾個 RB？",["83","75","100","50"],1,"可用約 13.5 MHz：13500 ÷ 180 = 75。"],
+ ["u11","兩個 20 MHz 做載波聚合，2×2 64QAM（η = 7.5），峰值約？",["150 Mbps","300 Mbps","600 Mbps","40 Mbps"],1,"(20 + 20) × 7.5 = 300 Mbps。"],
+ ["u11","存放 IMSI、金鑰 K 與訂閱資料的是？",["MME","HSS","S-GW","eNodeB"],1,"HSS 是用戶資料庫。"],
+ ["u11","LTE 換手的決定者與結果是？",["手機決定，IP 改變","網路決定，IP 不變","手機決定，IP 不變","網路決定，IP 改變"],1,"網路依手機回報決定；S-GW 改道，P-GW 與 IP 不變。"],
+ ["u11","4G 只有封包交換，手機不支援 VoLTE 時打電話會？",["無法撥號","退回 3G 打電話（CSFB）","改走簡訊","走 Wi-Fi"],1,"CSFB：退回有線路交換的 3G。"],
+ ["u12","URLLC 的延遲目標是？",["4 ms","1 ms","10 ms","100 ms"],1,"URLLC 1 ms；eMBB 4 ms。"],
+ ["u12","0.3 km² 的區域、連線密度 10⁶ 個/km²，最多幾個裝置？",["30,000","300,000","3,000,000","3,000"],1,"0.3 × 10⁶ = 300,000。"],
+ ["u12","1800 MHz 改用 3.6 GHz，基地台數約變幾倍？",["2","4","8","16"],1,"(3.6 ÷ 1.8)² = 4 倍。"],
+ ["u12","天線數從 16 根增加到 64 根，波束增益增加？",["6 dB","12 dB","48 dB","4 dB"],0,"16 → 64 加倍 2 次：2 × 3 = 6 dB。"],
+ ["u12","關於 SA 獨立組網，何者正確？",["沿用 4G EPC","以 4G 為錨點","使用 5GC，才有網路切片與低延遲","台灣多數業者都已是 SA"],2,"SA 使用 5GC；台灣多數仍是 NSA。"],
+ ["u12","FR1 的頻率範圍是？",["410 MHz～7.125 GHz","24.25～52.6 GHz","2.4～5 GHz","700 MHz～3.5 GHz"],0,"FR1 410 MHz～7.125 GHz；FR2 24.25 GHz 以上。"],
+ ["u12","5G 一段通道 90 MHz、η = 7.5，速率約為 20 MHz LTE 的幾倍？",["2 倍","4.5 倍","7.5 倍","90 倍"],1,"90 × 7.5 = 675 Mbps；20 × 7.5 = 150 Mbps；675 ÷ 150 = 4.5。"]
+];
+
+/* ---------- 期末公式速查 ---------- */
+const FORMULAS2 = FORMULAS.filter(f=>["U5","U6","U7"].includes(f[0])).concat([
+ ["U8",[["PMK","PBKDF2（密碼, SSID）"],["PTK","f（PMK, ANonce, SNonce, AP MAC, 手機 MAC）"],["選項排序","WPA3 ＞ WPA2-AES ＞ TKIP ＞ WPA ＞ WEP ＞ 開放"]]],
+ ["U11",[["每細胞通道","總通道 ÷ N"],["細胞分裂","細胞數 × (原半徑 ÷ 新半徑)²"],["FDD 下行","上行 + 雙工間距（B28 55、B8 45、B3 95、B1 190、B7 120 MHz）"],["涵蓋半徑","半徑比 ≈ 頻率比的倒數"],["RB 數","可用頻寬（≈90%）÷ 180 kHz → 5 MHz = 25、10 MHz = 50、20 MHz = 100"],["峰值速率","總頻寬 × η（2×2 64QAM ≈ 7.5；4×4 ≈ 15）"]]],
+ ["U12",[["裝置數","10⁶ × 面積（km²）；1 km² = 100 公頃 = 10⁶ m²"],["速率","R = B × η"],["基地台數","× (新頻率 ÷ 舊頻率)²"],["波束增益","天線數每加倍 +3 dB"],["子載波間隔","15 × 2ⁿ kHz（3.5 GHz 常用 30、毫米波 120）"]]]
+]);
+
+/* 讓新題的正解平均分布在 A～D */
+function spreadAns(list,qi,ai){
+  list.forEach((q,i)=>{
+    const opts=q[qi], ans=q[ai], t=(i*3+1)%opts.length, s=(ans-t+opts.length)%opts.length;
+    q[qi]=opts.slice(s).concat(opts.slice(0,s)); q[ai]=t;
+  });
+}
+U2.forEach(u=>spreadAns(u.drill,1,2));
+spreadAns(MOCK2,2,3);
+/* ---------- 問答／計算題：無限出題 ---------- */
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+const newSeed=()=>Math.floor(Math.random()*2**31);
+const R1=x=>String(Math.round(x*10)/10);
+const R2=x=>String(Math.round(x*100)/100);
+const nf=x=>Number(x).toLocaleString("en-US");
+function tools(r){
+  const int=(a,b)=>a+Math.floor(r()*(b-a+1));
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  return {int,pick,shuffle};
+}
+const N=(l,a,u,tol)=>({l,a,u:u||"",tol:tol??0.01});
+const S=(l,sel,a)=>({l,sel,a});
+
+/* 一、CSMA/CA 一次傳送的時間帳 */
+function genCSMA(r){
+  const {int,pick}=tools(r);
+  const set=pick([{n:"5 GHz（OFDM）",sifs:16,slot:9},{n:"5 GHz（OFDM）",sifs:16,slot:9},{n:"2.4 GHz（802.11g，OFDM）",sifs:10,slot:9}]);
+  const pairs=[];[6,12,18,24,36,48,54].forEach(R=>[500,600,750,800,900,1000,1200,1350,1500,1800,2000].forEach(B=>{if((B*8)%R===0&&B*8/R<=1500) pairs.push([R,B]);}));
+  const [rate,bytes]=pick(pairs), pre=20, ack=pick([24,25,28,30,32,44]), k=int(1,4), cw=2**(3+k)-1;
+  const difs=set.sifs+2*set.slot, bo=cw/2*set.slot, bits=bytes*8, data=bits/rate, total=difs+bo+pre+data+set.sifs+ack, eff=bits/total;
+  const tryTxt = k===1?`這是第一次嘗試（CW = 15），並且傳送成功`:`前 ${k-1} 次嘗試失敗，這是第 ${k} 次嘗試（CW = ${cw}），並且傳送成功`;
+  return {t:"CSMA/CA：一次成功傳送的時間帳",tag:"必考題型一",
+  q:`某 ${set.n} 裝置的 SIFS = <b>${set.sifs} µs</b>、SlotTime = <b>${set.slot} µs</b>。它以 <b>${rate} Mbps</b> 送出一個 <b>${nf(bytes)} 位元組</b>的資料訊框，前導碼 <b>${pre} µs</b>，ACK（含前導碼）<b>${ack} µs</b>；${tryTxt}。<ol><li>計算 DIFS。</li><li>計算這次嘗試的平均退避時間。</li><li>計算這一次成功傳送平均佔用通道的總時間（之前失敗所花的時間不計）。</li><li>計算有效速率（取到小數點後一位）。</li></ol>`,
+  parts:[N("(1) DIFS",difs,"µs"),N("(2) 平均退避",bo,"µs"),N("(3) 總佔用時間",total,"µs",0.06),N("(4) 有效速率",Math.round(eff*10)/10,"Mbps",0.051)],
+  sol:`<ol><li>DIFS = SIFS + 2 × Slot = ${set.sifs} + 2 × ${set.slot} = <b>${difs} µs</b></li>
+  <li>CW 從 15 開始、每失敗一次加倍（15 → 31 → 63 → 127），${k===1?"第一次":"第 "+k+" 次"}嘗試 CW = ${cw}。平均退避 = CW ÷ 2 × Slot = ${cw} ÷ 2 × ${set.slot} = <b>${R2(bo)} µs</b></li>
+  <li>資料時間 = ${nf(bytes)} × 8 ÷ ${rate} = ${nf(bits)} ÷ ${rate} = ${R2(data)} µs<br>總時間 = DIFS + 平均退避 + 前導碼 + 資料 + SIFS + ACK<br>= ${difs} + ${R2(bo)} + ${pre} + ${R2(data)} + ${set.sifs} + ${ack} = <b>${R2(total)} µs</b></li>
+  <li>有效速率 = 資料位元數 ÷ 總時間 = ${nf(bits)} ÷ ${R2(total)} ≈ <b>${R1(eff)} Mbps</b>（位元 ÷ µs 就是 Mbps），只有規格 ${rate} Mbps 的 ${Math.round(eff/rate*100)}%。</li></ol>`};
+}
+
+/* 二、To DS／From DS 位址判讀 */
+function genAddr(r){
+  const {int,pick}=tools(r);
+  const hx=()=>int(0,255).toString(16).padStart(2,"0");
+  const used=new Set(); const mac=()=>{let m;do{m=hx()+":…:"+hx();}while(used.has(m));used.add(m);return m;};
+  const A=[mac(),mac(),mac()], up=r()<0.5, L=["位址 1","位址 2","位址 3"];
+  const ds=up?"To DS = 1、From DS = 0":"To DS = 0、From DS = 1";
+  const q=`以封包擷取軟體在某個只有一部 AP 的 Wi-Fi 網路上抓到一個資料訊框：Frame Control 中 <b>${ds}</b>，三個位址依序為 位址 1：<code>${A[0]}</code>　位址 2：<code>${A[1]}</code>　位址 3：<code>${A[2]}</code>。<ol><li>這個訊框是上行（手機往有線網路）還是下行？請說明判斷依據。</li><li>分別指出哪一個位址是 AP（BSSID）、哪一個是手機、哪一個是${up?"資料的最終目的地":"資料的原始來源"}。</li><li>${up?"AP 收下這個訊框、改包成乙太網路訊框送進有線網路時，目的位址與來源位址各應填哪一個？若 802.11 訊框只寫「手機 → 最終目的地」兩個位址，會發生什麼問題？":"這個訊框是 AP 把有線網路送來的乙太網路訊框改包後送出的。原本乙太網路訊框的目的位址與來源位址各是哪一個？若 802.11 訊框只寫「原始來源 → 手機」兩個位址，會發生什麼問題？"}</li></ol>`;
+  const parts=up?[S("(1) 方向",["上行","下行"],0),S("(2) AP（BSSID）",L,0),S("(2) 手機",L,1),S("(2) 最終目的地",L,2),S("(3) 乙太網路目的位址",L,2),S("(3) 乙太網路來源位址",L,1)]
+                :[S("(1) 方向",["上行","下行"],1),S("(2) AP（BSSID）",L,1),S("(2) 手機",L,0),S("(2) 原始來源",L,2),S("(3) 乙太網路目的位址",L,0),S("(3) 乙太網路來源位址",L,2)];
+  const sol=up?`<ol><li><b>上行</b>。To DS = 1 代表訊框要<b>進入</b>分散式系統（有線網路），From DS = 0 代表不是從有線網路出來 → 手機送給 AP，再由 AP 轉進有線網路。</li>
+  <li>上行時：位址 1 = 空中的接收者 = <b>AP（BSSID）</b> <code>${A[0]}</code>；位址 2 = 空中的傳送者 = <b>手機</b> <code>${A[1]}</code>；位址 3 = <b>最終目的地</b> <code>${A[2]}</code>。</li>
+  <li>乙太網路只要兩個位址：<b>目的 = 位址 3</b> <code>${A[2]}</code>、<b>來源 = 位址 2</b> <code>${A[1]}</code>（AP 自己的位址不放進去）。<br>若只寫「手機 → 最終目的地」，空中的實際接收者 AP 沒有地方填：AP 看不出這個訊框是給它收的，不會收下也不會回 ACK；就算收下，也分不清哪些要轉送。無線多一個位址，就是因為「空中這一跳的收送者」和「真正的起點、終點」不一樣。</li></ol>`
+  :`<ol><li><b>下行</b>。From DS = 1 代表訊框是<b>從</b>分散式系統（有線網路）出來，To DS = 0 代表不是要進有線網路 → AP 把有線網路來的資料送給手機。</li>
+  <li>下行時：位址 1 = 空中的接收者 = <b>手機</b> <code>${A[0]}</code>；位址 2 = 空中的傳送者 = <b>AP（BSSID）</b> <code>${A[1]}</code>；位址 3 = <b>原始來源</b> <code>${A[2]}</code>。</li>
+  <li>原本乙太網路訊框：<b>目的 = 位址 1</b> <code>${A[0]}</code>（手機）、<b>來源 = 位址 3</b> <code>${A[2]}</code>（原始來源）。AP 改包時把自己的 BSSID 填進位址 2。<br>若只寫「原始來源 → 手機」，空中真正的傳送者 AP 沒有地方填：手機不知道是哪一部 AP 送來的，ACK 要回給誰、這個訊框是不是自己 BSS 的都無法判斷。</li></ol>`;
+  return {t:"判讀 802.11 的三個位址",tag:"必考題型二",q,parts,sol};
+}
+
+/* 三、訊框聚合 */
+function genAgg(r){
+  const {pick}=tools(r);
+  const phy=pick([{n:"Wi-Fi 6 手機以 80 MHz、2 × 2",R:1201},{n:"Wi-Fi 6 手機以 160 MHz、2 × 2",R:2402},{n:"Wi-Fi 6 手機以 80 MHz、1 × 1",R:600},{n:"Wi-Fi 5 手機以 80 MHz、2 × 2",R:867},{n:"Wi-Fi 7 手機以 320 MHz、2 × 2",R:5765}]);
+  const bytes=1500, bits=12000, t=Math.max(2,Math.round(bits/phy.R)), O=pick([120,140,150,163,170,180,200]), n=pick([8,16,24,32,48,64]);
+  const e1=bits/(O+t), tot=O+n*t, e2=n*bits/tot;
+  return {t:"訊框聚合的效率",tag:"必考題型三",
+  q:`某 ${phy.n} 連線，實體層速率 <b>${nf(phy.R)} Mbps</b>。傳送 ${nf(bytes)} 位元組的訊框時，每個訊框的資料時間約 <b>${t} µs</b>；固定開銷（DIFS、平均退避、前導碼、SIFS、ACK）合計 <b>${O} µs</b>。<ol><li>不使用聚合、一次只送一個訊框時，有效速率約為多少 Mbps？</li><li>若把 <b>${n}</b> 個訊框聚合成一個 A-MPDU 送出（以 Block Ack 一次確認，長度差異忽略），總佔用時間與有效速率各約為多少？</li><li>說明為什麼實體層速率越高，越需要訊框聚合。</li></ol>`,
+  parts:[N("(1) 不聚合有效速率",e1,"Mbps",1),N("(2) 聚合總佔用時間",tot,"µs",0.5),N("(2) 聚合有效速率",e2,"Mbps",1.5)],
+  sol:`<ol><li>一個訊框佔用 = 開銷 + 資料 = ${O} + ${t} = ${O+t} µs；有效速率 = ${nf(bits)} ÷ ${O+t} ≈ <b>${Math.round(e1)} Mbps</b>，只有實體層速率的 ${Math.round(e1/phy.R*100)}%。</li>
+  <li>聚合後固定開銷只付一次：總時間 = ${O} + ${n} × ${t} = <b>${nf(tot)} µs</b>；有效速率 = ${n} × ${nf(bits)} ÷ ${nf(tot)} = ${nf(n*bits)} ÷ ${nf(tot)} ≈ <b>${Math.round(e2)} Mbps</b>（約 ${Math.round(e2/phy.R*100)}%）。</li>
+  <li>DIFS、退避、前導碼、SIFS、ACK 是<b>固定時間</b>，不會因為速率變快而縮短；速率越高，資料時間越短，開銷佔的比例越大，效率越低（就算速率無限大，一次也只能送一個訊框的位元 ÷ 開銷時間）。聚合讓一次開銷分攤到很多個訊框，所以速率越高越需要聚合。</li></ol>`};
+}
+
+/* 四、WPA2-PSK 金鑰 */
+function genWPA(r){
+  const {shuffle}=tools(r);
+  const pool=[
+    ["同一支手機隔天重新連上同一個網路（密碼、SSID 都沒變）",0,1,"PMK 只看密碼＋SSID，沒變；PTK 含新抽的 ANonce、SNonce，會變。"],
+    ["管理員把 Wi-Fi 密碼改掉，手機輸入新密碼重新連線",1,1,"密碼是 PMK 的材料，PMK 變；PTK 由 PMK 導出，也會變。"],
+    ["管理員只把 SSID 改名，密碼不變",1,1,"SSID 是 PMK 的鹽，PMK 變；PTK 跟著變。"],
+    ["兩支不同的手機用同一組密碼連同一部 AP",0,1,"兩支手機的 PMK 相同；但 MAC 與 nonce 不同，PTK 不同，所以彼此解不開對方的流量。"],
+    ["同一支手機斷線後 5 秒立刻重連",0,1,"密碼、SSID 沒變，PMK 不變；重新交握會抽新的 nonce，PTK 變。"],
+    ["手機走到同一個網路的另一部 AP（SSID、密碼相同）",0,1,"PMK 相同；AP 的 MAC 與 nonce 都不同，PTK 不同。"]
+  ];
+  const sc=shuffle(pool).slice(0,2), ch=["不變","會變"];
+  const parts=[]; sc.forEach((s,i)=>{parts.push(S(`情境${"甲乙"[i]}：PMK`,ch,s[1]));parts.push(S(`情境${"甲乙"[i]}：PTK`,ch,s[2]));});
+  return {t:"WPA2-PSK 的 PMK、PTK 與四向交握",tag:"必考題型四",
+  q:`WPA2 個人版（WPA2-PSK）的金鑰分成 PMK 與 PTK 兩層，並以四向交握建立每一次連線的金鑰。<ol><li>PMK 是由哪兩樣材料導出的？只要這兩樣材料不變，PMK 會不會改變？</li><li>PTK 是由哪五樣材料導出的？為什麼每一次連線算出的 PTK 都不一樣？</li><li>四向交握如何讓 AP 確認手機知道密碼，而密碼本身卻從未出現在空中？</li></ol><p><b>情境判斷</b>（換一組會換情境）：<br>甲、${sc[0][0]}<br>乙、${sc[1][0]}<br>各情境中 PMK、PTK 會不會改變？</p>`,
+  parts,
+  sol:`<ol><li>PMK 由 <b>密碼（PSK）與 SSID</b> 以 PBKDF2 導出。只要密碼和 SSID 不變，<b>PMK 就不會變</b>。</li>
+  <li>PTK 由 <b>PMK、ANonce（AP 的隨機數）、SNonce（手機的隨機數）、AP 的 MAC、手機的 MAC</b> 導出。ANonce 與 SNonce 每次連線都重新隨機產生，所以每一次的 PTK 都不同。</li>
+  <li>① AP 送 ANonce → 手機算出 PTK；② 手機送 SNonce，並附上用 PTK 算出的 <b>MIC</b>；AP 用相同材料算出自己的 PTK 去驗 MIC，驗得過就代表手機的 PMK（也就是密碼）正確；③ AP 回送自己的 MIC（讓手機也確認 AP）與 GTK；④ 手機確認。空中只出現兩個隨機數和 MIC，<b>密碼與 PMK 從不傳送</b>。</li></ol>
+  <p><b>情境判斷</b><br>甲：PMK ${ch[sc[0][1]]}、PTK ${ch[sc[0][2]]}。${sc[0][3]}<br>乙：PMK ${ch[sc[1][1]]}、PTK ${ch[sc[1][2]]}。${sc[1][3]}</p>`};
+}
+
+/* 五、LTE EPC 分工與 CUPS */
+function genEPC(r){
+  const {pick,shuffle}=tools(r);
+  const E=["MME","S-GW","P-GW","HSS"];
+  const desc={
+    "MME":["負責使用者的認證與附著（Attach）等信令流程","處理行動管理；手機閒置時負責傳呼（paging）","替使用者選擇要經過哪一個 S-GW、P-GW"],
+    "S-GW":["在使用者平面搬運資料，換手時當作定錨點讓路徑改道","手機閒置時暫存下行資料，等傳呼喚醒後再送出","在 eNodeB 與 P-GW 之間轉送使用者的封包"],
+    "P-GW":["替手機分配 IP 位址","作為通往網際網路的出口","執行 PCRF 下達的計費與 QoS 規則、做流量統計"],
+    "HSS":["儲存用戶資料（IMSI、金鑰 K、訂閱內容）的資料庫","認證時提供用戶的認證資料給 MME"]
+  };
+  const order=shuffle(E), labels="甲乙丙丁";
+  const items=order.map(e=>[e,pick(desc[e])]);
+  const sc=pick([
+    ["跨年夜大家狂傳影片，資料流量暴增，但上線裝置數差不多",["控制平面（MME）","使用者平面（S-GW／P-GW）"],1,"流量暴增是使用者平面的負擔，只要加 S-GW／P-GW 的處理能力，MME 不用動。"],
+    ["數十萬個智慧電表同時上線，裝置數暴增但每台資料量極少",["控制平面（MME）","使用者平面（S-GW／P-GW）"],0,"裝置數多代表附著、認證、傳呼等信令暴增，要擴充的是 MME；搬資料的量其實不大。"],
+    ["雲端遊戲要求很低的延遲",["把使用者平面設備放到靠近使用者的地方","把 HSS 放到靠近使用者的地方"],0,"資料走使用者平面，把 S-GW／P-GW（5G 是 UPF）下放到邊緣可縮短路徑；控制平面仍可集中管理。"]
+  ]);
+  const parts=items.map((it,i)=>S(`(1) 敘述${labels[i]}是`,E,E.indexOf(it[0])));
+  E.forEach(e=>parts.push(S(`(2) ${e}`,["控制平面","使用者平面"],(e==="MME"||e==="HSS")?0:1)));
+  parts.push(S("(3) 情境應擴充／調整",sc[1],sc[2]));
+  return {t:"LTE EPC 四元件與控制／使用者平面分離",tag:"必考題型五",
+  q:`LTE 的 EPC 核心網中，MME、S-GW、P-GW 與 HSS 各有分工，並把控制平面與使用者平面分開處理。<ol><li>分別說明 MME、S-GW、P-GW、HSS 的主要工作（各寫一項即可）。</li><li>上述四個元件中，哪些處理控制平面的信令？哪些負責在使用者平面上搬運資料？</li><li>說明把控制平面與使用者平面分開處理的好處（寫出兩項）。</li></ol><p><b>練習</b>（換一組會換敘述與情境）：下列敘述各是哪個元件？<br>${items.map((it,i)=>`${labels[i]}、${it[1]}`).join("<br>")}<br>情境：${sc[0]}，應該怎麼做？</p>`,
+  parts,
+  sol:`<ol><li><b>MME</b>：認證、附著等信令，行動管理與傳呼，選擇閘道。<br><b>S-GW</b>：在使用者平面搬運資料；換手時的定錨點（路徑改道）；閒置時暫存下行資料。<br><b>P-GW</b>：分配 IP、通往網際網路的出口、執行計費與 QoS 規則。<br><b>HSS</b>：用戶資料庫，存 IMSI、金鑰 K、訂閱資料。</li>
+  <li><b>控制平面：MME、HSS</b>（處理信令與用戶資料）；<b>使用者平面：S-GW、P-GW</b>（搬運使用者封包）。</li>
+  <li>好處（寫兩項）：① <b>可以各自擴充</b>：資料量暴增就加使用者平面，裝置數暴增就加控制平面，不必一起買。② <b>需求的能力不同</b>：使用者平面要大頻寬、高吞吐量；控制平面要處理大量小訊息與狀態，可用不同硬體最佳化。③ <b>可以放在不同位置</b>：使用者平面設備靠近使用者以降低延遲，控制平面集中管理。</li></ol>
+  <p><b>練習答案</b><br>${items.map((it,i)=>`${labels[i]}：${it[0]}`).join("　")}<br>情境：${sc[1][sc[2]]}。${sc[3]}</p>`};
+}
+
+/* 加碼：細胞與頻率重用 */
+function genCell(r){
+  const {pick}=tools(r);
+  const n=pick([3,4,7,7,12]), per=pick([10,12,15,20,24,30,40,60]), S0=n*per;
+  const r1=pick([2,3,4,6,8]), k=pick([2,3,4].filter(x=>r1/x>=0.5&&(r1*10)%x===0)), r2=r1/k;
+  return {t:"頻率重用與細胞分裂",tag:"加碼 U11",
+  q:`某行動系統共有 <b>${S0}</b> 個通道，重用因子 N = <b>${n}</b>。<ol><li>每個細胞分到幾個通道？</li><li>若把細胞半徑從 <b>${r1} km</b> 縮小為 <b>${R2(r2)} km</b>，同一區域的細胞數約變成幾倍？</li><li>同一區域的總可用通道數（容量）約變成幾倍？</li></ol>`,
+  parts:[N("(1) 每細胞通道",per,"個"),N("(2) 細胞數",k*k,"倍"),N("(3) 總容量",k*k,"倍")],
+  sol:`<ol><li>${S0} ÷ ${n} = <b>${per} 個</b></li><li>細胞面積與半徑平方成正比：(${r1} ÷ ${R2(r2)})² = ${k}² = <b>${k*k} 倍</b></li><li>每個細胞仍有 ${per} 個通道，細胞數 ${k*k} 倍 → 同一區域總容量也約 <b>${k*k} 倍</b>（同一組頻率被重複使用更多次）。</li></ol>`};
+}
+
+/* 加碼：FDD 雙工與涵蓋半徑 */
+function genDuplex(r){
+  const {int,pick}=tools(r);
+  const b=pick([{b:"B28（700 MHz）",lo:703,hi:748,gap:55},{b:"B8（900 MHz）",lo:880,hi:915,gap:45},{b:"B3（1800 MHz）",lo:1710,hi:1785,gap:95},{b:"B1（2100 MHz）",lo:1920,hi:1980,gap:190},{b:"B7（2600 MHz）",lo:2500,hi:2570,gap:120}]);
+  const ul=int(Math.ceil(b.lo/5),Math.floor(b.hi/5))*5;
+  const prs=[[700,2100],[900,1800],[700,1400],[900,2700],[700,3500],[1800,3600],[600,1800],[700,2800]];
+  const [f1,f2]=pick(prs), rad=pick([2,3,4,6,8,9,12]), r2=rad*f1/f2;
+  return {t:"FDD 雙工間距與涵蓋半徑",tag:"加碼 U11",
+  q:`<ol><li>${b.b} 的雙工間距為 <b>${b.gap} MHz</b>。某手機上行頻率為 <b>${ul} MHz</b>，對應的下行頻率是多少？</li><li>某基地台以 <b>${f1} MHz</b> 運作時涵蓋半徑約 <b>${rad} km</b>，其他條件相同改用 <b>${f2} MHz</b>，涵蓋半徑約為多少？（取到小數點後兩位）</li></ol>`,
+  parts:[N("(1) 下行頻率",ul+b.gap,"MHz"),N("(2) 涵蓋半徑",Math.round(r2*100)/100,"km",0.011)],
+  sol:`<ol><li>下行 = 上行 + 雙工間距 = ${ul} + ${b.gap} = <b>${ul+b.gap} MHz</b>（FDD 上行放低頻，手機功率小、低頻衰減少）。</li><li>半徑比 ≈ 頻率比的倒數：${rad} × ${f1} ÷ ${f2} = <b>${R2(r2)} km</b>。頻率變 ${R2(f2/f1)} 倍，半徑變 1/${R2(f2/f1)}，要覆蓋同一區域的基地台約變 ${R2((f2/f1)**2)} 倍。</li></ol>`};
+}
+
+/* 加碼：LTE RB 與峰值速率 */
+function genRB(r){
+  const {pick,int}=tools(r);
+  const T={1.4:6,3:15,5:25,10:50,15:75,20:100};
+  const bw=pick([1.4,3,5,10,15,20]);
+  const cn=int(2,3), cs=[]; for(let i=0;i<cn;i++) cs.push(pick([5,10,15,20]));
+  const tot=cs.reduce((a,b)=>a+b,0), mimo=pick([["2 × 2、64QAM",7.5],["2 × 2、64QAM",7.5],["4 × 4、64QAM",15]]);
+  return {t:"LTE 資源區塊與峰值速率",tag:"加碼 U11",
+  q:`<ol><li>一段 <b>${bw} MHz</b> 的 LTE 通道約 90% 可用，可切出幾個 RB（每個 RB 180 kHz）？</li><li>某業者把 <b>${cs.join(" MHz、")} MHz</b> 共 ${cn} 段做載波聚合，${mimo[0]}（η ≈ ${mimo[1]}），峰值速率約為多少 Mbps？</li></ol>`,
+  parts:[N("(1) RB 數",T[bw],"個"),N("(2) 峰值速率",tot*mimo[1],"Mbps",0.06)],
+  sol:`<ol><li>可用頻寬 ≈ ${bw} × 0.9 = ${R2(bw*0.9)} MHz = ${nf(Math.round(bw*900))} kHz；÷ 180 kHz = <b>${T[bw]} 個 RB</b>（1.4／3／5／10／15／20 MHz 對應 6／15／25／50／75／100）。</li><li>總頻寬 = ${cs.join(" + ")} = ${tot} MHz；峰值 ≈ ${tot} × ${mimo[1]} = <b>${R1(tot*mimo[1])} Mbps</b>。</li></ol>`};
+}
+
+/* 加碼：5G 連線密度、基地台數、波束增益 */
+function gen5G(r){
+  const {pick}=tools(r);
+  const area=pick([["0.02 km²",0.02],["0.05 km²",0.05],["0.3 km²",0.3],["12 公頃",0.12],["25 公頃",0.25],["40,000 m²",0.04],["8,000 m²",0.008],["1.5 km²",1.5]]);
+  const fq=pick([[700,3500,"3.5 GHz"],[700,2100,"2100 MHz"],[3500,28000,"28 GHz"],[1800,3600,"3.6 GHz"],[900,3600,"3.6 GHz"]]), n1=pick([2,3,4,5]);
+  const a1=pick([2,4,8,16]), a2=pick([32,64,128,256].filter(x=>x>a1*2)), d=Math.log2(a2/a1);
+  const ratio=fq[1]/fq[0];
+  return {t:"5G：連線密度、基地台數與波束增益",tag:"加碼 U12",
+  q:`<ol><li>IMT-2020 的連線密度目標為每平方公里 10⁶ 個裝置。面積 <b>${area[0]}</b> 的區域最多可連多少個裝置？</li><li>某區域用 ${fq[0]} MHz 需要 <b>${n1}</b> 座基地台，改用 <b>${fq[2]}</b> 約需幾座？</li><li>天線數由 <b>${a1}</b> 根增加到 <b>${a2}</b> 根，波束增益約增加多少 dB？</li></ol>`,
+  parts:[N("(1) 裝置數",Math.round(area[1]*1e6),"個",0.5),N("(2) 基地台數",n1*ratio*ratio,"座",0.06),N("(3) 增益",3*d,"dB")],
+  sol:`<ol><li>${area[0]} = ${area[1]} km²（1 km² = 100 公頃 = 10⁶ m²）；10⁶ × ${area[1]} = <b>${nf(Math.round(area[1]*1e6))} 個</b></li><li>頻率比 ${R2(ratio)}，基地台數 × (${R2(ratio)})² = × ${R2(ratio*ratio)}；${n1} × ${R2(ratio*ratio)} = <b>${R1(n1*ratio*ratio)} 座</b></li><li>${a1} → ${a2} 是加倍 ${d} 次，每加倍 +3 dB：${d} × 3 = <b>${3*d} dB</b></li></ol>`};
+}
+
+/* 加碼：Beacon 與 DTIM */
+function genBeacon(r){
+  const {pick}=tools(r);
+  const tu=pick([50,100,100,150,200,300,500]), dtim=pick([1,2,3,4,5]), band=pick([{n:"2.4 GHz（1 Mbps、前導碼 192 µs）",rate:1,pre:192},{n:"5 GHz（6 Mbps、前導碼 20 µs）",rate:6,pre:20}]);
+  const sizes=[150,200,240,300,360,420,480].filter(s=>(s*8)%band.rate===0), sz=pick(sizes);
+  const ms=tu*1.024, air=band.pre+sz*8/band.rate;
+  return {t:"Beacon 間隔、傳送時間與 DTIM",tag:"加碼 U6",
+  q:`某 AP 的 beacon 間隔設為 <b>${tu} TU</b>，DTIM 週期為 <b>${dtim}</b>，在 ${band.n} 以最低速率送出 <b>${sz} 位元組</b>的 beacon。<ol><li>每隔多少毫秒送一個 beacon？</li><li>一個 beacon 要多久才送完？</li><li>省電中的手機只在 DTIM beacon 醒來，約每隔多少毫秒醒來一次？</li></ol>`,
+  parts:[N("(1) Beacon 間隔",Math.round(ms*10)/10,"ms",0.051),N("(2) 傳送時間",air,"µs"),N("(3) 醒來間隔",Math.round(ms*dtim*10)/10,"ms",0.051)],
+  sol:`<ol><li>1 TU = 1024 µs = 1.024 ms：${tu} × 1.024 = <b>${R1(ms)} ms</b>（每秒約 ${R1(1000/ms)} 個）</li><li>傳送時間 = 前導碼 + 位元數 ÷ 速率 = ${band.pre} + ${sz} × 8 ÷ ${band.rate} = <b>${R1(air)} µs</b>，佔通道約 ${R2(air/(ms*1000)*100)}%</li><li>${R1(ms)} × ${dtim} = <b>${R1(ms*dtim)} ms</b></li></ol>`};
+}
+
+const SA_MAIN=[["c1",genCSMA],["c2",genAddr],["c3",genAgg],["c4",genWPA],["c5",genEPC]];
+const SA_EXTRA=[["x1",genCell],["x2",genDuplex],["x3",genRB],["x4",gen5G],["x5",genBeacon]];
+let saState = store.get("sa",{seeds:{},open:{},chk:{},inp:{}});
 const answers = store.get("ans",{});   // key -> picked index
 let mockState = store.get("mock",{picks:{},submitted:false});
+let mock2State = store.get("mock2",{picks:{},submitted:false});
 let tabByUnit = store.get("tabs",{});
 
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s);
 const K = "ABCD";
+const ALL = U.concat(U2);
+const byId = id=>ALL.find(u=>u.id===id);
+const G = {
+  1:{name:"第一次段考", units:U, extra:[["formula","公式","U1～U7 公式速查"]]},
+  2:{name:"第二次段考", units:["u5","u6","u7","u8","u11","u12"].map(byId), extra:[["sa","問答","問答／計算題（無限出題）"],["formula2","公式","期末公式速查"]]}
+};
+const MOCKS = {
+  mock:{data:MOCK, st:()=>mockState, save:s=>{mockState=s;store.set("mock",s);}, pre:"m", title:"期中模擬考", range:"U1～U7", units:U},
+  mock2:{data:MOCK2, st:()=>mock2State, save:s=>{mock2State=s;store.set("mock2",s);}, pre:"n", title:"期末模擬考", range:"U5～U8、U11、U12.1～12.3", units:G[2].units}
+};
+let curId="home", curG=0, openG=0;
 
 /* ---------- 導覽 ---------- */
-function renderNav(cur){
-  const cu=U.find(u=>u.id===cur);
-  const a=(id,l)=>`<a href="#${id}" class="${id===cur?'on':''} ${id==='mock'?'mock':''}">${l}</a>`;
-  $("#nav").innerHTML=a("home","總覽")+`<button class="grp ${cu||cur==='formula'?'on':''}" id="grpbtn" aria-expanded="false" aria-controls="upanel">${cu?"第一次段考 · "+cu.code:cur==='formula'?"第一次段考 · 公式":"第一次段考"} ▾</button>`+a("mock","模擬考");
-  $("#ulinks").innerHTML=U.map(u=>`<a href="#${u.id}" class="${u.id===cur?'on':''}"><b>${u.code}</b><span>${u.title}</span></a>`).join("")+`<a href="#formula" class="${cur==='formula'?'on':''}"><b>公式</b><span>U1～U7 公式速查</span></a>`;
-  $("#upanel").hidden=true;
+function pageGroup(id,g){
+  const u=byId(id);
+  if(u){ if(!U.includes(u)) return 2; if(!G[2].units.includes(u)) return 1; return g||1; }
+  if(id==="formula") return 1;
+  if(id==="sa"||id==="formula2") return 2;
+  return 0;
+}
+function gLink(g,id){ return "#"+id+(g===2&&U.some(u=>u.id===id)?"@2":""); }
+function renderNav(cur,g){
+  const a=(id,l)=>`<a href="#${id}" class="${id===cur?'on':''} ${id.startsWith('mock')?'mock':''}">${l}</a>`;
+  const lab=gg=>{ let s=G[gg].name; if(g===gg){ const u=byId(cur); const ex=G[gg].extra.find(e=>e[0]===cur); if(u) s+=" · "+u.code; else if(ex) s+=" · "+ex[1]; } return s; };
+  const b=gg=>`<button class="grp ${g===gg?'on':''}" data-g="${gg}" aria-expanded="false" aria-controls="upanel">${lab(gg)} ▾</button>`;
+  $("#nav").innerHTML=a("home","總覽")+b(2)+b(1)+a("mock2","期末模擬考")+a("mock","期中模擬考");
+  $("#upanel").hidden=true; openG=0;
+}
+function fillPanel(gg){
+  const on=(id)=>id===curId&&curG===gg?'on':'';
+  $("#ulinks").innerHTML=G[gg].units.map(u=>`<a href="${gLink(gg,u.id)}" class="${on(u.id)}"><b>${u.code}</b><span>${u.title}</span></a>`).join("")
+    +G[gg].extra.map(e=>`<a href="#${e[0]}" class="${on(e[0])}"><b>${e[1]}</b><span>${e[2]}</span></a>`).join("");
 }
 
 /* ---------- 題目卡 ---------- */
 function qCard(key,i,q,opts={}){
   const [text,options,ans,exp,src]=q;
-  const picked = opts.mock ? mockState.picks[key] : answers[key];
-  const reveal = opts.mock ? mockState.submitted : picked!==undefined;
+  const st = opts.st;
+  const picked = st ? st.picks[key] : answers[key];
+  const reveal = st ? st.submitted : picked!==undefined;
   const optHtml = options.map((o,j)=>{
     let cls="opt";
     if(reveal){ if(j===ans) cls+=" right"; else if(j===picked) cls+=" wrong"; }
@@ -664,119 +1129,209 @@ function setScore(prefix,list){
 }
 
 /* ---------- 頁面 ---------- */
+function uCard(u,g){
+  const a=setScore(u.id+"-p-",u.prac), b=setScore(u.id+"-d-",u.drill);
+  return `<a class="ucard" href="${gLink(g,u.id)}"><span class="code">${u.code}</span><span class="t">${u.title}</span><span class="s">${u.sub}</span><span class="p"><span>練習 ${a.ok}/${a.total}</span><span>加練 ${b.ok}/${b.total}</span></span></a>`;
+}
+function mockLine(k){ const m=MOCKS[k], s=m.st(); return s.submitted?`上次得分 ${mockScore(k).ok}/${m.data.length}`:`${m.data.length} 題，涵蓋 ${m.range}`; }
 function viewHome(){
-  const cards=U.map(u=>{
-    const a=setScore(u.id+"-p-",u.prac), b=setScore(u.id+"-d-",u.drill);
-    return `<a class="ucard" href="#${u.id}"><span class="code">${u.code}</span><span class="t">${u.title}</span><span class="s">${u.sub}</span><span class="p"><span>練習 ${a.ok}/${a.total}</span><span>加練 ${b.ok}/${b.total}</span></span></a>`;
-  }).join("");
-  const m = mockState.submitted ? `上次得分 ${mockScore().ok}/${MOCK.length}` : `${MOCK.length} 題，涵蓋 U1～U7`;
   return `<section class="hero">
-    <span class="eyebrow">Midterm · Week 8</span>
-    <h1>無線網路期中考複習</h1>
-    <p class="lede">七個單元的重點整理、常考重點、易錯知識，每單元有課堂隨堂練習原題，再加 10 題同題型新題；最後一份 ${MOCK.length} 題模擬考。</p>
-    <div class="facts"><span>範圍 <b>U1～U7</b></span><span>題型 <b>單選題</b></span><span>計算 <b>一律單步驟</b></span><span>需背 <b>3 dB、10 dB、M = 2ᵏ</b></span></div>
+    <span class="eyebrow">Midterm · Final</span>
+    <h1>無線網路段考複習</h1>
+    <p class="lede">每個單元都有重點整理、常考重點、易錯知識、課堂練習原題與加練 10 題。期末另有可以無限換數字的問答／計算題，和一份 ${MOCK2.length} 題期末模擬考。</p>
+    <div class="facts"><span>期末 <b>U5～U8、U11、U12.1～12.3</b></span><span>期末第二部分 <b>問答／計算 5 題 25 分</b></span><span>期中 <b>U1～U7</b></span></div>
     <div class="spectrum" aria-hidden="true"><span style="background:var(--accent)"></span><span style="background:var(--hot)"></span><span style="background:var(--warn)"></span><span style="background:var(--ok)"></span><span style="background:var(--accent)"></span><span style="background:var(--hot)"></span><span style="background:var(--warn)"></span></div>
   </section>
-  <section class="group"><h2>第一次段考<small>範圍 U1–U7 · ${U.length} 個單元</small></h2><div class="ugrid">${cards}
+  <section class="group"><h2>第二次段考<small>期末 · U5–U8、U11、U12.1–12.3</small></h2><div class="ugrid">${G[2].units.map(u=>uCard(u,2)).join("")}
+    <a class="ucard sac" href="#sa"><span class="code">問答／計算</span><span class="t">期末必考五題型（無限出題）</span><span class="s">CSMA/CA 時間帳、三個位址、訊框聚合、WPA2 金鑰、LTE EPC；按一下就換一組數字</span></a>
+    <a class="ucard" href="#formula2"><span class="code">公式</span><span class="t">期末公式速查</span><span class="s">U5～U8、U11、U12 計算式一頁看完</span></a></div></section>
+  <section class="group"><h2>第一次段考<small>期中 · U1–U7 · ${U.length} 個單元</small></h2><div class="ugrid">${U.map(u=>uCard(u,1)).join("")}
     <a class="ucard" href="#formula"><span class="code">公式</span><span class="t">第一次段考公式速查</span><span class="s">U1～U7 所有計算式一頁看完</span></a></div></section>
   <section class="group"><h2>考前衝刺</h2><div class="ugrid">
-    <a class="ucard mockc" href="#mock"><span class="code">MOCK</span><span class="t">期中模擬考</span><span class="s">${m}</span></a>
+    <a class="ucard mockc" href="#mock2"><span class="code">FINAL</span><span class="t">期末模擬考</span><span class="s">${mockLine("mock2")}</span></a>
+    <a class="ucard mockc" href="#mock"><span class="code">MOCK</span><span class="t">期中模擬考</span><span class="s">${mockLine("mock")}</span></a>
   </div></section>
-  <div class="how"><h3>建議讀法</h3><ol>
-    <li>每個單元先看「重點整理」，再看「常考重點」與「易錯知識」。</li>
-    <li>做「練習題」（課堂原題），錯了回頭看重點。</li>
-    <li>再做「加練 10 題」確認自己會換題型。</li>
-    <li>七個單元都做完後，一次寫完模擬考，交卷後看各單元得分，針對弱的單元重讀。</li>
+  <div class="how"><h3>期末建議讀法</h3><ol>
+    <li>U5～U8、U11、U12 依序看「重點整理」→「常考重點」→「易錯知識」，再做練習題與加練 10 題。</li>
+    <li>「問答／計算題」每一型至少換三組數字自己算，填答案按「對答案」，再看完整解答的步驟（考試要寫過程）。</li>
+    <li>最後寫期末模擬考，交卷後看各單元得分，弱的單元回頭重讀。</li>
   </ol>
-  <p class="lede" style="font-size:14px">課程大綱寫期中考 40 題、U7 投影片最後一頁寫 50 題，以老師公告為準。作答紀錄只存在這台裝置的瀏覽器裡。</p></div>`;
+  <p class="lede" style="font-size:14px">作答紀錄只存在這台裝置的瀏覽器裡。</p></div>`;
 }
 
-function viewUnit(u){
-  const idx=U.indexOf(u);
+function viewUnit(u,g){
+  const list=G[g].units, idx=list.indexOf(u);
   const tab=tabByUnit[u.id]||"keys";
   const tabs=[["keys","重點整理",u.keys.length],["hot","常考重點",u.hot.length],["traps","易錯知識",u.traps.length],["prac","練習題",u.prac.length],["drill","加練 10 題",u.drill.length]];
   let body="";
   if(tab==="keys") body=u.keys.map((k,i)=>`<section class="sec"><h3><span class="num">${u.code}.${i+1}</span>${k.h}</h3>${k.html}</section>`).join("");
-  if(tab==="hot") body=`<div class="hotlist">${u.hot.map(h=>`<div class="hot"><span class="stars">${h[0]}</span><div class="b"><b>${h[1]}</b><span>${h[2]}</span></div></div>`).join("")}</div><p class="lede" style="margin-top:14px;font-size:14px">★ 越多代表投影片備註中越常強調「期中考會出／一定會出／Moodle 會考」。</p>`;
+  if(tab==="hot") body=`<div class="hotlist">${u.hot.map(h=>`<div class="hot"><span class="stars">${h[0]}</span><div class="b"><b>${h[1]}</b><span>${h[2]}</span></div></div>`).join("")}</div><p class="lede" style="margin-top:14px;font-size:14px">★ 越多代表投影片備註中越常強調「考試會出／一定會出」。</p>`;
   if(tab==="traps") body=`<div class="traps">${u.traps.map(t=>`<div class="trap"><div class="w">${t[0]}</div><div class="r">${t[1]}</div></div>`).join("")}</div>`;
   if(tab==="prac"||tab==="drill"){
-    const list = tab==="prac"?u.prac:u.drill, pre=u.id+(tab==="prac"?"-p-":"-d-");
-    const s=setScore(pre,list);
-    body=`<div class="qbar"><span class="score">${s.ok} / ${s.total} 答對 · 已作答 ${s.done}</span><span class="hint">${tab==="prac"?"課堂隨堂練習原題（紙本考試選項順序會不同，記內容不記字母）":"依同題型新出的 10 題，點選答案立即看解析"}</span><button class="btn" data-reset="${pre}" data-n="${list.length}">重做</button></div>
-    <div class="qlist">${list.map((q,i)=>qCard(pre+i,i,q)).join("")}</div>
+    const ql = tab==="prac"?u.prac:u.drill, pre=u.id+(tab==="prac"?"-p-":"-d-");
+    const s=setScore(pre,ql);
+    const hint = tab==="drill" ? "依同題型新出的 10 題，點選答案立即看解析" : (ql[0]&&ql[0][4]==="投影片") ? "課堂隨堂練習原題（紙本考試選項順序會不同，記內容不記字母）" : "這個單元投影片沒有隨堂練習，這些是依重點出的題目";
+    body=`<div class="qbar"><span class="score">${s.ok} / ${s.total} 答對 · 已作答 ${s.done}</span><span class="hint">${hint}</span><button class="btn" data-reset="${pre}" data-n="${ql.length}">重做</button></div>
+    <div class="qlist">${ql.map((q,i)=>qCard(pre+i,i,q)).join("")}</div>
     ${tab==="prac"?`<div class="next"><span></span><a href="#" data-tab="drill">接著做加練 10 題 →</a></div>`:""}`;
   }
-  const prev=U[idx-1], next=U[idx+1];
-  return `<div class="uhead"><span class="eyebrow">${u.code} · 第 ${idx+1} 週</span><h1>${u.title}</h1><p class="lede">${u.sub}</p></div>
+  const prev=list[idx-1], next=list[idx+1], wk=u.wk||(U.indexOf(u)+1);
+  const end = g===2?`<a href="#sa">去做問答／計算題 →</a>`:`<a href="#mock">去寫期中模擬考 →</a>`;
+  return `<div class="uhead"><span class="eyebrow">${G[g].name} · ${u.code} · 第 ${wk} 週</span><h1>${u.title}</h1><p class="lede">${u.sub}</p></div>
   <div class="tabs" role="tablist">${tabs.map(([id,l,n])=>`<button role="tab" aria-selected="${id===tab}" class="${id===tab?'on':''}" data-tab="${id}">${l}<span class="n">${n}</span></button>`).join("")}</div>
   ${body}
-  <div class="next">${prev?`<a href="#${prev.id}">← ${prev.code} ${prev.title}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${next.code} ${next.title} →</a>`:`<a href="#mock">去寫模擬考 →</a>`}</div>`;
+  <div class="next">${prev?`<a href="${gLink(g,prev.id)}">← ${prev.code} ${prev.title}</a>`:"<span></span>"}${next?`<a href="${gLink(g,next.id)}">${next.code} ${next.title} →</a>`:end}</div>`;
 }
 
-function viewFormula(){
-  return `<div class="uhead"><span class="eyebrow">第一次段考 · U1–U7</span><h1>第一次段考公式速查</h1><p class="lede">考試的計算題一律單步驟。這頁把七個單元的式子集中在一起，考前最後看一遍。</p></div>
-  ${FORMULAS.map(([c,fs])=>`<section class="sec"><h3>${c}　${U.find(u=>u.code===c).title}</h3><div class="tbl"><table>${fs.map(f=>`<tr><td class="n" style="white-space:normal;font-weight:700">${f[0]}</td><td>${f[1]}</td></tr>`).join("")}</table></div></section>`).join("")}`;
+function viewFormula(which){
+  const f2=which==="formula2", F=f2?FORMULAS2:FORMULAS;
+  const head=f2?`<span class="eyebrow">第二次段考 · U5–U8、U11、U12</span><h1>期末公式速查</h1><p class="lede">期末範圍所有計算式集中在一頁；問答／計算題用到的式子都在 U5、U7。</p>`
+               :`<span class="eyebrow">第一次段考 · U1–U7</span><h1>第一次段考公式速查</h1><p class="lede">考試的計算題一律單步驟。這頁把七個單元的式子集中在一起，考前最後看一遍。</p>`;
+  return `<div class="uhead">${head}</div>
+  ${F.map(([c,fs])=>{const u=ALL.find(x=>x.code===c);return `<section class="sec"><h3>${c}　${u?u.title:""}</h3><div class="tbl"><table>${fs.map(f=>`<tr><td class="n" style="white-space:normal;font-weight:700">${f[0]}</td><td>${f[1]}</td></tr>`).join("")}</table></div></section>`}).join("")}
+  ${f2?`<div class="next"><span></span><a href="#sa">去做問答／計算題 →</a></div>`:""}`;
 }
 
-function mockScore(){
-  let ok=0; const per={}; U.forEach(u=>per[u.id]={ok:0,n:0});
-  MOCK.forEach((q,i)=>{per[q[0]].n++; if(mockState.picks["m"+i]===q[4]){ok++;per[q[0]].ok++;}});
+function mockScore(k){
+  const m=MOCKS[k], s=m.st();
+  let ok=0; const per={}; m.units.forEach(u=>per[u.id]={ok:0,n:0});
+  m.data.forEach((q,i)=>{ if(!per[q[0]]) per[q[0]]={ok:0,n:0}; per[q[0]].n++; if(s.picks[m.pre+i]===q[3]){ok++;per[q[0]].ok++;}});
   return {ok,per};
 }
-function viewMock(){
-  const answered=Object.keys(mockState.picks).length;
+function viewMock(k){
+  const m=MOCKS[k], s=m.st(), n=m.data.length;
+  const answered=Object.keys(s.picks).length;
   let head="";
-  if(mockState.submitted){
-    const {ok,per}=mockScore();
-    head=`<div class="result"><div class="big">${ok}<small> / ${MOCK.length} 題　${Math.round(ok/MOCK.length*100)} 分</small></div>
-    <div class="bars">${U.map(u=>{const p=per[u.id];const r=p.n?p.ok/p.n:0;return `<div class="barrow"><a href="#${u.id}">${u.code}</a><div class="track"><div class="fill" style="width:${r*100}%"></div></div><span>${p.ok}/${p.n}</span></div>`}).join("")}</div>
+  if(s.submitted){
+    const {ok,per}=mockScore(k);
+    head=`<div class="result"><div class="big">${ok}<small> / ${n} 題　${Math.round(ok/n*100)} 分</small></div>
+    <div class="bars">${m.units.filter(u=>per[u.id].n).map(u=>{const p=per[u.id];const r=p.ok/p.n;return `<div class="barrow"><a href="${gLink(k==="mock2"?2:1,u.id)}">${u.code}</a><div class="track"><div class="fill" style="width:${r*100}%"></div></div><span>${p.ok}/${p.n}</span></div>`}).join("")}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="onlyWrong">只看錯題</button><button class="btn" id="showAll">顯示全部</button><button class="btn pri" id="redo">重新作答</button></div></div>`;
   }
-  const list=MOCK.map((q,i)=>qCard("m"+i,i,[q[1],q[2],q[3],q[4]],{mock:true,unit:q[0].toUpperCase()})).join("");
-  return `<div class="uhead"><span class="eyebrow">Mock exam</span><h1>期中模擬考</h1><p class="lede">${MOCK.length} 題單選，範圍 U1～U7，題目都是新題（沒有和練習題重複）。全部寫完再交卷，交卷後顯示各單元得分與解析。</p></div>
+  const list=m.data.map((q,i)=>qCard(m.pre+i,i,[q[1],q[2],q[3],q[4]],{st:s,unit:q[0].toUpperCase()})).join("");
+  const extra = k==="mock2"?"期末還有第二部分問答／計算題，請另外到「問答／計算題」練習。":"";
+  return `<div class="uhead"><span class="eyebrow">${k==="mock2"?"Final exam":"Mock exam"}</span><h1>${m.title}</h1><p class="lede">${n} 題單選，範圍 ${m.range}，題目都是新題（沒有和練習題重複）。全部寫完再交卷，交卷後顯示各單元得分與解析。${extra}</p></div>
   ${head}
   <div class="qlist" id="mocklist">${list}</div>
-  ${mockState.submitted?"":`<div class="sticky-submit"><button class="btn pri" id="submit">交卷</button><span class="prog">已作答 ${answered} / ${MOCK.length}</span><span class="prog" id="warn"></span></div>`}`;
+  ${s.submitted?"":`<div class="sticky-submit"><button class="btn pri" id="submit">交卷</button><span class="prog">已作答 ${answered} / ${n}</span><span class="prog" id="warn"></span></div>`}`;
 }
+
+/* ---------- 問答／計算題頁 ---------- */
+function saCard(key,gen,i){
+  if(saState.seeds[key]===undefined){ saState.seeds[key]=newSeed(); store.set("sa",saState); }
+  const g=gen(rng(saState.seeds[key])), chk=saState.chk[key], open=saState.open[key];
+  const parts=g.parts.map((p,j)=>{
+    const id=key+":"+j, v=saState.inp[id]??"";
+    let mk="";
+    if(chk){
+      let ok;
+      if(p.sel) ok = v!=="" && +v===p.a;
+      else { const x=parseFloat(String(v).replace(/,/g,"")); ok = !isNaN(x) && Math.abs(x-p.a)<=p.tol; }
+      mk = ok?`<span class="mk ok">✓</span>`:`<span class="mk no">✗</span>`;
+    }
+    const ctl = p.sel ? `<select data-sain="${id}"><option value="">選擇</option>${p.sel.map((o,oi)=>`<option value="${oi}" ${String(oi)===String(v)?"selected":""}>${o}</option>`).join("")}</select>`
+                      : `<input data-sain="${id}" inputmode="decimal" autocomplete="off" value="${String(v).replace(/"/g,"")}" aria-label="${p.l}"><span class="u">${p.u}</span>`;
+    return `<label class="sapart"><span class="l">${p.l}</span><span class="c">${ctl}${mk}</span></label>`;
+  }).join("");
+  return `<div class="q sa" id="sa-${key}"><div class="qh"><span class="qn">${String(i+1).padStart(2,"0")}</span><span class="qt"><b>${g.t}</b><span class="tag">${g.tag}</span></span></div>
+  <div class="saq">${g.q}</div>
+  <div class="saparts">${parts}</div>
+  <div class="sabtns"><button class="btn" data-sachk="${key}">對答案</button><button class="btn pri" data-sasol="${key}">${open?"收起解答":"顯示解答"}</button><button class="btn" data-sanew="${key}">換一組數字 ↻</button></div>
+  ${open?`<div class="exp sol">${g.sol}</div>`:""}</div>`;
+}
+function viewSA(){
+  return `<div class="uhead"><span class="eyebrow">第二次段考 · 期末第二部分</span><h1>問答／計算題（無限出題）</h1><p class="lede">依期末必考的五個題型出題，每按一次「換一組數字」就換新的數字或情境。先自己在紙上算、寫出過程，把答案填進格子按「對答案」，再打開「顯示解答」對照步驟。</p></div>
+  <div class="callout">期末第二部分：簡答／計算 5 題，每題 5 分，共 25 分。計算題要寫過程，問答題的完整寫法在解答裡。數值答案容許四捨五入的小誤差。</div>
+  <div class="qbar" style="margin-top:14px"><span class="hint">五題型對應：一 U5、二 U6、三 U7、四 U8、五 U11</span><button class="btn" data-saall="main">五題全部換新 ↻</button></div>
+  <div class="qlist">${SA_MAIN.map(([k,g],i)=>saCard(k,g,i)).join("")}</div>
+  <h2 style="margin:34px 0 6px">加碼計算練習</h2><p class="lede" style="margin-bottom:14px">選擇題常見的計算，同樣可以無限換數字。</p>
+  <div class="qbar"><span class="hint">U6 beacon、U11 細胞／頻段／RB、U12 5G</span><button class="btn" data-saall="extra">加碼題全部換新 ↻</button></div>
+  <div class="qlist">${SA_EXTRA.map(([k,g],i)=>saCard(k,g,i)).join("")}</div>
+  <div class="next"><a href="#formula2">← 期末公式速查</a><a href="#mock2">去寫期末模擬考 →</a></div>`;
+}
+function saRenew(key){ saState.seeds[key]=newSeed(); delete saState.chk[key]; delete saState.open[key]; Object.keys(saState.inp).forEach(id=>{ if(id.startsWith(key+":")) delete saState.inp[id]; }); }
 
 /* ---------- 路由 ---------- */
 function route(){
-  const h=(location.hash||"#home").slice(1);
-  const u=U.find(x=>x.id===h);
-  const id = u?h:(["formula","mock"].includes(h)?h:"home");
-  renderNav(id);
-  $("#app").innerHTML = u?viewUnit(u): id==="formula"?viewFormula(): id==="mock"?viewMock(): viewHome();
-  document.title = u?`${u.code} ${u.title}｜無線網路期中複習`: id==="mock"?"模擬考｜無線網路期中複習":"無線網路期中複習";
+  const raw=(location.hash||"#home").slice(1), [h,gs]=raw.split("@");
+  const u=byId(h);
+  const id = u?h:(["formula","formula2","mock","mock2","sa"].includes(h)?h:"home");
+  const g = pageGroup(id, gs==="2"?2:0);
+  curId=id; curG=g;
+  renderNav(id,g);
+  $("#app").innerHTML = u?viewUnit(u,g): id.startsWith("formula")?viewFormula(id): id.startsWith("mock")?viewMock(id): id==="sa"?viewSA(): viewHome();
+  const base="無線網路段考複習";
+  document.title = u?`${u.code} ${u.title}｜${base}`: id.startsWith("mock")?`${MOCKS[id].title}｜${base}`: id==="sa"?`問答／計算題｜${base}`: base;
 }
 function rerenderKeep(){const y=window.scrollY; route(); window.scrollTo(0,y);}
 
+function saveInput(e){ const el=e.target.closest&&e.target.closest("[data-sain]"); if(el){ saState.inp[el.dataset.sain]=el.value; store.set("sa",saState); } }
+document.addEventListener("input",saveInput);
+document.addEventListener("change",saveInput);
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const el=e.target.closest&&e.target.closest("input[data-sain]"); if(el){ saState.chk[el.dataset.sain.split(":")[0]]=true; store.set("sa",saState); rerenderKeep(); } } });
+
 document.addEventListener("click",e=>{
-  const g=e.target.closest("#grpbtn");
-  if(g){ const p=$("#upanel"); p.hidden=!p.hidden; g.setAttribute("aria-expanded",String(!p.hidden)); return; }
-  if(!e.target.closest("#upanel")) $("#upanel").hidden=true;
+  const g=e.target.closest(".grp");
+  if(g){ const gg=+g.dataset.g, p=$("#upanel"); const show = !(openG===gg && !p.hidden);
+    document.querySelectorAll(".grp").forEach(b=>b.setAttribute("aria-expanded","false"));
+    if(show){ fillPanel(gg); p.hidden=false; openG=gg; g.setAttribute("aria-expanded","true"); } else { p.hidden=true; openG=0; }
+    return; }
+  if(!e.target.closest("#upanel")){ $("#upanel").hidden=true; openG=0; }
   const opt=e.target.closest(".opt");
   if(opt && !opt.disabled){
     const k=opt.dataset.k, j=+opt.dataset.j;
-    if(k.startsWith("m")){ mockState.picks[k]=j; store.set("mock",mockState); }
+    const mk = k.startsWith("m")?"mock": k.startsWith("n")?"mock2": null;
+    if(mk){ const s=MOCKS[mk].st(); s.picks[k]=j; MOCKS[mk].save(s); }
     else { answers[k]=j; store.set("ans",answers); }
     rerenderKeep(); return;
   }
   const t=e.target.closest("[data-tab]");
-  if(t){ e.preventDefault(); const h=location.hash.slice(1); tabByUnit[h]=t.dataset.tab; store.set("tabs",tabByUnit); route(); window.scrollTo(0,0); return; }
+  if(t){ e.preventDefault(); tabByUnit[curId]=t.dataset.tab; store.set("tabs",tabByUnit); route(); window.scrollTo(0,0); return; }
   const r=e.target.closest("[data-reset]");
   if(r){ const p=r.dataset.reset,n=+r.dataset.n; for(let i=0;i<n;i++) delete answers[p+i]; store.set("ans",answers); rerenderKeep(); return; }
-  if(e.target.id==="submit"){
-    const left=MOCK.length-Object.keys(mockState.picks).length;
-    const w=$("#warn");
-    if(left>0 && w && !w.dataset.armed){ w.textContent=`還有 ${left} 題沒寫，再按一次交卷`; w.dataset.armed="1"; return; }
-    mockState.submitted=true; store.set("mock",mockState); route(); window.scrollTo(0,0); return;
+  const sn=e.target.closest("[data-sanew]");
+  if(sn){ saRenew(sn.dataset.sanew); store.set("sa",saState); rerenderKeep(); return; }
+  const sall=e.target.closest("[data-saall]");
+  if(sall){ (sall.dataset.saall==="main"?SA_MAIN:SA_EXTRA).forEach(([k])=>saRenew(k)); store.set("sa",saState); rerenderKeep(); return; }
+  const sc=e.target.closest("[data-sachk]");
+  if(sc){ saState.chk[sc.dataset.sachk]=true; store.set("sa",saState); rerenderKeep(); return; }
+  const so=e.target.closest("[data-sasol]");
+  if(so){ const k=so.dataset.sasol; saState.open[k]=!saState.open[k]; store.set("sa",saState); rerenderKeep(); return; }
+  if(curId.startsWith("mock")){
+    const m=MOCKS[curId];
+    if(e.target.id==="submit"){
+      const s=m.st(), left=m.data.length-Object.keys(s.picks).length, w=$("#warn");
+      if(left>0 && w && !w.dataset.armed){ w.textContent=`還有 ${left} 題沒寫，再按一次交卷`; w.dataset.armed="1"; return; }
+      s.submitted=true; m.save(s); route(); window.scrollTo(0,0); return;
+    }
+    if(e.target.id==="redo"){ m.save({picks:{},submitted:false}); route(); window.scrollTo(0,0); return; }
+    if(e.target.id==="onlyWrong"){ const s=m.st(); m.data.forEach((q,i)=>{const el=document.getElementById("q-"+m.pre+i); if(el) el.hidden = s.picks[m.pre+i]===q[3];}); return; }
+    if(e.target.id==="showAll"){ document.querySelectorAll("#mocklist .q").forEach(el=>el.hidden=false); return; }
   }
-  if(e.target.id==="redo"){ mockState={picks:{},submitted:false}; store.set("mock",mockState); route(); window.scrollTo(0,0); return; }
-  if(e.target.id==="onlyWrong"){ MOCK.forEach((q,i)=>{const el=document.getElementById("q-m"+i); if(el) el.hidden = mockState.picks["m"+i]===q[4];}); return; }
-  if(e.target.id==="showAll"){ document.querySelectorAll("#mocklist .q").forEach(el=>el.hidden=false); return; }
 });
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
 route();
+
 </script>
+<style>
+.ucard.sac{background:var(--hot-soft);border-color:var(--hot)}
+.ucard.sac .code{color:var(--hot)}
+.saq{line-height:1.85}
+.saq ol{margin:6px 0 0;padding-left:1.4em}
+.saq p{margin:10px 0 0}
+.saq code{white-space:nowrap}
+.saparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.sapart{display:grid;gap:4px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:0}
+.sapart .l{font-weight:700;color:var(--muted)}
+.sapart .c{display:flex;align-items:center;gap:6px;min-width:0}
+.sapart input,.sapart select{font:inherit;font-size:16px;min-width:0;flex:1;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.sapart input{font-family:var(--f-mono)}
+.sapart .u{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.mk{font-weight:700;font-size:17px;width:1.2em;text-align:center;flex:none}
+.mk.ok{color:var(--ok)} .mk.no{color:var(--bad)}
+.sabtns{display:flex;gap:8px;flex-wrap:wrap}
+.exp.sol ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.exp.sol p{margin:10px 0 0}
+</style>
 
 </body></html>
